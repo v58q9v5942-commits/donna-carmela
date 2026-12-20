@@ -1,0 +1,51 @@
+# ============================================================
+#  NOTRE HISTOIRE
+#  Le récit affiché sur la page « Notre histoire », raconté
+#  par Enzo et Matteo. (Histoire fictive, inventée pour la démonstration.)
+#
+#  Chaque chapitre :
+#    titre       : titre du chapitre
+#    reperes     : lieu et date, affichés au-dessus du titre
+#    dessin      : illustration (ruelle, maisons, carnet ou bruxelles)
+#    paragraphes : le texte, un tiret par paragraphe,
+#                  chaque paragraphe entre guillemets droits "…"
+#                  (sinon le signe « : » dans une phrase pose problème)
+#
+#  L'ordre dans ce fichier est l'ordre d'affichage.
+#  « signature » : la ligne qui clôt le récit.
+# ============================================================
+
+la_ruelle:
+  titre: La ruelle
+  reperes: Naples, 2004
+  dessin: ruelle
+  paragraphes:
+    - "Nous avons grandi dans les Quartieri Spagnoli, à Naples, dans une ruelle si étroite que le linge des voisins se touchait au-dessus de nos têtes."
+    - "À seize ans, Enzo est entré comme apprenti chez le pizzaiolo du coin. Il pétrissait avant l'aube, apprenait à lire le feu du four à bois et à étirer la pâte du bout des doigts. Aujourd'hui encore, il le dit : la pizza napolitaine ne s'apprend pas dans un livre, elle se transmet de main en main."
+
+les_grandes_maisons:
+  titre: Les grandes maisons
+  reperes: "Rome, Paris, 2010 – 2019"
+  dessin: maisons
+  paragraphes:
+    - "Matteo, lui, a voulu voir ailleurs. En 2010, il quitte Naples pour une école de cuisine, puis entre dans de grandes maisons, à Rome et à Paris. Il y apprend la rigueur, la précision du geste et le respect absolu du produit."
+    - "En 2019, il pose ses couteaux à Bruxelles, dans la cuisine d'une grande table de la ville. Mais le soir, après le service, ce sont toujours les plats de Naples qu'il cuisine pour ses collègues."
+
+le_carnet:
+  titre: Le carnet de Carmela
+  reperes: Quartieri Spagnoli, depuis toujours
+  dessin: carnet
+  paragraphes:
+    - "Entre nous deux, il y a toujours eu Carmela, notre grand-mère. Dans sa cuisine, le ragù du dimanche mijote dès six heures du matin, et toute la famille sait qu'il ne faut pas soulever le couvercle."
+    - "Elle note tout dans un carnet à la couverture usée, et signe chaque recette d'un « C » à l'encre. Quand nous lui avons parlé du restaurant, elle nous l'a tendu : « Maintenant, c'est à vous. » Sur notre carte, les plats marqués de son cachet viennent tout droit de ces pages."
+
+bruxelles:
+  titre: Bruxelles
+  reperes: Ixelles, 2024 – 2026
+  dessin: bruxelles
+  paragraphes:
+    - "En 2024, Enzo rejoint Matteo à Bruxelles, avec son four dans la tête et sa pâte dans les mains. Pendant deux ans, nous cherchons le lieu qui nous ressemble : une salle élégante, où l'on se sent pourtant comme à la table de famille."
+    - "Nous l'avons trouvé au Châtelain, et Donna Carmela a ouvert ses portes en septembre 2026. La générosité de la cuisine populaire de Naples, l'exigence des grandes maisons : c'est tout ce que nous sommes. Benvenuti a casa nostra."
+
+signature:
+  texte: Enzo & Matteo

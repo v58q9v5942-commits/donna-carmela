@@ -35,7 +35,12 @@ Le site doit faire ressentir la beauté de Naples et de l'Italie dès la premiè
 - **Carmela** est **leur grand-mère**, celle qui leur a donné le goût de la cuisine. Le restaurant porte son nom en hommage.
 - Tous les prénoms et l'histoire sont **[fictif]**.
 
-**Détails encore ouverts [à valider lors de la page « Notre histoire »]** : qui est l'aîné, où Matteo s'est formé (rester vague ou citer des villes), l'année où ils ont quitté Naples, la place exacte de Carmela dans le récit (recettes signatures, anecdotes).
+**Détails tranchés (page « Notre histoire »)** :
+- **Enzo** est l'aîné (38 ans) : apprenti pizzaiolo à 16 ans, en 2004, dans sa ruelle des Quartieri Spagnoli.
+- **Matteo**, le cadet (34 ans), quitte Naples en 2010 pour une école de cuisine, puis de grandes maisons à **Rome et Paris** (aucun nom de restaurant). En 2019, il arrive à Bruxelles.
+- **2024** : Enzo le rejoint à Bruxelles. **Septembre 2026** : ouverture au Châtelain.
+- **Carmela**, 85 ans, vit toujours dans les Quartieri Spagnoli. Son **carnet de recettes**, signé d'un « C » à chaque page, a été confié aux frères : c'est l'origine du cachet des plats signature.
+- La page raconte l'histoire en **4 chapitres** illustrés à l'encre, écrits en « nous » et signés **Enzo & Matteo**. Texte modifiable dans `src/data/histoire.yaml`. Pas de photo de personnes.
 
 ---
 

@@ -81,6 +81,12 @@ export const ui = {
     'carte.pas-au-verre': 'Non servi au verre',
     'carte.navigation': 'Aller à',
 
+    // --- Page « Notre histoire » ---
+    'histoire.titre': 'Notre histoire',
+    'histoire.intro': 'Deux frères, une grand-mère et un carnet de recettes : de Naples à Bruxelles.',
+    'histoire.chapitre': 'Chapitre',
+    'histoire.fin': 'Venez goûter aux pages du carnet de Carmela.',
+
     // --- Les 14 allergènes (règlement européen) ---
     'allergene.gluten': 'Gluten',
     'allergene.crustaces': 'Crustacés',

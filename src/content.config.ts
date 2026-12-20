@@ -22,4 +22,9 @@ const menuDuJour = defineCollection({
   loader: file('src/data/menu-du-jour.yaml'),
 });
 
-export const collections = { infos, annonces, menuDuJour, carte };
+// Le récit de la page « Notre histoire » (src/data/histoire.yaml)
+const histoire = defineCollection({
+  loader: file('src/data/histoire.yaml'),
+});
+
+export const collections = { infos, annonces, menuDuJour, carte, histoire };

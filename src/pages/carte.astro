@@ -4,7 +4,6 @@
 // - Une barre des catégories reste visible en haut pendant qu'on fait défiler.
 // - Tous les plats viennent de src/data/carte.yaml,
 //   le menu du jour de src/data/menu-du-jour.yaml.
-import { readFileSync } from 'node:fs';
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import EntetePlongee from '../components/EntetePlongee.astro';
@@ -15,13 +14,14 @@ import BullesPictos from '../components/carte/BullesPictos.astro';
 import IconeAllergene, { type CodeAllergene } from '../components/carte/IconeAllergene.astro';
 import { useTranslations } from '../i18n/ui';
 import { formaterPrix, periodeMidi } from '../utils/format';
+import { ordreDuFichier } from '../utils/ordre';
 
 const langue = 'fr';
 const t = useTranslations(langue);
 
 // Les catégories, dans l'ordre où elles sont écrites dans carte.yaml
 // (Astro les range sinon par ordre alphabétique)
-const ordre = [...readFileSync('src/data/carte.yaml', 'utf8').matchAll(/^([a-z_]+):/gm)].map((m) => m[1]);
+const ordre = ordreDuFichier('src/data/carte.yaml');
 const categories = (await getCollection('carte'))
   .map((c) => ({ id: c.id, ...(c.data as any) }))
   .sort((a, b) => ordre.indexOf(a.id) - ordre.indexOf(b.id));

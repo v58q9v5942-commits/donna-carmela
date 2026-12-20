@@ -1,18 +1,195 @@
 ---
-// Page « Notre histoire ». Le haut de page reprend le parchemin de l'accueil.
-// Le contenu sera construit à son étape.
+// Page « Notre histoire ».
+// - Le haut de page reprend le parchemin de l'accueil (la « plongée »).
+// - Le récit, en 4 chapitres, vient de src/data/histoire.yaml.
+// - Chaque chapitre a son dessin à l'encre, à gauche puis à droite en alternance.
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import EntetePlongee from '../components/EntetePlongee.astro';
 import DessinParchemin from '../components/dessins/DessinParchemin.astro';
+import DessinHistoire from '../components/dessins/DessinHistoire.astro';
+import { useTranslations, cheminVers } from '../i18n/ui';
+import { ordreDuFichier } from '../utils/ordre';
+import { typoFr } from '../utils/format';
+
+const langue = 'fr';
+const t = useTranslations(langue);
+
+const ordre = ordreDuFichier('src/data/histoire.yaml');
+const entrees = (await getCollection('histoire'))
+  .map((e) => ({ id: e.id, ...(e.data as any) }))
+  .sort((a, b) => ordre.indexOf(a.id) - ordre.indexOf(b.id));
+const chapitres = entrees.filter((e) => e.id !== 'signature');
+const signature = entrees.find((e) => e.id === 'signature');
+
+// Numéros de chapitre en chiffres romains (I, II, III, IV…)
+const romains = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 ---
 
 <Base
-  titre="Notre histoire"
-  description="Enzo et Matteo, deux frères napolitains, et leur grand-mère Carmela."
+  titre={t('histoire.titre')}
+  description="Enzo le pizzaiolo, Matteo le chef et le carnet de recettes de leur grand-mère Carmela : l'histoire de Donna Carmela, de Naples à Bruxelles."
   pageActive="histoire"
   attendre="entete-page"
 >
-  <EntetePlongee titre="Notre histoire" texte="Cette page est en préparation.">
+  <EntetePlongee titre={t('histoire.titre')} texte={typoFr(t('histoire.intro'))}>
     <DessinParchemin slot="dessin" />
   </EntetePlongee>
+
+  <div class="conteneur recit">
+    <div class="bande-majolique recit-frise" aria-hidden="true"></div>
+
+    {
+      chapitres.map((c, i) => (
+        <section class:list={['chapitre', { 'chapitre-inverse': i % 2 === 1 }]} aria-labelledby={`titre-${c.id}`}>
+          <div class="chapitre-dessin">
+            <DessinHistoire dessin={c.dessin} />
+          </div>
+          <div class="chapitre-texte">
+            <p class="chapitre-reperes">
+              <span class="chapitre-numero">
+                <span class="visuellement-cache">{t('histoire.chapitre')} </span>
+                {romains[i] ?? i + 1}
+              </span>
+              {c.reperes}
+            </p>
+            <h2 id={`titre-${c.id}`}>{c.titre}</h2>
+            {c.paragraphes.map((p: string) => (
+              <p>{typoFr(p)}</p>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    <!-- La fin du récit : signature et invitation -->
+    <footer class="recit-fin">
+      {signature && <p class="recit-signature">{signature.texte}</p>}
+      <p class="recit-invitation">{t('histoire.fin')}</p>
+      <div class="recit-actions">
+        <a class="bouton bouton-principal" href={cheminVers('reservation', langue)}>{t('bouton.reserver')}</a>
+        <a class="bouton bouton-secondaire" href={cheminVers('carte', langue)}>{t('bouton.carte')}</a>
+      </div>
+    </footer>
+  </div>
 </Base>
+
+<style>
+  .recit {
+    padding-block: 1rem 4.5rem;
+  }
+
+  .recit-frise {
+    max-inline-size: 12rem;
+    margin: 0 auto 1rem;
+    border-radius: 2px;
+  }
+
+  /* ---------- Un chapitre ---------- */
+  .chapitre {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+    padding-block: 2.5rem;
+  }
+
+  .chapitre + .chapitre {
+    border-block-start: 1px solid #e6e2d8;
+  }
+
+  .chapitre-dessin {
+    inline-size: min(100%, 22rem);
+    justify-self: center;
+    filter: drop-shadow(0 8px 14px rgb(0 0 0 / 0.12));
+  }
+
+  .chapitre-texte {
+    max-inline-size: 60ch;
+  }
+
+  .chapitre-reperes {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pompei);
+  }
+
+  /* Le numéro du chapitre dans un petit médaillon cobalt */
+  .chapitre-numero {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 2.2rem;
+    min-block-size: 2.2rem;
+    padding-inline: 0.3rem;
+    border: 1.5px solid var(--cobalt);
+    border-radius: 50%;
+    font-family: var(--titre);
+    font-style: italic;
+    font-size: 1rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--cobalt);
+  }
+
+  .chapitre h2 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.6rem);
+    font-style: italic;
+  }
+
+  .chapitre-texte p:not(.chapitre-reperes) {
+    margin: 0 0 1rem;
+    line-height: 1.7;
+    /* Évite un mot isolé en fin de paragraphe (guide Chrome « typography ») */
+    text-wrap: pretty;
+  }
+
+  /* Ordinateur : dessin et texte côte à côte, en alternance */
+  @media (width >= 48em) {
+    .chapitre {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      padding-block: 3.5rem;
+    }
+
+    .chapitre-inverse .chapitre-dessin {
+      order: 2;
+    }
+  }
+
+  /* ---------- La fin ---------- */
+  .recit-fin {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    margin-block-start: 1rem;
+    padding: 2.5rem 1.5rem;
+    border-block-start: 1px solid #e6e2d8;
+    text-align: center;
+  }
+
+  .recit-signature {
+    margin: 0;
+    font-family: var(--titre);
+    font-style: italic;
+    font-size: clamp(1.8rem, 1.4rem + 1.5vw, 2.4rem);
+    color: var(--cobalt);
+  }
+
+  .recit-invitation {
+    margin: 0 0 1rem;
+    color: var(--texte-doux);
+  }
+
+  .recit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+</style>

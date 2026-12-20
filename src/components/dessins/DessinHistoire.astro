@@ -1,0 +1,182 @@
+---
+// Les 4 illustrations « à l'encre » de la page Notre histoire :
+//   ruelle    : la ruelle des Quartieri Spagnoli, le linge et le four à pizza
+//   maisons   : les grandes maisons (toque, cloche et couteau)
+//   carnet    : le carnet de recettes de Carmela, signé « C »
+//   bruxelles : les façades à pignons de Bruxelles et le restaurant
+// Purement décoratives : le texte du chapitre dit tout.
+interface Props {
+  dessin: 'ruelle' | 'maisons' | 'carnet' | 'bruxelles';
+}
+const { dessin } = Astro.props;
+
+// Couleurs de la palette (encre cobalt, touches de rouge, jaune et or)
+const encre = '#0b3c8c';
+const rouge = '#a4262c';
+const jaune = '#f2c230';
+const or = '#c9a24a';
+const papier = '#fbf7ee';
+---
+
+<svg class="dessin-histoire" viewBox="0 0 240 180" width="240" height="180" aria-hidden="true" focusable="false">
+  {
+    dessin === 'ruelle' && (
+      <g stroke={encre} stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        {/* Le ciel et le Vésuve au fond de la ruelle */}
+        <path d="M70 120 L98 92 L106 98 L114 92 L170 120" fill="none" stroke-width="1" />
+        <path d="M108 88c-3-5 3-7 0-12" fill="none" stroke-width="0.8" />
+        <circle cx="148" cy="98" r="6" fill={jaune} stroke-width="0.9" />
+        {/* Les deux immeubles */}
+        <path d="M8 4 H78 V176 H8 Z" fill={papier} />
+        <path d="M162 10 H232 V176 H162 Z" fill={papier} />
+        <g fill="#ffffff" stroke-width="1">
+          <rect x="20" y="20" width="16" height="22" />
+          <rect x="50" y="20" width="16" height="22" />
+          <rect x="20" y="62" width="16" height="22" />
+          <rect x="50" y="62" width="16" height="22" />
+          <rect x="20" y="104" width="16" height="22" />
+          <rect x="174" y="26" width="16" height="22" />
+          <rect x="204" y="26" width="16" height="22" />
+          <rect x="174" y="68" width="16" height="22" />
+          <rect x="204" y="68" width="16" height="22" />
+          <rect x="204" y="110" width="16" height="22" />
+        </g>
+        {/* Petits balcons */}
+        <path d="M46 84h24M46 84v6M70 84v6M46 88h24M170 90h24M170 90v6M194 90v6" fill="none" stroke-width="0.9" />
+        {/* Le linge étendu entre les deux façades */}
+        <path d="M78 40 Q120 54 162 44" fill="none" stroke-width="0.8" />
+        <path d="M88 44l-2 14h12l-2-14z" fill={rouge} stroke-width="1" />
+        <path d="M108 48l-4 3 2 3 2-1v10h12V53l2 1 2-3-4-3z" fill="#ffffff" stroke-width="1" />
+        <path d="M136 49l-1 12h10l-1-12z" fill={jaune} stroke-width="1" />
+        <path d="M78 74 Q120 86 162 78" fill="none" stroke-width="0.8" />
+        <path d="M96 79l-1 10h9l-1-10z" fill="#ffffff" stroke-width="1" />
+        <path d="M124 81l-3 2 1 3 2-1v8h10v-8l2 1 1-3-3-2z" fill={rouge} stroke-width="1" />
+        {/* Le four à pizza au bout de la ruelle */}
+        <path d="M88 166 a32 28 0 0 1 64 0 z" fill="#f3e4bf" />
+        <path d="M108 166 a12 12 0 0 1 24 0 z" fill={encre} />
+        <path d="M114 166c0-6 3-8 6-12 3 4 6 6 6 12z" fill={jaune} stroke="none" />
+        <path d="M117 166c0-3 1.5-5 3-7 1.5 2 3 4 3 7z" fill={rouge} stroke="none" />
+        <path d="M78 166 H162" fill="none" />
+        {/* Les pavés */}
+        <path d="M84 172h14M104 172h14M124 172h14M146 172h12" fill="none" stroke-width="0.8" />
+      </g>
+    )
+  }
+  {
+    dessin === 'maisons' && (
+      <g stroke={encre} stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        {/* La nappe */}
+        <path d="M14 150 H226" fill="none" />
+        <path d="M30 156 H210" fill="none" stroke={or} stroke-width="1" />
+        {/* L'assiette et la cloche */}
+        <ellipse cx="120" cy="146" rx="70" ry="8" fill="#ffffff" />
+        <path d="M66 144 a54 52 0 0 1 108 0 z" fill="#f4f6fa" />
+        <path d="M84 120c6-14 18-22 30-24" fill="none" stroke="#ffffff" stroke-width="4" />
+        <path d="M60 144 H180" fill="none" />
+        <circle cx="120" cy="88" r="5" fill={jaune} />
+        {/* La toque du chef */}
+        <path d="M24 70 v24 h34 v-24" fill="#ffffff" />
+        <path d="M24 70 c-10 0-12-16-2-18 0-10 14-14 19-6 6-8 20-4 18 6 10 2 8 18-2 18 z" fill="#ffffff" />
+        <path d="M24 86 h34" fill="none" stroke-width="0.9" />
+        <path d="M32 60v10M42 56v14M50 60v10" fill="none" stroke-width="0.7" />
+        {/* Le couteau */}
+        <path d="M196 40 l-10 80 h6 l4-30 c8-14 8-36 0-50 z" fill="#ffffff" />
+        <path d="M186 120 l-2 18 h8 l0-18 z" fill={encre} />
+        {/* Petites étoiles d'excellence */}
+        <path d="M148 34l2 5 5 .5-4 3 1.5 5-4.5-3-4.5 3 1.5-5-4-3 5-.5z" fill={or} stroke-width="0.8" />
+        <path d="M172 18l1.4 3.4 3.6.4-2.8 2.2 1 3.6-3.2-2-3.2 2 1-3.6-2.8-2.2 3.6-.4z" fill={or} stroke-width="0.7" />
+      </g>
+    )
+  }
+  {
+    dessin === 'carnet' && (
+      <g stroke={encre} stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        {/* La couverture et les deux pages */}
+        <path d="M16 30 Q66 20 120 34 Q174 20 224 30 V160 Q174 150 120 164 Q66 150 16 160 Z" fill={rouge} />
+        <path d="M22 26 Q70 16 120 30 V156 Q70 144 22 154 Z" fill={papier} />
+        <path d="M218 26 Q170 16 120 30 V156 Q170 144 218 154 Z" fill={papier} />
+        {/* Page de gauche : la recette du ragù */}
+        <text x="70" y="54" text-anchor="middle" font-size="17" font-style="italic" fill={encre} stroke="none" style="font-family: var(--titre)">
+          Ragù
+        </text>
+        <g fill="none" stroke-width="0.8" opacity="0.75">
+          <path d="M34 70q5-2.5 10 0t10 0 10 0 10 0 10 0 10 0 10 0" />
+          <path d="M34 82q5-2.5 10 0t10 0 10 0 10 0 10 0 10 0" />
+          <path d="M34 94q5-2.5 10 0t10 0 10 0 10 0 10 0 10 0 10 0" />
+          <path d="M34 106q5-2.5 10 0t10 0 10 0 10 0" />
+          <path d="M34 118q5-2.5 10 0t10 0 10 0 10 0 10 0 10 0" />
+        </g>
+        <text x="58" y="138" font-size="9" fill={rouge} stroke="none" style="font-family: var(--corps)">
+          6h00 !
+        </text>
+        {/* Page de droite : une tomate, du basilic et le cachet « C » */}
+        <circle cx="152" cy="72" r="16" fill={rouge} />
+        <path d="M146 58c3 2 9 2 12 0M152 56v-6" fill="none" stroke-width="1.1" />
+        <path d="M176 60c8-10 20-10 26-4-6 8-18 10-26 4z" fill="#e9efe2" />
+        <path d="M176 60c10-3 18-4 26-4" fill="none" stroke-width="0.7" />
+        <g fill="none" stroke-width="0.8" opacity="0.75">
+          <path d="M136 102q5-2.5 10 0t10 0 10 0 10 0 10 0 10 0" />
+          <path d="M136 114q5-2.5 10 0t10 0 10 0 10 0" />
+        </g>
+        <circle cx="190" cy="132" r="13" fill={rouge} stroke="none" />
+        <circle cx="190" cy="132" r="9" fill="none" stroke="#ffffff" stroke-width="0.7" opacity="0.7" />
+        <text x="190" y="137.5" text-anchor="middle" font-size="14" font-style="italic" fill="#ffffff" stroke="none" style="font-family: var(--titre)">
+          C
+        </text>
+        {/* Le marque-page doré */}
+        <path d="M120 156 v20 l-4-4 -4 4 v-18" fill={or} stroke-width="0.9" />
+      </g>
+    )
+  }
+  {
+    dessin === 'bruxelles' && (
+      <g stroke={encre} stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        {/* Trois façades à pignons à gradins, typiques de Bruxelles */}
+        <path d="M10 170 V70 h8 v-10 h8 v-10 h8 v-10 h12 v10 h8 v10 h8 v10 h8 V170 Z" fill={papier} />
+        <path d="M168 170 V74 h8 v-10 h8 v-10 h8 v-10 h12 v10 h8 v10 h8 v10 h8 V170 Z" fill={papier} />
+        <path d="M78 170 V58 L120 22 L162 58 V170 Z" fill="#ffffff" />
+        <circle cx="120" cy="50" r="7" fill="none" stroke-width="1" />
+        {/* Fenêtres */}
+        <g fill="#ffffff" stroke-width="1">
+          <rect x="22" y="78" width="14" height="20" />
+          <rect x="44" y="78" width="14" height="20" />
+          <rect x="22" y="110" width="14" height="20" />
+          <rect x="44" y="110" width="14" height="20" />
+          <rect x="180" y="82" width="14" height="20" />
+          <rect x="202" y="82" width="14" height="20" />
+          <rect x="180" y="114" width="14" height="20" />
+          <rect x="202" y="114" width="14" height="20" />
+          <rect x="92" y="70" width="16" height="22" />
+          <rect x="132" y="70" width="16" height="22" />
+        </g>
+        {/* Le restaurant : store vichy rouge et blanc, et la porte */}
+        <path d="M84 112 H156 L150 128 H90 Z" fill="#ffffff" />
+        <path d="M84 112 H96 L100 128 H90 Z" fill={rouge} stroke="none" />
+        <path d="M96 112 H108 L110 128 H100 Z" fill="#ffffff" stroke="none" />
+        <path d="M108 112 H120 L120 128 H110 Z" fill={rouge} stroke="none" />
+        <path d="M120 112 H132 L130 128 H120 Z" fill="#ffffff" stroke="none" />
+        <path d="M132 112 H144 L140 128 H130 Z" fill={rouge} stroke="none" />
+        <path d="M144 112 H156 L150 128 H140 Z" fill="#ffffff" stroke="none" />
+        <path d="M90 128 q5 5 10 0 q5 5 10 0 q5 5 10 0 q5 5 10 0 q5 5 10 0 q5 5 10 0" fill="#ffffff" stroke-width="1" />
+        <path d="M84 112 H156 L150 128 H90 Z" fill="none" />
+        <path d="M108 170 V142 a12 12 0 0 1 24 0 V170" fill={encre} />
+        <rect x="88" y="140" width="14" height="18" fill="#ffffff" stroke-width="1" />
+        <rect x="138" y="140" width="14" height="18" fill="#ffffff" stroke-width="1" />
+        {/* Le lampadaire */}
+        <path d="M66 170 V128 M60 128 h12 l-2 -8 h-8 z" fill={jaune} stroke-width="1" />
+        {/* Les pavés */}
+        <path d="M6 170 H234" fill="none" />
+        <path d="M20 176h14M44 176h14M70 176h14M100 176h14M130 176h14M160 176h14M190 176h14" fill="none" stroke-width="0.8" />
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .dessin-histoire {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 240 / 180;
+  }
+</style>

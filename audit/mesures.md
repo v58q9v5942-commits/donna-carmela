@@ -87,3 +87,19 @@ Menu, parchemin, carton d'invitation et appareil photo dessinés à l'encre ; ha
 | /carte | ordinateur | 100 | 100 | 100 | 100 | 0.27 | 0.009 | 0 |
 
 **Résultat** : ✅ tous les objectifs atteints, malgré 45 plats et une centaine de pictos sur la page (tout est en SVG léger, aucune bibliothèque ajoutée).
+
+---
+
+## Étape 4 — Notre histoire (4 chapitres illustrés)
+
+**Date** : 20 décembre 2026 · **Lighthouse** 13.9.1
+**Pages mesurées** : `/notre-histoire` (page construite) et l'accueil.
+
+| Page | Appareil | Perf. | Access. | Bonnes prat. | SEO | LCP (s) | CLS | TBT (ms) |
+|---|---|---|---|---|---|---|---|---|
+| / | mobile | 100 | 100 | 100 | 100 | 0.91 | 0.000 | 0 |
+| / | ordinateur | 100 | 100 | 100 | 100 | 0.25 | 0.009 | 0 |
+| /notre-histoire | mobile | 100 | 100 | 100 | 100 | 0.94 | 0.000 | 0 |
+| /notre-histoire | ordinateur | 100 | 100 | 100 | 100 | 0.26 | 0.009 | 0 |
+
+**Résultat** : ✅ tous les objectifs atteints.
