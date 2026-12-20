@@ -42,6 +42,24 @@ export const ui = {
     'pied.fictif':
       'Restaurant fictif : ce site est un projet de démonstration. Adresse, téléphone et e-mail sont inventés.',
     'pied.droits': 'Tous droits réservés.',
+
+    // --- Page d'accueil ---
+    'accueil.sous-titre': 'Restaurant napolitain · Ixelles',
+    'accueil.objets': 'Découvrir Donna Carmela',
+    'accueil.menu.titre': 'La carte',
+    'accueil.histoire.titre': 'Notre histoire',
+    'accueil.carton.titre': 'Réserver une table',
+    'accueil.galerie.titre': 'Galerie',
+    'accueil.postale.titre': 'Infos pratiques',
+    'accueil.postale.texte': 'Adresse, horaires et contact.',
+    'accueil.postale.cachet': 'Bruxelles',
+    'accueil.annonce': 'Annonce',
+    'accueil.menu-jour.lien': 'Voir la carte',
+    'accueil.aujourdhui.titre': "Aujourd'hui",
+    'accueil.aujourdhui.repli': 'Consultez nos horaires d’ouverture.',
+    'accueil.aujourdhui.lien': 'Tous les horaires',
+    'accueil.aujourdhui.ferme': 'Fermé aujourd’hui',
+    'accueil.aujourdhui.et': 'et',
   },
 } as const;
 

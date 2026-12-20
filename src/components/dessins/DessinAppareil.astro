@@ -1,0 +1,58 @@
+---
+// Dessin « à l'encre » d'un appareil photo ancien (page Galerie).
+// Purement décoratif : le texte utile est donné à côté du dessin.
+interface Props {
+  class?: string;
+}
+const { class: classe } = Astro.props;
+---
+
+<svg
+  class:list={['dessin-appareil', classe]}
+  viewBox="0 0 240 190"
+  width="240"
+  height="190"
+  aria-hidden="true"
+  focusable="false"
+>
+  <g stroke="#0b3c8c" stroke-width="1.6" stroke-linejoin="round">
+    <!-- Viseur, déclencheur et molette -->
+    <path d="M84 58 L92 36 H148 L156 58 Z" fill="#fbf7ee"></path>
+    <rect x="34" y="46" width="26" height="12" rx="2" fill="#a4262c"></rect>
+    <rect x="172" y="48" width="24" height="10" rx="2" fill="#f2c230"></rect>
+    <!-- Le boîtier -->
+    <rect x="16" y="58" width="208" height="116" rx="10" fill="#fbf7ee"></rect>
+  </g>
+  <!-- Le gainage, avec un petit motif de majolique -->
+  <rect x="17" y="84" width="206" height="64" fill="#e3e9f5"></rect>
+  <g fill="#0b3c8c" opacity="0.5">
+    <path d="M34 110l5 5-5 5-5-5zM58 110l5 5-5 5-5-5zM182 110l5 5-5 5-5-5zM206 110l5 5-5 5-5-5z"></path>
+  </g>
+  <path d="M17 84h206M17 148h206" stroke="#0b3c8c" stroke-width="0.8"></path>
+
+  <!-- Petite fenêtre du viseur -->
+  <rect x="104" y="42" width="32" height="10" rx="2" fill="#ffffff" stroke="#0b3c8c" stroke-width="1"></rect>
+
+  <!-- L'objectif -->
+  <circle cx="120" cy="116" r="40" fill="#ffffff" stroke="#0b3c8c" stroke-width="1.6"></circle>
+  <circle cx="120" cy="116" r="31" fill="none" stroke="#c9a24a" stroke-width="1"></circle>
+  <circle cx="120" cy="116" r="25" fill="#0b3c8c"></circle>
+  <circle cx="120" cy="116" r="14" fill="#1d58b5"></circle>
+  <ellipse cx="111" cy="106" rx="6" ry="4" fill="#ffffff" opacity="0.75" transform="rotate(-30 111 106)"></ellipse>
+
+  <!-- Attaches de la sangle -->
+  <g fill="none" stroke="#0b3c8c" stroke-width="1.2">
+    <path d="M16 72h-6v14h6M224 72h6v14h-6"></path>
+  </g>
+</svg>
+
+<style>
+  .dessin-appareil {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 240 / 190;
+    /* Nom partagé avec le haut de la page Galerie : permet la « plongée » */
+    view-transition-name: dessin-appareil;
+  }
+</style>

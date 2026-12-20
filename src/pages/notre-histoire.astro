@@ -1,8 +1,18 @@
 ---
+// Page « Notre histoire ». Le haut de page reprend le parchemin de l'accueil.
+// Le contenu sera construit à son étape.
 import Base from '../layouts/Base.astro';
-import EnPreparation from '../components/EnPreparation.astro';
+import EntetePlongee from '../components/EntetePlongee.astro';
+import DessinParchemin from '../components/dessins/DessinParchemin.astro';
 ---
 
-<Base titre="Notre histoire" description="Enzo et Matteo, deux frères napolitains, et leur grand-mère Carmela." pageActive="histoire">
-  <EnPreparation titre="Notre histoire" />
+<Base
+  titre="Notre histoire"
+  description="Enzo et Matteo, deux frères napolitains, et leur grand-mère Carmela."
+  pageActive="histoire"
+  attendre="entete-page"
+>
+  <EntetePlongee titre="Notre histoire" texte="Cette page est en préparation.">
+    <DessinParchemin slot="dessin" />
+  </EntetePlongee>
 </Base>

@@ -21,3 +21,53 @@ Chaque valeur est la **médiane de 3 mesures**. Outil : `node audit/mesurer.mjs 
 
 **Résultat** : ✅ tous les objectifs atteints.
 **Remarque** : le très léger décalage sur ordinateur (CLS 0,009) vient du menu, qui démarre replié puis se déplie en ligne une fois la place mesurée. C'est très en dessous de la limite (0,1). À surveiller quand la page d'accueil aura du contenu.
+
+---
+
+## Étape 2 — Page d'accueil (table de Carmela, annonce, menu du jour, horaires du jour)
+
+**Date** : 20 décembre 2026 · **Lighthouse** 13.9.1
+**Pages mesurées** : accueil (page modifiée) et `/carte` (contrôle).
+
+| Page | Appareil | Perf. | Access. | Bonnes prat. | SEO | LCP (s) | CLS | TBT (ms) |
+|---|---|---|---|---|---|---|---|---|
+| / | mobile | 100 | 100 | 100 | 100 | 0.92 | 0.000 | 0 |
+| / | ordinateur | 100 | 100 | 100 | 100 | 0.25 | 0.009 | 0 |
+| /carte | mobile | 100 | 100 | 100 | 100 | 0.93 | 0.000 | 0 |
+| /carte | ordinateur | 100 | 100 | 100 | 100 | 0.25 | 0.009 | 0 |
+
+**Résultat** : ✅ tous les objectifs atteints. La nappe et les objets sont dessinés en code (aucune photo), ce qui garde la page très légère.
+
+### Étape 2 (suite) — Prototype « dessins à l'encre » + plongée vers la Carte
+
+**Date** : 20 décembre 2026 · **Lighthouse** 13.9.1
+Menu dessiné (SVG) sur la table, transition de page vers `/carte` (le dessin grandit et devient le haut de la page).
+
+| Page | Appareil | Perf. | Access. | Bonnes prat. | SEO | LCP (s) | CLS | TBT (ms) |
+|---|---|---|---|---|---|---|---|---|
+| / | mobile | 100 | 100 | 100 | 100 | 0.91 | 0.000 | 0 |
+| / | ordinateur | 100 | 100 | 100 | 100 | 0.25 | 0.009 | 0 |
+| /carte | mobile | 100 | 100 | 100 | 100 | 0.94 | 0.000 | 0 |
+| /carte | ordinateur | 100 | 100 | 100 | 100 | 0.25 | 0.009 | 0 |
+
+**Résultat** : ✅ tous les objectifs atteints. La transition n'ajoute aucune bibliothèque et ne ralentit pas les pages.
+
+### Étape 2 (suite) — Les 4 objets dessinés + plongée vers leurs pages
+
+**Date** : 20 décembre 2026 · **Lighthouse** 13.9.1
+Menu, parchemin, carton d'invitation et appareil photo dessinés à l'encre ; haut de page commun avec le grand dessin sur Carte, Notre histoire, Réservation et Galerie.
+
+| Page | Appareil | Perf. | Access. | Bonnes prat. | SEO | LCP (s) | CLS | TBT (ms) |
+|---|---|---|---|---|---|---|---|---|
+| / | mobile | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
+| / | ordinateur | 100 | 100 | 100 | 100 | 0.24 | 0.009 | 0 |
+| /carte | mobile | 100 | 100 | 100 | 100 | 0.75 | 0.000 | 0 |
+| /carte | ordinateur | 100 | 100 | 100 | 100 | 0.25 | 0.009 | 0 |
+| /notre-histoire | mobile | 100 | 100 | 100 | 100 | 0.93 | 0.000 | 0 |
+| /notre-histoire | ordinateur | 100 | 100 | 100 | 100 | 0.25 | 0.009 | 0 |
+| /reservation | mobile | 100 | 100 | 100 | 100 | 0.94 | 0.000 | 0 |
+| /reservation | ordinateur | 100 | 100 | 100 | 100 | 0.25 | 0.009 | 0 |
+| /galerie | mobile | 100 | 100 | 100 | 100 | 0.94 | 0.000 | 0 |
+| /galerie | ordinateur | 100 | 100 | 100 | 100 | 0.25 | 0.009 | 0 |
+
+**Résultat** : ✅ tous les objectifs atteints.

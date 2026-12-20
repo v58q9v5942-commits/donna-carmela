@@ -1,8 +1,15 @@
 ---
+// Page d'accueil : la table de Carmela, puis les informations du moment.
 import Base from '../layouts/Base.astro';
-import EnPreparation from '../components/EnPreparation.astro';
+import TableCarmela from '../components/accueil/TableCarmela.astro';
+import BlocsAccueil from '../components/accueil/BlocsAccueil.astro';
 ---
 
-<Base titre="Donna Carmela · Restaurant napolitain à Bruxelles" description="Restaurant napolitain chic et familial à Ixelles, quartier Châtelain. De Naples à Bruxelles." pageActive="accueil">
-  <EnPreparation titre="Donna Carmela" />
+<Base
+  titre="Donna Carmela · Restaurant napolitain à Bruxelles"
+  description="Restaurant napolitain chic et familial à Ixelles, quartier Châtelain. De Naples à Bruxelles."
+  pageActive="accueil"
+>
+  <TableCarmela />
+  <BlocsAccueil />
 </Base>

@@ -1,8 +1,18 @@
 ---
+// Page « Galerie ». Le haut de page reprend l'appareil photo de l'accueil.
+// Le contenu sera construit à son étape.
 import Base from '../layouts/Base.astro';
-import EnPreparation from '../components/EnPreparation.astro';
+import EntetePlongee from '../components/EntetePlongee.astro';
+import DessinAppareil from '../components/dessins/DessinAppareil.astro';
 ---
 
-<Base titre="Galerie" description="La salle, les plats et Naples en images." pageActive="galerie">
-  <EnPreparation titre="Galerie" />
+<Base
+  titre="Galerie"
+  description="La salle, les plats et Naples en images."
+  pageActive="galerie"
+  attendre="entete-page"
+>
+  <EntetePlongee titre="Galerie" texte="Cette page est en préparation.">
+    <DessinAppareil slot="dessin" />
+  </EntetePlongee>
 </Base>

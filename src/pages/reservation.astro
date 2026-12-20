@@ -1,8 +1,18 @@
 ---
+// Page « Réservation ». Le haut de page reprend le carton d'invitation de l'accueil.
+// Le formulaire sera construit à son étape.
 import Base from '../layouts/Base.astro';
-import EnPreparation from '../components/EnPreparation.astro';
+import EntetePlongee from '../components/EntetePlongee.astro';
+import DessinCarton from '../components/dessins/DessinCarton.astro';
 ---
 
-<Base titre="Réservation" description="Réservez votre table chez Donna Carmela, restaurant napolitain à Ixelles." pageActive="reservation">
-  <EnPreparation titre="Réservation" />
+<Base
+  titre="Réservation"
+  description="Réservez votre table chez Donna Carmela, restaurant napolitain à Ixelles."
+  pageActive="reservation"
+  attendre="entete-page"
+>
+  <EntetePlongee titre="Réservation" texte="Cette page est en préparation.">
+    <DessinCarton slot="dessin" />
+  </EntetePlongee>
 </Base>

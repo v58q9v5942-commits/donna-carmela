@@ -1,0 +1,161 @@
+---
+// Les blocs sous la table : annonce, menu du jour, horaires du jour.
+// Les contenus viennent de src/data/annonces.yaml, menu-du-jour.yaml et infos.yaml.
+import { getCollection, getEntry } from 'astro:content';
+import { useTranslations, cheminVers, type Langue } from '../../i18n/ui';
+
+interface Props {
+  langue?: Langue;
+}
+
+const { langue = 'fr' } = Astro.props;
+const t = useTranslations(langue);
+
+const annonces = (await getCollection('annonces'))
+  .map((a) => a.data as any)
+  .filter((a) => a.active);
+const menu = (await getEntry('menuDuJour', 'menu_du_jour'))!.data as any;
+const horaires = (await getEntry('infos', 'horaires'))!.data as any;
+
+// Jours où le menu du jour est servi (ceux qui ont un service le midi)
+const joursMidi = horaires.jours.filter((j: any) => j.midi).map((j: any) => j.jour.toLowerCase());
+const periodeMidi =
+  joursMidi.length > 1 ? `du ${joursMidi[0]} au ${joursMidi[joursMidi.length - 1]}` : joursMidi[0];
+
+// Textes utilisés par le petit script « Aujourd'hui »
+const textes = {
+  ferme: t('accueil.aujourdhui.ferme'),
+  et: t('accueil.aujourdhui.et'),
+};
+---
+
+<section class="conteneur blocs" aria-label="Informations du moment">
+  {
+    annonces.map((a) => (
+      <article class="bloc bloc-annonce">
+        <p class="bloc-etiquette">{t('accueil.annonce')}</p>
+        <h2>{a.titre}</h2>
+        <p>{a.texte}</p>
+        {a.lien && (
+          <a class="bloc-lien" href={a.lien}>
+            {a.texte_lien}
+          </a>
+        )}
+      </article>
+    ))
+  }
+
+  <article class="bloc">
+    <p class="bloc-etiquette">{menu.titre}</p>
+    <h2>{menu.formule}</h2>
+    <p class="bloc-prix">{menu.prix} €</p>
+    <p>Servi {menu.service}, {periodeMidi}.</p>
+    <a class="bloc-lien" href={cheminVers('carte', langue)}>{t('accueil.menu-jour.lien')}</a>
+  </article>
+
+  <article
+    class="bloc"
+    data-aujourdhui
+    data-horaires={JSON.stringify(horaires.jours)}
+    data-textes={JSON.stringify(textes)}
+  >
+    <p class="bloc-etiquette">{t('accueil.aujourdhui.titre')}</p>
+    <h2 data-aujourdhui-jour>{t('accueil.aujourdhui.titre')}</h2>
+    <p data-aujourdhui-heures>{t('accueil.aujourdhui.repli')}</p>
+    <a class="bloc-lien" href={cheminVers('infos', langue)}>{t('accueil.aujourdhui.lien')}</a>
+  </article>
+</section>
+
+<script>
+  // Affiche les horaires du jour, selon l'heure de Bruxelles
+  // (et non celle de l'ordinateur du visiteur).
+  type Service = { debut: string; fin: string } | null;
+  type Jour = { jour: string; midi: Service; soir: Service };
+
+  const bloc = document.querySelector<HTMLElement>('[data-aujourdhui]');
+
+  if (bloc) {
+    const jours: Jour[] = JSON.parse(bloc.dataset.horaires ?? '[]');
+    const textes = JSON.parse(bloc.dataset.textes ?? '{}');
+
+    // Numéro du jour à Bruxelles : 1 = lundi … 7 = dimanche
+    let numero: number;
+    const T = (globalThis as any).Temporal;
+    if (T?.Now?.zonedDateTimeISO) {
+      numero = T.Now.zonedDateTimeISO('Europe/Brussels').dayOfWeek;
+    } else {
+      const court = new Intl.DateTimeFormat('en-US', {
+        weekday: 'short',
+        timeZone: 'Europe/Brussels',
+      }).format(new Date());
+      numero = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(court) + 1;
+    }
+
+    const jour = jours[numero - 1];
+    if (jour) {
+      const heure = (h: string) => h.replace(':', 'h');
+      const services = [jour.midi, jour.soir]
+        .filter((s): s is NonNullable<Service> => s !== null)
+        .map((s) => `${heure(s.debut)} – ${heure(s.fin)}`);
+
+      bloc.querySelector('[data-aujourdhui-jour]')!.textContent = jour.jour;
+      bloc.querySelector('[data-aujourdhui-heures]')!.textContent = services.length
+        ? services.join(` ${textes.et} `)
+        : textes.ferme;
+    }
+  }
+</script>
+
+<style>
+  .blocs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.5rem;
+    padding-block: 3rem 0;
+  }
+
+  .bloc {
+    padding: 1.5rem 1.5rem 1.75rem;
+    background: var(--blanc-casse);
+    border-block-start: 4px solid var(--cobalt);
+    border-radius: 0;
+  }
+
+  .bloc-annonce {
+    border-block-start-color: var(--pompei);
+  }
+
+  .bloc-etiquette {
+    margin: 0 0 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pompei);
+  }
+
+  .bloc h2 {
+    font-size: 1.6rem;
+    margin-block-end: 0.5rem;
+  }
+
+  .bloc-prix {
+    font-family: var(--titre);
+    font-size: 2rem;
+    color: var(--cobalt);
+    margin: 0 0 0.25rem;
+    line-height: 1.1;
+  }
+
+  .bloc-lien {
+    display: inline-block;
+    margin-block-start: 0.75rem;
+    font-weight: 500;
+  }
+
+  @media (forced-colors: active) {
+    .bloc {
+      border: 1px solid CanvasText;
+    }
+  }
+</style>

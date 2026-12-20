@@ -180,3 +180,63 @@ img {
   background-repeat: repeat-x;
   background-size: 28px 14px;
 }
+
+/* --- Transitions entre les pages (guide Chrome « cross-document-transitions ») ---
+   Quand on clique sur un objet dessiné de la table, le dessin s'agrandit
+   et devient le haut de la page suivante : on « plonge » dedans.
+   Les navigateurs qui ne savent pas le faire changent simplement de page. */
+@view-transition {
+  navigation: auto;
+}
+
+/* Pas d'animation pour les personnes qui préfèrent moins de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* Le reste de la page fait un léger fondu */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+/* Le dessin qui « plonge » : un peu plus lent pour qu'on le voie grandir */
+::view-transition-group(dessin-menu) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+/* « Plongée » depuis la table de l'accueil : la table grandit et s'efface,
+   comme si on se penchait dessus, puis la nouvelle page apparaît. */
+:active-view-transition-type(plongee) {
+  &::view-transition-old(root) {
+    animation: 0.45s ease-in both plongee-sortie;
+  }
+
+  &::view-transition-new(root) {
+    animation: 0.45s 0.15s ease-out both plongee-entree;
+  }
+}
+
+@keyframes plongee-sortie {
+  to {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes plongee-entree {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Les autres dessins de la table « plongent » au même rythme que le menu */
+::view-transition-group(dessin-parchemin),
+::view-transition-group(dessin-carton),
+::view-transition-group(dessin-appareil) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+}

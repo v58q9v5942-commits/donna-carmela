@@ -1,0 +1,19 @@
+# ============================================================
+#  ANNONCES DE LA PAGE D'ACCUEIL
+#  Une annonce s'affiche sur l'accueil, sous la table.
+#
+#  - « active: true »  → l'annonce est visible
+#  - « active: false » → l'annonce est cachée
+#  S'il n'y a aucune annonce active, le bloc disparaît tout seul.
+#
+#  Pour ajouter une annonce, copiez un bloc qui commence par « - id: »
+#  et changez l'id (un mot unique, sans espace ni accent).
+#  « lien » et « texte_lien » sont facultatifs.
+# ============================================================
+
+- id: menu-du-jour
+  active: true
+  titre: Nouveau, le menu du jour
+  texte: Entrée, plat et dessert pour 35 €, du mardi au dimanche, le midi.
+  lien: /carte
+  texte_lien: Voir la carte

@@ -12,9 +12,11 @@ interface Props {
   description: string;
   langue?: Langue;
   pageActive?: Page;
+  /** id de l'élément du haut de page à attendre avant une transition de page */
+  attendre?: string;
 }
 
-const { titre, description, langue = 'fr', pageActive } = Astro.props;
+const { titre, description, langue = 'fr', pageActive, attendre = 'contenu' } = Astro.props;
 const t = useTranslations(langue);
 const titreComplet = pageActive === 'accueil' ? titre : `${titre} · Donna Carmela`;
 ---
@@ -32,6 +34,20 @@ const titreComplet = pageActive === 'accueil' ? titre : `${titre} · Donna Carme
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <Font cssVariable="--police-titre" preload />
     <Font cssVariable="--police-texte" preload />
+    <!-- Pendant une transition de page, attendre que le haut de page soit prêt
+         (guide Chrome « consistent-cross-document-transitions ») -->
+    <link rel="expect" href={`#${attendre}`} blocking="render" />
+    <!-- « Plongée » : en arrivant depuis l'accueil sur une page qui a un grand
+         dessin en haut, la transition devient un zoom vers la table.
+         Doit être prêt avant le premier affichage, d'où ce petit script ici. -->
+    <script is:inline>
+      addEventListener('pagereveal', (e) => {
+        const depuis = window.navigation?.activation?.from?.url;
+        if (e.viewTransition && depuis && new URL(depuis).pathname === '/' && document.querySelector('[data-plongee]')) {
+          e.viewTransition.types.add('plongee');
+        }
+      });
+    </script>
   </head>
   <body>
     <a class="lien-evitement" href="#contenu">{t('lien.evitement')}</a>

@@ -7,4 +7,14 @@ const infos = defineCollection({
   loader: file('src/data/infos.yaml'),
 });
 
-export const collections = { infos };
+// Annonces de la page d'accueil (src/data/annonces.yaml)
+const annonces = defineCollection({
+  loader: file('src/data/annonces.yaml'),
+});
+
+// Menu du jour (src/data/menu-du-jour.yaml)
+const menuDuJour = defineCollection({
+  loader: file('src/data/menu-du-jour.yaml'),
+});
+
+export const collections = { infos, annonces, menuDuJour };

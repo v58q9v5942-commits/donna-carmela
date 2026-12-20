@@ -62,15 +62,21 @@ Sur chaque page : un menu de navigation et un bouton **« Réserver une table »
 
 ## 4. Page d'accueil — concept « B : la table de Carmela »
 
-- **Ordinateur** : une grande table dressée, vue de dessus, posée sur des carreaux de majolique. Chaque objet de la table mène à une page :
-  - le menu → **La carte**
-  - une vieille photo → **Notre histoire**
-  - un carton d'invitation → **Réservation**
-  - (autres objets possibles pour **Galerie**, **Infos pratiques**…) **[à valider]**
-  - éléments décoratifs : assiette, citrons, verres, nappe.
-- Le nom **Donna Carmela** et la phrase d'accroche sont visibles immédiatement.
-- **Bouton principal** : « Réserver une table ». **Bouton secondaire** : « Voir la carte ». Visibles dès l'arrivée, sans défiler.
-- **Mobile** : l'image de la table reste en haut, puis les objets s'affichent **les uns sous les autres** sous forme de liste illustrée (menu, photo, carton…).
+- **La nappe** : nappe **vichy rouge et blanche** (style trattoria), vue de dessus, **dessinée en code** (pas de photo). Ce côté « trattoria » est réservé à l'accueil ; le reste du site garde la majolique et l'élégance.
+- **Le nom brodé** : « Donna Carmela » et « De Naples à Bruxelles » sont **sur la nappe**, sur un carré de lin blanc à couture pointillée, avec les boutons **« Réserver une table »** (principal) et **« Voir la carte »** (secondaire), visibles dès l'arrivée.
+- **Les objets cliquables** : **dessins « à l'encre »** (traits fins bleu cobalt, touches de jaune, de rouge et d'or, style majolique), posés de travers, avec un petit titre dessous :
+  - un menu → **La carte**
+  - un parchemin (Vésuve, cachet de cire « C ») → **Notre histoire**
+  - un carton d'invitation « Una tavola per voi ? » → **Réservation**
+  - un appareil photo ancien → **Galerie** (choix de Claude, **[à valider]**)
+  - la carte postale de Bruxelles (adresse) → **Infos pratiques** (gardée telle quelle, car l'adresse y est lisible directement)
+  - décor : assiette, verre, citrons.
+- **« Plongée »** : en cliquant sur un dessin, la table zoome et s'efface, et le dessin s'agrandit jusqu'à devenir le haut de la page d'arrivée (transition de page du navigateur). Sans effet sur les navigateurs qui ne la gèrent pas, ni pour les personnes qui préfèrent moins d'animations.
+- **Mobile** : la nappe et le nom brodé en haut, puis les objets **les uns sous les autres** en liste illustrée.
+- **Sous la table** :
+  - **Annonce** modifiable dans `src/data/annonces.yaml` (masquée s'il n'y a rien à annoncer). Annonce d'exemple actuelle **[fictif, à valider]** : le menu du jour.
+  - **Menu du jour** : formule, prix, jours de service (`src/data/menu-du-jour.yaml`).
+  - **Aujourd'hui** : horaires du jour, calculés à l'heure de Bruxelles.
 
 ---
 

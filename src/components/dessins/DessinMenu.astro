@@ -1,0 +1,83 @@
+---
+// Dessin « à l'encre » d'un menu de restaurant (style majolique :
+// traits fins bleu cobalt, touches de jaune et de rouge Pompéi).
+// Purement décoratif : le texte utile est donné à côté du dessin.
+interface Props {
+  class?: string;
+}
+const { class: classe } = Astro.props;
+---
+
+<svg
+  class:list={['dessin-menu', classe]}
+  viewBox="0 0 200 260"
+  width="200"
+  height="260"
+  aria-hidden="true"
+  focusable="false"
+>
+  <!-- Le papier -->
+  <rect x="6" y="6" width="188" height="248" rx="3" fill="#fbf7ee" stroke="#0b3c8c" stroke-width="1.6"></rect>
+  <rect x="14" y="14" width="172" height="232" rx="2" fill="none" stroke="#0b3c8c" stroke-width="0.7"></rect>
+
+  <!-- Petites volutes dans les coins -->
+  <g fill="none" stroke="#c9a24a" stroke-width="1" stroke-linecap="round">
+    <path d="M20 34c0-8 4-14 14-14M20 28c3 0 5-2 5-5"></path>
+    <path d="M180 34c0-8-4-14-14-14M180 28c-3 0-5-2-5-5"></path>
+    <path d="M20 226c0 8 4 14 14 14M20 232c3 0 5 2 5 5"></path>
+    <path d="M180 226c0 8-4 14-14 14M180 232c-3 0-5 2-5 5"></path>
+  </g>
+
+  <!-- Branche de citronnier -->
+  <g stroke="#0b3c8c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M66 46c16-9 52-9 68 0" fill="none"></path>
+    <path d="M82 41c-7-9-4-15 5-17 1 8-1 13-5 17z" fill="#e9efe2"></path>
+    <path d="M118 41c7-9 4-15-5-17-1 8 1 13 5 17z" fill="#e9efe2"></path>
+    <path d="M72 44c-9-3-11-9-7-15 5 4 7 9 7 15z" fill="#e9efe2"></path>
+    <ellipse cx="100" cy="47" rx="10.5" ry="7.5" fill="#f2c230"></ellipse>
+    <path d="M95 44.5c1.5-1.5 3.5-2 5.5-1.8" fill="none" stroke="#ffffff" stroke-width="1"></path>
+  </g>
+
+  <!-- Titre -->
+  <text
+    x="100"
+    y="84"
+    text-anchor="middle"
+    font-size="27"
+    font-style="italic"
+    fill="#0b3c8c"
+    style="font-family: var(--titre)">Menu</text>
+
+  <!-- Filet avec losange -->
+  <path d="M58 96h36M106 96h36" stroke="#a4262c" stroke-width="0.9"></path>
+  <path d="M100 92l4 4-4 4-4-4z" fill="#a4262c"></path>
+
+  <!-- Rubriques et lignes de plats (gribouillis à l'encre) -->
+  <g style="font-family: var(--corps)" font-size="9" letter-spacing="1.6" fill="#a4262c" text-anchor="middle">
+    <text x="100" y="120">ANTIPASTI</text>
+    <text x="100" y="154">PRIMI</text>
+    <text x="100" y="188">PIZZE</text>
+    <text x="100" y="222">DOLCI</text>
+  </g>
+  <g fill="none" stroke="#0b3c8c" stroke-width="0.8" stroke-linecap="round" opacity="0.75">
+    <path d="M66 129q4-2.5 8 0t8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0"></path>
+    <path d="M78 137q4-2.5 8 0t8 0 8 0 8 0 8 0 8 0"></path>
+    <path d="M70 163q4-2.5 8 0t8 0 8 0 8 0 8 0 8 0 8 0 8 0"></path>
+    <path d="M82 171q4-2.5 8 0t8 0 8 0 8 0 8 0"></path>
+    <path d="M66 197q4-2.5 8 0t8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0"></path>
+    <path d="M76 205q4-2.5 8 0t8 0 8 0 8 0 8 0 8 0"></path>
+    <path d="M74 231q4-2.5 8 0t8 0 8 0 8 0 8 0 8 0 8 0"></path>
+  </g>
+</svg>
+
+<style>
+  .dessin-menu {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 200 / 260;
+    /* Même nom sur l'accueil et sur la page Carte (un seul menu dessiné par page) :
+       c'est ce qui permet au navigateur de faire « grandir » le dessin d'une page à l'autre */
+    view-transition-name: dessin-menu;
+  }
+</style>

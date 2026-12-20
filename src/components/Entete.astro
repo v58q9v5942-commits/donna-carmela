@@ -129,6 +129,8 @@ const liens: { page: Page; libelle: string }[] = [
     top: 0;
     z-index: 10;
     background: var(--blanc);
+    /* L'en-tête reste immobile pendant les transitions de page */
+    view-transition-name: entete-site;
   }
 
   .entete-rangee {

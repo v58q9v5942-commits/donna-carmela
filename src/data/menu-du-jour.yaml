@@ -1,0 +1,11 @@
+# ============================================================
+#  MENU DU JOUR
+#  Formule servie le midi (voir les horaires dans infos.yaml).
+#  Le prix est en euros, sans le signe €.
+# ============================================================
+
+menu_du_jour:
+  titre: Menu du jour
+  formule: Entrée, plat et dessert
+  prix: 35
+  service: le midi

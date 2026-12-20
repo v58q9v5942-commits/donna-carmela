@@ -1,0 +1,56 @@
+---
+// Haut de page avec le grand dessin de l'objet de la table.
+// En venant de l'accueil, le petit dessin posé sur la table s'agrandit
+// jusqu'ici : c'est la « plongée ».
+// Utilisation : <EntetePlongee titre="…" texte="…"><DessinMenu slot="dessin" /></EntetePlongee>
+interface Props {
+  titre: string;
+  texte?: string;
+}
+const { titre, texte } = Astro.props;
+---
+
+<header class="entete-plongee conteneur" id="entete-page" data-plongee>
+  <div class="entete-plongee-dessin">
+    <slot name="dessin" />
+  </div>
+  <div class="entete-plongee-texte">
+    <h1>{titre}</h1>
+    {texte && <p>{texte}</p>}
+    <slot />
+  </div>
+</header>
+
+<style>
+  .entete-plongee {
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    padding-block: 2.5rem 1rem;
+    text-align: center;
+  }
+
+  .entete-plongee-dessin {
+    inline-size: min(19rem, 70vw);
+    filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.16));
+  }
+
+  .entete-plongee-texte p {
+    color: var(--texte-doux);
+  }
+
+  @media (width >= 48em) {
+    .entete-plongee {
+      grid-template-columns: auto 1fr;
+      justify-items: start;
+      align-items: center;
+      gap: 3rem;
+      text-align: start;
+      padding-block: 3.5rem 2rem;
+    }
+
+    .entete-plongee-dessin {
+      inline-size: 21rem;
+    }
+  }
+</style>

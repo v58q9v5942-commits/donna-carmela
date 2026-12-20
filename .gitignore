@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # Réglages locaux de Claude Code (permissions personnelles)
 .claude/settings.local.json
+
+# Réglages locaux de Vercel (créés automatiquement)
+.vercel
