@@ -142,7 +142,15 @@ Plats **[fictif]**, inventés pour l'instant, cohérents avec Naples et avec le 
 - Pas de picto végétarien ni piquant.
 
 ### Stockage
-Tous les plats sont dans un **fichier de données séparé du code**, facile à modifier sans toucher au reste du site.
+Tous les plats sont dans un **fichier de données séparé du code**, facile à modifier sans toucher au reste du site : `src/data/carte.yaml` (carte) et `src/data/menu-du-jour.yaml` (les 3 plats du jour, à changer chaque matin).
+
+### Décisions de mise en page (validées)
+- **Une seule page**, avec une **barre des catégories** collée en haut pendant le défilement ; la catégorie visible est surlignée.
+- **Menu du jour** en premier, avec ses **3 plats du jour** (entrée, plat, dessert).
+- Pas de description sous les plats : nom italien, nom français, prix, pictos.
+- Picto **signature** : le **cachet de cire « C »** de Carmela (rouge Pompéi).
+- Pictos d'allergènes **dessinés à l'encre** ; leur nom s'affiche dans une bulle au survol ou au toucher, et une **légende** complète est en bas de page.
+- Vins de Campanie en tableau (verre 15 cl / bouteille 75 cl), sans nom de producteur.
 
 ---
 

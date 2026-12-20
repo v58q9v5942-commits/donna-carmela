@@ -60,6 +60,42 @@ export const ui = {
     'accueil.aujourdhui.lien': 'Tous les horaires',
     'accueil.aujourdhui.ferme': 'Fermé aujourd’hui',
     'accueil.aujourdhui.et': 'et',
+
+    // --- Page « La carte » ---
+    'carte.titre': 'La carte',
+    'carte.intro': 'Les recettes de Carmela et les pizzas d’Enzo, comme à Naples.',
+    'carte.categories': 'Catégories de la carte',
+    'carte.menu-jour.titre': 'Menu del giorno',
+    'carte.menu-jour.service': 'Servi',
+    'carte.menu-jour.entree': 'Entrée',
+    'carte.menu-jour.plat': 'Plat',
+    'carte.menu-jour.dessert': 'Dessert',
+    'carte.allergenes': 'Allergènes',
+    'carte.signature': 'Plat signature : une recette de la famille',
+    'carte.legende.titre': 'Allergènes et plats signature',
+    'carte.legende.texte':
+      'Touchez ou survolez une icône pour voir son nom. Une allergie ou une question ? Parlez-en à notre équipe avant de commander.',
+    'carte.vin': 'Vin',
+    'carte.verre': 'Verre',
+    'carte.bouteille': 'Bouteille',
+    'carte.pas-au-verre': 'Non servi au verre',
+    'carte.navigation': 'Aller à',
+
+    // --- Les 14 allergènes (règlement européen) ---
+    'allergene.gluten': 'Gluten',
+    'allergene.crustaces': 'Crustacés',
+    'allergene.oeufs': 'Œufs',
+    'allergene.poissons': 'Poissons',
+    'allergene.arachides': 'Arachides',
+    'allergene.soja': 'Soja',
+    'allergene.lait': 'Lait',
+    'allergene.fruits_a_coque': 'Fruits à coque',
+    'allergene.celeri': 'Céleri',
+    'allergene.moutarde': 'Moutarde',
+    'allergene.sesame': 'Graines de sésame',
+    'allergene.sulfites': 'Sulfites',
+    'allergene.lupin': 'Lupin',
+    'allergene.mollusques': 'Mollusques',
   },
 } as const;
 

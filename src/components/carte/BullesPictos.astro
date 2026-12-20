@@ -1,0 +1,117 @@
+---
+// Les bulles qui affichent le nom d'un picto (une par allergène + « signature »).
+// Elles sont partagées : tous les pictos « Gluten » de la page ouvrent la même bulle.
+// Guide Chrome « tooltip » : popover="hint" + interestfor, avec solutions
+// de repli pour les navigateurs qui ne connaissent pas encore ces nouveautés.
+import { useTranslations, type Langue } from '../../i18n/ui';
+import type { CodeAllergene } from './IconeAllergene.astro';
+
+interface Props {
+  codes: CodeAllergene[];
+  langue?: Langue;
+}
+const { codes, langue = 'fr' } = Astro.props;
+const t = useTranslations(langue);
+---
+
+{
+  codes.map((code) => (
+    <div class="bulle" id={`bulle-${code}`} popover="hint">
+      {code === 'signature' ? t('carte.signature') : t(`allergene.${code}` as any)}
+    </div>
+  ))
+}
+
+<script>
+  // 1. Navigateurs sans popover="hint" (Safari) : la valeur inconnue devient
+  //    « manual » et la bulle ne se refermerait plus. On la passe en « auto »
+  //    juste avant son ouverture (elle se ferme alors en touchant ailleurs).
+  const sonde = document.createElement('div');
+  sonde.setAttribute('popover', 'hint');
+  if ((sonde as any).popover !== 'hint') {
+    document.addEventListener(
+      'beforetoggle',
+      (e) => {
+        const bulle = e.target as HTMLElement;
+        if ((e as ToggleEvent).newState === 'open' && bulle.classList.contains('bulle')) {
+          bulle.setAttribute('popover', 'auto');
+        }
+      },
+      true,
+    );
+  }
+
+  // 2. Navigateurs sans « interestfor » (ouverture au survol) : petit script
+  //    maison, au lieu d'ajouter une bibliothèque. Souris uniquement ;
+  //    au toucher, c'est le clic (popovertarget) qui ouvre la bulle.
+  if (!('interestForElement' in HTMLButtonElement.prototype)) {
+    let minuteur: number | undefined;
+    for (const bouton of document.querySelectorAll<HTMLButtonElement>('button[interestfor]')) {
+      const bulle = document.getElementById(bouton.getAttribute('interestfor')!);
+      if (!bulle) continue;
+      bouton.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        clearTimeout(minuteur);
+        minuteur = window.setTimeout(() => {
+          try {
+            (bulle as any).showPopover({ source: bouton });
+          } catch {
+            /* déjà ouverte */
+          }
+        }, 250);
+      });
+      bouton.addEventListener('pointerleave', () => {
+        clearTimeout(minuteur);
+        minuteur = window.setTimeout(() => {
+          if (!bulle.matches(':hover')) {
+            try {
+              bulle.hidePopover();
+            } catch {
+              /* déjà fermée */
+            }
+          }
+        }, 200);
+      });
+    }
+  }
+</script>
+
+<style>
+  .bulle {
+    padding: 0.3rem 0.65rem;
+    border: 0;
+    border-radius: 4px;
+    background: var(--cobalt);
+    color: var(--blanc);
+    font-size: 0.85rem;
+    line-height: 1.3;
+    max-inline-size: 16rem;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+  }
+
+  /* Placée juste au-dessus du picto (positionnement par ancre) */
+  @supports (position-area: block-start) {
+    .bulle {
+      inset: auto;
+      margin: 0 0 0.4rem;
+      position-area: block-start;
+      position-try-fallbacks: flip-block;
+    }
+  }
+
+  /* Repli sans positionnement par ancre : bandeau en bas de l'écran */
+  @supports not (position-area: block-start) {
+    .bulle {
+      position: fixed;
+      inset: auto 1rem 1rem;
+      margin: 0 auto;
+      text-align: center;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bulle {
+      border: 1px solid CanvasText;
+    }
+  }
+</style>

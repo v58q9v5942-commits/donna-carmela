@@ -1,0 +1,268 @@
+# ============================================================
+#  LA CARTE DE DONNA CARMELA
+#  Tous les plats et boissons affichés sur la page « La carte ».
+#  (Plats fictifs, inventés pour la démonstration.)
+#
+#  Pour chaque catégorie :
+#    titre        : nom italien de la catégorie (ex. Antipasti)
+#    titre_fr     : traduction affichée en dessous (ex. Entrées)
+#    plats        : la liste des plats
+#
+#  Pour chaque plat :
+#    nom          : nom italien (le titre du plat)
+#    nom_fr       : nom français, affiché en dessous
+#    prix         : prix en euros, sans le signe € (ex. 14 ou 4.5)
+#    signature    : oui → affiche le cachet « C » (plat emblématique)
+#    allergenes   : liste parmi les 14 allergènes officiels :
+#                   gluten, crustaces, oeufs, poissons, arachides,
+#                   soja, lait, fruits_a_coque, celeri, moutarde,
+#                   sesame, sulfites, lupin, mollusques
+#
+#  Pour les vins : prix_verre et prix_bouteille à la place de prix
+#  (laisser prix_verre vide si le vin n'est servi qu'en bouteille).
+#
+#  L'ordre dans ce fichier est l'ordre d'affichage sur le site.
+# ============================================================
+
+antipasti:
+  titre: Antipasti
+  titre_fr: Entrées
+  plats:
+    - nom: Frittatina di pasta
+      nom_fr: Frittatina de pâtes, béchamel et petits pois
+      prix: 9
+      allergenes: [gluten, oeufs, lait]
+    - nom: Crocchè di patate
+      nom_fr: Croquettes de pommes de terre et provola
+      prix: 10
+      allergenes: [gluten, oeufs, lait]
+    - nom: Parmigiana di melanzane di Carmela
+      nom_fr: Aubergines à la parmesane de Carmela
+      prix: 15
+      signature: oui
+      allergenes: [gluten, oeufs, lait]
+    - nom: Burrata e pomodorini del piennolo
+      nom_fr: Burrata et tomates cerises du Vésuve
+      prix: 16
+      allergenes: [lait]
+    - nom: Polpo alla Luciana
+      nom_fr: Poulpe mijoté à la Luciana
+      prix: 18
+      allergenes: [mollusques]
+    - nom: Tagliere napoletano
+      nom_fr: Planche de charcuteries et fromages, à partager
+      prix: 22
+      allergenes: [lait, fruits_a_coque]
+
+primi:
+  titre: Primi
+  titre_fr: Pâtes
+  plats:
+    - nom: Pasta e patate con provola
+      nom_fr: Pâtes et pommes de terre à la provola
+      prix: 19
+      allergenes: [gluten, lait, celeri]
+    - nom: Gnocchi alla sorrentina
+      nom_fr: Gnocchis à la sorrentine
+      prix: 19
+      allergenes: [gluten, oeufs, lait]
+    - nom: Ziti alla Genovese di Carmela
+      nom_fr: Ziti à la Genovese, oignons et bœuf mijotés
+      prix: 22
+      signature: oui
+      allergenes: [gluten, lait, celeri, sulfites]
+    - nom: Paccheri al ragù napoletano
+      nom_fr: Paccheri au ragù napolitain
+      prix: 22
+      allergenes: [gluten, lait, celeri, sulfites]
+    - nom: Spaghetti alle vongole
+      nom_fr: Spaghetti aux palourdes
+      prix: 26
+      allergenes: [gluten, mollusques, sulfites]
+    - nom: Linguine allo scoglio
+      nom_fr: Linguine aux fruits de mer
+      prix: 29
+      allergenes: [gluten, crustaces, mollusques, poissons, sulfites]
+
+pizze:
+  titre: Pizze
+  titre_fr: Pizzas, le domaine d'Enzo
+  plats:
+    - nom: Marinara
+      nom_fr: Tomate, ail et origan
+      prix: 12
+      allergenes: [gluten]
+    - nom: Margherita
+      nom_fr: Tomate, fior di latte et basilic
+      prix: 14
+      allergenes: [gluten, lait]
+    - nom: Montanara
+      nom_fr: Pizza frite, tomate et parmesan
+      prix: 16
+      allergenes: [gluten, lait]
+    - nom: Diavola
+      nom_fr: Tomate, mozzarella et salami piquant
+      prix: 17
+      allergenes: [gluten, lait]
+    - nom: Salsiccia e friarielli
+      nom_fr: Saucisse et brocolis napolitains
+      prix: 19
+      allergenes: [gluten, lait]
+    - nom: La pizza di Enzo
+      nom_fr: Mortadelle, burrata et pistache
+      prix: 22
+      signature: oui
+      allergenes: [gluten, lait, fruits_a_coque]
+
+secondi:
+  titre: Secondi
+  titre_fr: Viandes et poissons
+  plats:
+    - nom: Pollo alla cacciatora
+      nom_fr: Poulet à la chasseur
+      prix: 26
+      allergenes: [celeri, sulfites]
+    - nom: Frittura di paranza
+      nom_fr: Friture de petits poissons
+      prix: 26
+      allergenes: [gluten, poissons]
+    - nom: Braciola al ragù della domenica
+      nom_fr: Paupiette de bœuf au ragù du dimanche
+      prix: 28
+      signature: oui
+      allergenes: [lait, fruits_a_coque, celeri, sulfites]
+    - nom: Coniglio all'ischitana
+      nom_fr: Lapin à la mode d'Ischia
+      prix: 29
+      allergenes: [sulfites]
+    - nom: Pesce all'acqua pazza
+      nom_fr: Poisson du jour en « eau folle »
+      prix: 32
+      allergenes: [poissons, celeri]
+
+dolci:
+  titre: Dolci
+  titre_fr: Desserts
+  plats:
+    - nom: Sfogliatella riccia
+      nom_fr: Sfogliatella, feuilleté à la ricotta
+      prix: 9
+      allergenes: [gluten, oeufs, lait]
+    - nom: Babà al rum
+      nom_fr: Baba au rhum
+      prix: 10
+      signature: oui
+      allergenes: [gluten, oeufs, lait]
+    - nom: Pastiera napoletana
+      nom_fr: Tarte de Pâques napolitaine
+      prix: 10
+      allergenes: [gluten, oeufs, lait]
+    - nom: Tiramisù
+      nom_fr: Tiramisu
+      prix: 10
+      allergenes: [gluten, oeufs, lait]
+    - nom: Delizia al limone
+      nom_fr: Délice au citron d'Amalfi
+      prix: 11
+      allergenes: [gluten, oeufs, lait]
+
+# ------------------------------------------------------------
+#  BOISSONS : rangées en sous-catégories (« groupes »)
+# ------------------------------------------------------------
+bevande:
+  titre: Bevande
+  titre_fr: Boissons
+  groupes:
+    - titre: Vini della Campania
+      titre_fr: Vins de Campanie (verre 15 cl, bouteille 75 cl)
+      vins:
+        - nom: Falanghina
+          nom_fr: Blanc, frais et fruité
+          prix_verre: 8
+          prix_bouteille: 38
+          allergenes: [sulfites]
+        - nom: Greco di Tufo
+          nom_fr: Blanc, minéral
+          prix_verre: 9
+          prix_bouteille: 44
+          allergenes: [sulfites]
+        - nom: Fiano di Avellino
+          nom_fr: Blanc, ample et floral
+          prix_verre: 10
+          prix_bouteille: 48
+          allergenes: [sulfites]
+        - nom: Lacryma Christi rosso
+          nom_fr: Rouge, des pentes du Vésuve
+          prix_verre: 9
+          prix_bouteille: 42
+          allergenes: [sulfites]
+        - nom: Aglianico
+          nom_fr: Rouge, épicé
+          prix_verre: 10
+          prix_bouteille: 46
+          allergenes: [sulfites]
+        - nom: Taurasi
+          nom_fr: Rouge, grand vin de garde
+          prix_verre:
+          prix_bouteille: 78
+          allergenes: [sulfites]
+    - titre: Cocktail
+      titre_fr: Cocktails
+      plats:
+        - nom: Spritz
+          nom_fr: Apéritif à l'orange amère et prosecco
+          prix: 12
+          allergenes: [sulfites]
+        - nom: Limoncello spritz
+          nom_fr: Limoncello, prosecco et eau pétillante
+          prix: 12
+          allergenes: [sulfites]
+        - nom: Negroni
+          nom_fr: Gin, vermouth rouge et bitter
+          prix: 13
+          allergenes: [sulfites]
+    - titre: Bibite
+      titre_fr: Softs
+      plats:
+        - nom: Acqua naturale o frizzante
+          nom_fr: Eau plate ou pétillante (75 cl)
+          prix: 6
+        - nom: Chinotto
+          nom_fr: Soda aux agrumes amers
+          prix: 4.5
+        - nom: Aranciata
+          nom_fr: Soda à l'orange
+          prix: 4.5
+        - nom: Limonata della casa
+          nom_fr: Limonade maison
+          prix: 5
+    - titre: Caffè
+      titre_fr: Cafés napolitains
+      plats:
+        - nom: Espresso
+          nom_fr: Expresso
+          prix: 3
+        - nom: Cappuccino
+          nom_fr: Cappuccino
+          prix: 4
+          allergenes: [lait]
+        - nom: Caffè alla nocciola
+          nom_fr: Café crème de noisette
+          prix: 4.5
+          allergenes: [lait, fruits_a_coque]
+    - titre: Digestivi
+      titre_fr: Digestifs
+      plats:
+        - nom: Limoncello della casa
+          nom_fr: Limoncello maison
+          prix: 6
+        - nom: Finocchietto
+          nom_fr: Liqueur de fenouil sauvage
+          prix: 6
+        - nom: Nocino
+          nom_fr: Liqueur de noix vertes
+          prix: 7
+          allergenes: [fruits_a_coque]
+        - nom: Grappa
+          nom_fr: Eau-de-vie de marc de raisin
+          prix: 8

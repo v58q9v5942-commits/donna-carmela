@@ -1,0 +1,104 @@
+---
+// Une ligne de la carte : nom italien, prix, nom français et pictos.
+import Picto from './Picto.astro';
+import type { CodeAllergene } from './IconeAllergene.astro';
+import { useTranslations, type Langue } from '../../i18n/ui';
+import { formaterPrix } from '../../utils/format';
+
+interface Props {
+  nom: string;
+  nom_fr?: string;
+  prix?: number;
+  signature?: unknown;
+  allergenes?: CodeAllergene[];
+  /** Niveau du titre du plat (h3 dans une catégorie, h4 dans un groupe de boissons) */
+  niveau?: 3 | 4;
+  langue?: Langue;
+}
+const { nom, nom_fr, prix, signature, allergenes = [], niveau = 3, langue = 'fr' } = Astro.props;
+const t = useTranslations(langue);
+const Titre = `h${niveau}` as 'h3' | 'h4';
+---
+
+<li class="plat">
+  <div class="plat-ligne">
+    <Titre class="plat-nom" lang="it">{nom}</Titre>
+    {signature && <Picto code="signature" langue={langue} />}
+    {
+      prix !== undefined && (
+        <>
+          <span class="plat-pointilles" aria-hidden="true" />
+          <p class="plat-prix">{formaterPrix(prix)}</p>
+        </>
+      )
+    }
+  </div>
+  {nom_fr && nom_fr !== nom && <p class="plat-fr">{nom_fr}</p>}
+  {
+    allergenes.length > 0 && (
+      <ul class="plat-pictos" aria-label={t('carte.allergenes')}>
+        {allergenes.map((code) => (
+          <li>
+            <Picto code={code} langue={langue} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</li>
+
+<style>
+  .plat {
+    padding-block: 0.9rem;
+    border-block-end: 1px solid #e6e2d8;
+  }
+
+  .plat-ligne {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .plat-nom {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.25;
+  }
+
+  .plat-ligne :global(.picto-signature) {
+    align-self: center;
+    flex-shrink: 0;
+  }
+
+  /* Les points qui relient le nom au prix, comme sur une carte imprimée */
+  .plat-pointilles {
+    flex: 1;
+    min-inline-size: 1.5rem;
+    border-block-end: 1.5px dotted #b9b2a3;
+    translate: 0 -0.3em;
+  }
+
+  .plat-prix {
+    margin: 0;
+    font-family: var(--titre);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--cobalt);
+    white-space: nowrap;
+  }
+
+  .plat-fr {
+    margin: 0.15rem 0 0;
+    color: var(--texte-doux);
+    font-size: 0.95rem;
+  }
+
+  .plat-pictos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

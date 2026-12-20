@@ -71,3 +71,19 @@ Menu, parchemin, carton d'invitation et appareil photo dessinés à l'encre ; ha
 | /galerie | ordinateur | 100 | 100 | 100 | 100 | 0.25 | 0.009 | 0 |
 
 **Résultat** : ✅ tous les objectifs atteints.
+
+---
+
+## Étape 3 — La carte (plats, menu du jour, boissons, allergènes)
+
+**Date** : 20 décembre 2026 · **Lighthouse** 13.9.1
+**Pages mesurées** : `/carte` (page construite) et l'accueil (le bloc « Menu du jour » utilise le nouveau format de prix).
+
+| Page | Appareil | Perf. | Access. | Bonnes prat. | SEO | LCP (s) | CLS | TBT (ms) |
+|---|---|---|---|---|---|---|---|---|
+| / | mobile | 100 | 100 | 100 | 100 | 1.09 | 0.000 | 0 |
+| / | ordinateur | 100 | 100 | 100 | 100 | 0.24 | 0.009 | 0 |
+| /carte | mobile | 100 | 100 | 100 | 100 | 0.99 | 0.000 | 0 |
+| /carte | ordinateur | 100 | 100 | 100 | 100 | 0.27 | 0.009 | 0 |
+
+**Résultat** : ✅ tous les objectifs atteints, malgré 45 plats et une centaine de pictos sur la page (tout est en SVG léger, aucune bibliothèque ajoutée).

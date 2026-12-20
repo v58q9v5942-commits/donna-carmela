@@ -2,6 +2,12 @@
 #  MENU DU JOUR
 #  Formule servie le midi (voir les horaires dans infos.yaml).
 #  Le prix est en euros, sans le signe €.
+#
+#  Chaque matin, il suffit de changer les trois plats ci-dessous
+#  (entree, plat, dessert). Les allergènes se notent comme dans
+#  carte.yaml : gluten, crustaces, oeufs, poissons, arachides,
+#  soja, lait, fruits_a_coque, celeri, moutarde, sesame,
+#  sulfites, lupin, mollusques.
 # ============================================================
 
 menu_du_jour:
@@ -9,3 +15,15 @@ menu_du_jour:
   formule: Entrée, plat et dessert
   prix: 35
   service: le midi
+  entree:
+    nom: Zuppa di cozze
+    nom_fr: Soupe de moules à la tomate
+    allergenes: [gluten, mollusques, celeri]
+  plat:
+    nom: Polpette al sugo
+    nom_fr: Boulettes de bœuf à la sauce tomate
+    allergenes: [gluten, oeufs, lait]
+  dessert:
+    nom: Torta caprese
+    nom_fr: Gâteau chocolat et amandes de Capri
+    allergenes: [oeufs, lait, fruits_a_coque]

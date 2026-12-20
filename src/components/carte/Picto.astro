@@ -1,0 +1,68 @@
+---
+// Un picto (allergène ou « signature ») qu'on peut survoler ou toucher
+// pour voir son nom dans une petite bulle (guide Chrome « tooltip »).
+// - Le nom est aussi donné aux lecteurs d'écran (aria-label).
+// - tabindex="-1" : on évite des dizaines d'arrêts au clavier sur la carte ;
+//   les noms restent lisibles dans la légende en bas de page.
+// Les bulles elles-mêmes sont créées une seule fois par <BullesPictos />.
+import IconeAllergene, { type CodeAllergene } from './IconeAllergene.astro';
+import { useTranslations, type Langue } from '../../i18n/ui';
+
+interface Props {
+  code: CodeAllergene;
+  langue?: Langue;
+}
+const { code, langue = 'fr' } = Astro.props;
+const t = useTranslations(langue);
+const nom = code === 'signature' ? t('carte.signature') : t(`allergene.${code}` as any);
+const bulle = `bulle-${code}`;
+---
+
+<button
+  type="button"
+  class:list={['picto', { 'picto-signature': code === 'signature' }]}
+  tabindex="-1"
+  aria-label={nom}
+  interestfor={bulle}
+  popovertarget={bulle}
+  popovertargetaction="show"
+>
+  <IconeAllergene code={code} />
+</button>
+
+<style>
+  .picto {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding: 0.3rem;
+    border: 0;
+    border-radius: 50%;
+    background: #eef2f9;
+    color: var(--cobalt);
+    cursor: help;
+    /* Bulle ouverte plus vite quand on passe d'un picto à l'autre */
+    --interest-delay-start: 0.25s;
+    interest-delay-start: var(--interest-delay-start);
+  }
+
+  .picto-signature {
+    padding: 0;
+    background: none;
+  }
+
+  .picto:hover {
+    background: #dfe6f3;
+  }
+
+  .picto-signature:hover {
+    background: none;
+  }
+
+  @media (forced-colors: active) {
+    .picto {
+      border: 1px solid ButtonText;
+    }
+  }
+</style>

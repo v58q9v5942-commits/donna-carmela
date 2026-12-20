@@ -12,9 +12,14 @@ const annonces = defineCollection({
   loader: file('src/data/annonces.yaml'),
 });
 
+// La carte : plats et boissons (src/data/carte.yaml)
+const carte = defineCollection({
+  loader: file('src/data/carte.yaml'),
+});
+
 // Menu du jour (src/data/menu-du-jour.yaml)
 const menuDuJour = defineCollection({
   loader: file('src/data/menu-du-jour.yaml'),
 });
 
-export const collections = { infos, annonces, menuDuJour };
+export const collections = { infos, annonces, menuDuJour, carte };

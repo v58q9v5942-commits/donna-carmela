@@ -3,6 +3,7 @@
 // Les contenus viennent de src/data/annonces.yaml, menu-du-jour.yaml et infos.yaml.
 import { getCollection, getEntry } from 'astro:content';
 import { useTranslations, cheminVers, type Langue } from '../../i18n/ui';
+import { periodeMidi, formaterPrix } from '../../utils/format';
 
 interface Props {
   langue?: Langue;
@@ -18,9 +19,7 @@ const menu = (await getEntry('menuDuJour', 'menu_du_jour'))!.data as any;
 const horaires = (await getEntry('infos', 'horaires'))!.data as any;
 
 // Jours où le menu du jour est servi (ceux qui ont un service le midi)
-const joursMidi = horaires.jours.filter((j: any) => j.midi).map((j: any) => j.jour.toLowerCase());
-const periodeMidi =
-  joursMidi.length > 1 ? `du ${joursMidi[0]} au ${joursMidi[joursMidi.length - 1]}` : joursMidi[0];
+const joursMidi = periodeMidi(horaires.jours);
 
 // Textes utilisés par le petit script « Aujourd'hui »
 const textes = {
@@ -48,8 +47,8 @@ const textes = {
   <article class="bloc">
     <p class="bloc-etiquette">{menu.titre}</p>
     <h2>{menu.formule}</h2>
-    <p class="bloc-prix">{menu.prix} €</p>
-    <p>Servi {menu.service}, {periodeMidi}.</p>
+    <p class="bloc-prix">{formaterPrix(menu.prix)}</p>
+    <p>Servi {menu.service}, {joursMidi}.</p>
     <a class="bloc-lien" href={cheminVers('carte', langue)}>{t('accueil.menu-jour.lien')}</a>
   </article>
 

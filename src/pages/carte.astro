@@ -1,19 +1,557 @@
 ---
 // Page « La carte ».
-// Le haut de page reprend le menu dessiné de l'accueil, en grand.
-// La carte elle-même (plats, prix…) sera construite à l'étape suivante.
+// - Le haut de page reprend le menu dessiné de l'accueil (la « plongée »).
+// - Une barre des catégories reste visible en haut pendant qu'on fait défiler.
+// - Tous les plats viennent de src/data/carte.yaml,
+//   le menu du jour de src/data/menu-du-jour.yaml.
+import { readFileSync } from 'node:fs';
+import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import EntetePlongee from '../components/EntetePlongee.astro';
 import DessinMenu from '../components/dessins/DessinMenu.astro';
+import Plat from '../components/carte/Plat.astro';
+import Picto from '../components/carte/Picto.astro';
+import BullesPictos from '../components/carte/BullesPictos.astro';
+import IconeAllergene, { type CodeAllergene } from '../components/carte/IconeAllergene.astro';
+import { useTranslations } from '../i18n/ui';
+import { formaterPrix, periodeMidi } from '../utils/format';
+
+const langue = 'fr';
+const t = useTranslations(langue);
+
+// Les catégories, dans l'ordre où elles sont écrites dans carte.yaml
+// (Astro les range sinon par ordre alphabétique)
+const ordre = [...readFileSync('src/data/carte.yaml', 'utf8').matchAll(/^([a-z_]+):/gm)].map((m) => m[1]);
+const categories = (await getCollection('carte'))
+  .map((c) => ({ id: c.id, ...(c.data as any) }))
+  .sort((a, b) => ordre.indexOf(a.id) - ordre.indexOf(b.id));
+const menu = (await getEntry('menuDuJour', 'menu_du_jour'))!.data as any;
+const horaires = (await getEntry('infos', 'horaires'))!.data as any;
+
+const coursesMenu = [
+  { cle: 'entree', libelle: t('carte.menu-jour.entree') },
+  { cle: 'plat', libelle: t('carte.menu-jour.plat') },
+  { cle: 'dessert', libelle: t('carte.menu-jour.dessert') },
+].filter((c) => menu[c.cle]);
+
+// Les 14 allergènes officiels, dans l'ordre de la réglementation
+const tousAllergenes: CodeAllergene[] = [
+  'gluten', 'crustaces', 'oeufs', 'poissons', 'arachides', 'soja', 'lait',
+  'fruits_a_coque', 'celeri', 'moutarde', 'sesame', 'sulfites', 'lupin', 'mollusques',
+];
+
+// Liens de la barre des catégories
+const liens = [
+  { id: 'menu-du-jour', titre: t('carte.menu-jour.titre') },
+  ...categories.map((c) => ({ id: c.id, titre: c.titre })),
+];
 ---
 
 <Base
   titre="La carte"
-  description="La carte napolitaine de Donna Carmela : antipasti, pâtes, pizzas, desserts et boissons."
+  description="La carte napolitaine de Donna Carmela : antipasti, pâtes, pizzas, viandes et poissons, desserts, vins de Campanie et cafés."
   pageActive="carte"
   attendre="entete-page"
 >
-  <EntetePlongee titre="La carte" texte="Cette page est en préparation.">
+  <EntetePlongee titre={t('carte.titre')} texte={t('carte.intro')}>
     <DessinMenu slot="dessin" />
   </EntetePlongee>
+
+  <!-- Barre des catégories (guide Chrome « scrollspy ») -->
+  <nav class="categories" aria-label={t('carte.categories')}>
+    <ul class="categories-liste">
+      {
+        liens.map((l) => (
+          <li>
+            <a href={`#${l.id}`} lang="it">
+              {l.titre}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class="conteneur carte">
+    <!-- Menu du jour -->
+    <section class="menu-jour" id="menu-du-jour" tabindex="-1" aria-labelledby="titre-menu-jour">
+      <div class="menu-jour-entete">
+        <h2 id="titre-menu-jour">
+          <span lang="it">{t('carte.menu-jour.titre')}</span>
+          <span class="categorie-fr">{menu.titre}</span>
+        </h2>
+        <p class="menu-jour-prix">{formaterPrix(menu.prix)}</p>
+      </div>
+      <p class="menu-jour-service">
+        {menu.formule} · {t('carte.menu-jour.service')} {menu.service}, {periodeMidi(horaires.jours)}.
+      </p>
+      <ul class="menu-jour-plats">
+        {
+          coursesMenu.map((c) => (
+            <li class="menu-jour-course">
+              <p class="menu-jour-etape">{c.libelle}</p>
+              <ul class="liste-plats">
+                <Plat nom={menu[c.cle].nom} nom_fr={menu[c.cle].nom_fr} allergenes={menu[c.cle].allergenes} />
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Les catégories de la carte -->
+    {
+      categories.map((cat) => (
+        <section class="categorie" id={cat.id} tabindex="-1" aria-labelledby={`titre-${cat.id}`}>
+          <h2 id={`titre-${cat.id}`}>
+            <span lang="it">{cat.titre}</span>
+            <span class="categorie-fr">{cat.titre_fr}</span>
+          </h2>
+
+          {cat.plats && (
+            <ul class="liste-plats colonnes">
+              {cat.plats.map((p: any) => (
+                <Plat {...p} langue={langue} />
+              ))}
+            </ul>
+          )}
+
+          {cat.groupes?.map((g: any) => (
+            <div class="groupe">
+              <h3>
+                <span lang="it">{g.titre}</span>
+                <span class="categorie-fr">{g.titre_fr}</span>
+              </h3>
+
+              {g.vins && (
+                <table class="vins">
+                  <caption class="visuellement-cache">{g.titre_fr}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">{t('carte.vin')}</th>
+                      <th scope="col">{t('carte.verre')}</th>
+                      <th scope="col">{t('carte.bouteille')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {g.vins.map((v: any) => (
+                      <tr>
+                        <th scope="row">
+                          <span class="plat-nom-vin" lang="it">{v.nom}</span>
+                          <span class="plat-fr">{v.nom_fr}</span>
+                          {v.allergenes?.length > 0 && (
+                            <ul class="plat-pictos" aria-label={t('carte.allergenes')}>
+                              {v.allergenes.map((code: CodeAllergene) => (
+                                <li>
+                                  <Picto code={code} langue={langue} />
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </th>
+                        <td>
+                          {v.prix_verre ? (
+                            formaterPrix(v.prix_verre)
+                          ) : (
+                            <>
+                              <span aria-hidden="true">—</span>
+                              <span class="visuellement-cache">{t('carte.pas-au-verre')}</span>
+                            </>
+                          )}
+                        </td>
+                        <td>{formaterPrix(v.prix_bouteille)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+
+              {g.plats && (
+                <ul class="liste-plats colonnes">
+                  {g.plats.map((p: any) => (
+                    <Plat {...p} niveau={4} langue={langue} />
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </section>
+      ))
+    }
+
+    <!-- Légende des pictos -->
+    <section class="legende" aria-labelledby="titre-legende">
+      <h2 id="titre-legende">{t('carte.legende.titre')}</h2>
+      <p>{t('carte.legende.texte')}</p>
+      <ul class="legende-liste">
+        <li>
+          <span class="legende-icone"><IconeAllergene code="signature" /></span>
+          {t('carte.signature')}
+        </li>
+        {
+          tousAllergenes.map((code) => (
+            <li>
+              <span class="legende-icone picto-fond">
+                <IconeAllergene code={code} />
+              </span>
+              {t(`allergene.${code}` as any)}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+
+  <BullesPictos codes={['signature', ...tousAllergenes]} langue={langue} />
 </Base>
+
+<script>
+  // Barre des catégories : indique la catégorie visible à l'écran
+  // (guide Chrome « scrollspy »). Les navigateurs récents le font en CSS
+  // (scroll-target-group) ; ce script recopie l'état pour les lecteurs d'écran,
+  // et prend le relais dans les autres navigateurs.
+  const liens = [...document.querySelectorAll<HTMLAnchorElement>('.categories a')];
+  const barre = document.querySelector<HTMLElement>('.categories-liste');
+
+  // Garde le lien actif visible dans la barre (utile sur mobile, où elle défile)
+  function montrer(lien: HTMLAnchorElement) {
+    if (!barre) return;
+    const gauche = lien.offsetLeft - barre.clientWidth / 2 + lien.clientWidth / 2;
+    barre.scrollTo({ left: gauche, behavior: 'smooth' });
+  }
+
+  // avecClasse : seulement dans les navigateurs sans suivi natif
+  // (sinon le navigateur surligne déjà le bon lien lui-même)
+  function marquer(actif: HTMLAnchorElement | null, avecClasse = false) {
+    for (const lien of liens) {
+      const estActif = lien === actif;
+      if (avecClasse) lien.classList.toggle('target-current', estActif);
+      if (estActif) lien.setAttribute('aria-current', 'true');
+      else lien.removeAttribute('aria-current');
+    }
+    if (actif) montrer(actif);
+  }
+
+  if (CSS.supports('scroll-target-group: auto')) {
+    const synchroniser = () => marquer(document.querySelector('.categories a:target-current'));
+    synchroniser();
+    document.addEventListener('scrollend', synchroniser);
+  } else {
+    const observateur = new IntersectionObserver(
+      (entrees) => {
+        for (const entree of entrees) {
+          if (entree.isIntersecting) {
+            marquer(liens.find((l) => l.hash === `#${entree.target.id}`) ?? null, true);
+          }
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    for (const lien of liens) {
+      const section = document.getElementById(lien.hash.slice(1));
+      if (section) observateur.observe(section);
+    }
+  }
+</script>
+
+<style>
+  /* Les ancres (#pizze…) s'arrêtent sous l'en-tête et la barre des catégories */
+  :global(html:has(.categories)) {
+    scroll-padding-top: calc(var(--hauteur-entete) + 14px + 3.75rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:has(.categories)) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* ---------- Barre des catégories ---------- */
+  .categories {
+    position: sticky;
+    /* Juste sous l'en-tête du site (sa hauteur + la frise de majolique) */
+    top: calc(var(--hauteur-entete) + 14px);
+    z-index: 5;
+    background: rgb(255 255 255 / 0.96);
+    border-block: 1px solid #e6e2d8;
+  }
+
+  .categories-liste {
+    /* Active le suivi automatique de la section visible */
+    scroll-target-group: auto;
+    display: flex;
+    gap: 0.25rem;
+    max-inline-size: var(--largeur-max);
+    margin: 0 auto;
+    padding: 0.5rem var(--marge);
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .categories-liste li {
+    flex-shrink: 0;
+  }
+
+  .categories a {
+    display: block;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-family: var(--titre);
+    font-size: 1.05rem;
+    color: var(--cobalt);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .categories a:hover {
+    background: #eef2f9;
+  }
+
+  /* Catégorie visible : fond cobalt (pas seulement une couleur de texte) */
+  .categories a:is(:target-current, .target-current) {
+    background: var(--cobalt);
+    color: var(--blanc);
+  }
+
+  /* ---------- Contenu ---------- */
+  .carte {
+    padding-block: 1.5rem 4rem;
+  }
+
+  .carte section {
+    padding-block: 2rem;
+  }
+
+  .carte section:focus {
+    outline: none;
+  }
+
+  .carte h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.9rem;
+    margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 1.6rem + 1.8vw, 2.75rem);
+    font-style: italic;
+  }
+
+  .categorie-fr {
+    font-family: var(--corps);
+    font-style: normal;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pompei);
+  }
+
+  .categorie + .categorie,
+  .legende {
+    border-block-start: 1px solid #e6e2d8;
+  }
+
+  .liste-plats {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Deux colonnes sur grand écran */
+  @media (width >= 62em) {
+    .colonnes {
+      columns: 2;
+      column-gap: 4rem;
+    }
+
+    .colonnes > :global(li) {
+      break-inside: avoid;
+    }
+  }
+
+  /* ---------- Menu du jour ---------- */
+  .menu-jour {
+    margin-block-end: 1rem;
+    padding: 1.75rem clamp(1.25rem, 4vw, 2.5rem) !important;
+    background: #fbf7ee;
+    border: 1px solid #e6dcc4;
+    border-radius: 4px;
+    outline: 1px solid var(--or);
+    outline-offset: -0.5rem;
+  }
+
+  .menu-jour-entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .menu-jour-entete h2 {
+    margin-block-end: 0.25rem;
+  }
+
+  .menu-jour-prix {
+    margin: 0;
+    font-family: var(--titre);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--pompei);
+  }
+
+  .menu-jour-service {
+    margin: 0 0 1rem;
+    color: var(--texte-doux);
+  }
+
+  .menu-jour-plats {
+    display: grid;
+    gap: 0 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .menu-jour-etape {
+    margin: 0;
+    padding-block-start: 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pompei);
+  }
+
+  .menu-jour :global(.plat) {
+    border: 0;
+    padding-block-start: 0.25rem;
+  }
+
+  /* ---------- Boissons ---------- */
+  .groupe {
+    margin-block-start: 1.75rem;
+  }
+
+  .groupe h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    margin: 0 0 0.25rem;
+    font-size: 1.5rem;
+  }
+
+  .groupe h3 .categorie-fr {
+    font-size: 0.8rem;
+  }
+
+  .vins {
+    inline-size: 100%;
+    border-collapse: collapse;
+  }
+
+  .vins th,
+  .vins td {
+    padding: 0.8rem 0;
+    border-block-end: 1px solid #e6e2d8;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .vins thead th {
+    padding-block: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texte-doux);
+  }
+
+  .vins td,
+  .vins thead th:not(:first-child) {
+    inline-size: 5.5rem;
+    text-align: end;
+  }
+
+  .vins td {
+    font-family: var(--titre);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--cobalt);
+    white-space: nowrap;
+  }
+
+  .vins tbody th {
+    font-weight: normal;
+    padding-inline-end: 1rem;
+  }
+
+  .plat-nom-vin {
+    display: block;
+    font-family: var(--titre);
+    font-size: 1.2rem;
+    color: var(--cobalt);
+  }
+
+  .vins .plat-fr {
+    display: block;
+    color: var(--texte-doux);
+    font-size: 0.95rem;
+  }
+
+  .vins .plat-pictos {
+    display: flex;
+    gap: 0.35rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* ---------- Légende ---------- */
+  .legende h2 {
+    font-size: 1.75rem;
+  }
+
+  .legende > p {
+    max-inline-size: 60ch;
+    color: var(--texte-doux);
+  }
+
+  .legende-liste {
+    display: grid;
+    gap: 0.6rem 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .legende-liste li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .legende-icone {
+    display: inline-grid;
+    flex-shrink: 0;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    color: var(--cobalt);
+  }
+
+  .picto-fond {
+    padding: 0.2rem;
+    border-radius: 50%;
+    background: #eef2f9;
+  }
+
+  @media (forced-colors: active) {
+    .categories a:is(:target-current, .target-current) {
+      outline: 2px solid CanvasText;
+    }
+  }
+</style>
