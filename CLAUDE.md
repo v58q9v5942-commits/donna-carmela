@@ -32,10 +32,12 @@ Ce fichier dit **comment travailler** sur ce projet. Ce qu'on construit est déc
 Pour chaque étape (en général une page ou un élément) :
 
 1. **Annoncer** ce que tu vas faire, en quelques lignes.
-2. **Le faire.**
-3. **Le montrer** : lancer le site en local et vérifier le rendu **sur ordinateur et sur mobile**.
-4. **Attendre la validation** avant de passer à l'étape suivante.
-5. Une fois validé, **enregistrer l'étape avec Git** (commit avec un message clair en français).
+2. **Consulter les guides** modern-web-guidance liés à la tâche (voir §6.1).
+3. **Le faire.**
+4. **Le montrer** : lancer le site en local et vérifier le rendu **sur ordinateur et sur mobile**.
+5. **Mesurer avec Lighthouse** la version finale et noter les résultats (voir §6.2 à §6.5).
+6. **Attendre la validation** avant de passer à l'étape suivante.
+7. Une fois validé et les objectifs atteints, **enregistrer l'étape avec Git** (commit avec un message clair en français).
 
 Ne jamais enchaîner plusieurs étapes sans validation. Ne jamais faire de modifications hors du périmètre demandé sans en parler d'abord.
 
@@ -89,7 +91,52 @@ Mettre à jour `BRIEF.md` dès qu'une décision change ou qu'un point **[à vali
 
 ---
 
-## 6. Contenus et images
+## 6. Bonnes pratiques web (Chrome)
+
+Sur le projet précédent, ces outils n'ont été utilisés qu'à la fin et il a fallu beaucoup corriger après coup. Ici, on les utilise **dès le début**.
+
+### 6.1 Consulter les guides avant de coder
+Avant **chaque tâche HTML, CSS ou JavaScript**, consulter le skill **modern-web-guidance** (guides de Google Chrome) :
+1. chercher les guides liés à la tâche (`search`) ;
+2. lire ceux qui s'appliquent (`retrieve`) ;
+3. appliquer leurs recommandations, y compris les solutions de repli prévues pour les navigateurs plus anciens ;
+4. dire en fin d'étape quels guides ont été utilisés et ce qu'ils ont changé.
+
+### 6.2 Mesurer avec Lighthouse à la fin de chaque étape
+À la fin de chaque étape, **avant le commit** :
+- construire la **version finale** du site (`npm run build`), puis la servir avec `npm run preview` ;
+- **ne jamais mesurer le serveur de développement** (`npm run dev`), qui n'est pas représentatif ;
+- lancer Lighthouse **sur mobile et sur ordinateur**, sur **les pages touchées par l'étape + la page d'accueil** ;
+- faire **3 mesures** par page et par appareil et retenir la **médiane** (le résultat du milieu), car les scores varient un peu d'une mesure à l'autre.
+
+Ces règles s'appliquent aussi aux **fondations** (couleurs, polices, menu, pied de page), avant leur premier commit.
+
+### 6.3 Objectifs minimum
+
+| Indicateur | Objectif |
+|---|---|
+| Performance | **≥ 90** |
+| Accessibilité | **≥ 95** |
+| Bonnes pratiques | **≥ 95** |
+| SEO | **≥ 95** |
+| LCP (affichage du plus gros élément) | **< 2,5 s** |
+| CLS (décalages de mise en page) | **< 0,1** |
+| TBT (temps de blocage) | **< 200 ms** |
+
+Ces objectifs valent **sur mobile et sur ordinateur**.
+
+### 6.4 Suivre l'évolution
+Noter les résultats de chaque étape dans **`audit/mesures.md`** : date, étape, page mesurée, appareil (mobile / ordinateur), les 4 scores et les 3 indicateurs. On garde tout l'historique pour voir l'évolution.
+
+### 6.5 Si un objectif n'est pas atteint
+**Ne pas faire le commit.** D'abord :
+1. expliquer **en mots simples** pourquoi l'objectif n'est pas atteint ;
+2. proposer une correction ;
+3. attendre l'accord, corriger, puis mesurer à nouveau.
+
+---
+
+## 7. Contenus et images
 
 - **Images** : uniquement **libres de droits**, **sans filigrane apparent** (type Unsplash, Pexels). Noter pour chaque image sa **source et sa licence** dans un fichier de crédits.
 - **Données fictives** : utiliser exclusivement celles du brief.
@@ -103,7 +150,7 @@ Mettre à jour `BRIEF.md` dès qu'une décision change ou qu'un point **[à vali
 
 ---
 
-## 7. Ce qu'il ne faut pas faire sans accord explicite
+## 8. Ce qu'il ne faut pas faire sans accord explicite
 
 - Mettre le site en ligne (Vercel) ou pousser le code sur un service externe (GitHub…).
 - Créer un compte sur un service.
