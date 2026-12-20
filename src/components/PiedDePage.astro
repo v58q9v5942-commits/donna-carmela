@@ -1,0 +1,264 @@
+---
+// Pied de page : adresse, horaires, contact, réseaux et liens utiles.
+// Toutes les informations viennent de src/data/infos.yaml.
+import { getEntry } from 'astro:content';
+import { useTranslations, cheminVers, type Langue } from '../i18n/ui';
+
+interface Props {
+  langue?: Langue;
+}
+
+const { langue = 'fr' } = Astro.props;
+const t = useTranslations(langue);
+
+const adresse = (await getEntry('infos', 'adresse'))!.data as any;
+const contact = (await getEntry('infos', 'contact'))!.data as any;
+const horaires = (await getEntry('infos', 'horaires'))!.data as any;
+const reseaux = (await getEntry('infos', 'reseaux'))!.data as any;
+
+// « 18:30 » devient « 18h30 »
+const heure = (h: string) => h.replace(':', 'h');
+const service = (s: { debut: string; fin: string } | null) =>
+  s ? `${heure(s.debut)} – ${heure(s.fin)}` : t('pied.ferme');
+
+const annee = new Date().getFullYear();
+---
+
+<footer class="pied">
+  <div class="bande-majolique" aria-hidden="true"></div>
+
+  <div class="conteneur pied-colonnes">
+    <section>
+      <p class="pied-marque">Donna Carmela</p>
+      <h2 class="pied-titre">{t('pied.adresse')}</h2>
+      <address>
+        {adresse.rue}<br />
+        {adresse.code_postal} {adresse.commune} ({adresse.quartier})<br />
+        {adresse.ville}
+      </address>
+    </section>
+
+    <section class="bloc-horaires">
+      <h2 class="pied-titre">{t('pied.horaires')}</h2>
+      <table
+        class="horaires"
+        style={`--libelle-midi: "${t('pied.midi')}"; --libelle-soir: "${t('pied.soir')}";`}
+      >
+        <caption class="visuellement-cache">{t('pied.horaires-legende')}</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visuellement-cache">{t('pied.jour')}</span></th>
+            <th scope="col">{t('pied.midi')}</th>
+            <th scope="col">{t('pied.soir')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            horaires.jours.map((j: any) => (
+              <tr>
+                <th scope="row">{j.jour}</th>
+                <td class={j.midi ? '' : 'ferme'}>{service(j.midi)}</td>
+                <td class={j.soir ? '' : 'ferme'}>{service(j.soir)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 class="pied-titre">{t('pied.contact')}</h2>
+      <p>
+        <a href={`tel:${contact.telephone_lien}`}>{contact.telephone}</a><br />
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      </p>
+
+      <h2 class="pied-titre">{t('pied.suivre')}</h2>
+      <ul class="reseaux">
+        <li>
+          {
+            reseaux.instagram.actif ? (
+              <a href={reseaux.instagram.lien} aria-label="Instagram">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>
+              </a>
+            ) : (
+              <span class="reseau-inactif" title={`Instagram — ${t('pied.bientot')}`}>
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>
+                <span class="visuellement-cache">Instagram ({t('pied.bientot')})</span>
+              </span>
+            )
+          }
+        </li>
+        <li>
+          {
+            reseaux.facebook.actif ? (
+              <a href={reseaux.facebook.lien} aria-label="Facebook">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.2 20.5V13h2.3l.4-2.7h-2.7V8.7c0-.8.3-1.3 1.4-1.3h1.4V5a17 17 0 0 0-2-.1c-2 0-3.3 1.2-3.3 3.4v2H8.4V13h2.3v7.5" fill="currentColor"/></svg>
+              </a>
+            ) : (
+              <span class="reseau-inactif" title={`Facebook — ${t('pied.bientot')}`}>
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.2 20.5V13h2.3l.4-2.7h-2.7V8.7c0-.8.3-1.3 1.4-1.3h1.4V5a17 17 0 0 0-2-.1c-2 0-3.3 1.2-3.3 3.4v2H8.4V13h2.3v7.5" fill="currentColor"/></svg>
+                <span class="visuellement-cache">Facebook ({t('pied.bientot')})</span>
+              </span>
+            )
+          }
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="conteneur pied-bas">
+    <nav aria-label="Liens utiles">
+      <a href={cheminVers('faq', langue)}>{t('nav.faq')}</a>
+      <a href={cheminVers('mentions', langue)}>{t('nav.mentions')}</a>
+    </nav>
+    <p class="fictif">{t('pied.fictif')}</p>
+    <p class="droits">© {annee} Donna Carmela. {t('pied.droits')}</p>
+  </div>
+</footer>
+
+<style>
+  .pied {
+    margin-top: 4rem;
+    background: var(--cobalt);
+    color: var(--blanc);
+    font-size: 0.95rem;
+  }
+
+  .pied a {
+    color: var(--blanc);
+  }
+
+  .pied a:hover {
+    color: var(--jaune);
+  }
+
+  .pied :focus-visible {
+    outline-color: var(--jaune);
+  }
+
+  .pied-colonnes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2.5rem;
+    padding-block: 3rem;
+  }
+
+  .pied-marque {
+    font-family: var(--titre);
+    font-style: italic;
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .pied-titre {
+    font-family: var(--corps);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--jaune);
+    margin: 0 0 0.6rem;
+  }
+
+  .pied-titre:not(:first-child) {
+    margin-top: 1.5rem;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  .horaires {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 22rem;
+  }
+
+  .horaires th,
+  .horaires td {
+    padding: 0.15rem 0.5rem 0.15rem 0;
+    text-align: left;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .horaires thead th {
+    font-size: 0.8rem;
+    opacity: 0.85;
+  }
+
+  .horaires .ferme {
+    font-style: italic;
+    opacity: 0.85;
+  }
+
+  /* Sur un écran très étroit, chaque jour devient un petit bloc
+     (guide Chrome « responsive-table ») : « Mardi / Midi : … / Soir : … » */
+  .bloc-horaires {
+    container-type: inline-size;
+  }
+
+  @container (width < 19rem) {
+    .horaires,
+    .horaires tbody,
+    .horaires tr,
+    .horaires th,
+    .horaires td {
+      display: block;
+    }
+
+    .horaires thead {
+      display: none;
+    }
+
+    .horaires tr {
+      margin-block-end: 0.6rem;
+    }
+
+    .horaires tbody th {
+      font-weight: 600;
+    }
+
+    .horaires td:nth-child(2)::before {
+      content: var(--libelle-midi) ' : ';
+    }
+
+    .horaires td:nth-child(3)::before {
+      content: var(--libelle-soir) ' : ';
+    }
+  }
+
+  .reseaux {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .reseau-inactif {
+    display: inline-flex;
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  .pied-bas {
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+    padding-block: 1.5rem 2rem;
+    font-size: 0.85rem;
+  }
+
+  .pied-bas nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .fictif,
+  .droits {
+    margin: 0 0 0.25rem;
+    opacity: 0.85;
+  }
+</style>

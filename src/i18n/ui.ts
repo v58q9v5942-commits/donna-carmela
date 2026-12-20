@@ -1,0 +1,74 @@
+// ==============================================================
+//  TEXTES DE L'INTERFACE (menu, boutons, pied de page…)
+//  Tous les petits textes communs à plusieurs pages sont ici.
+//  Pour traduire le site plus tard, on ajoutera un bloc `nl`,
+//  `en` et `it` avec les mêmes clés.
+// ==============================================================
+
+export const langues = {
+  fr: 'Français',
+  // nl: 'Nederlands',
+  // en: 'English',
+  // it: 'Italiano',
+} as const;
+
+export type Langue = keyof typeof langues;
+export const langueParDefaut: Langue = 'fr';
+
+export const ui = {
+  fr: {
+    'lien.evitement': 'Aller au contenu',
+    'nav.titre': 'Navigation principale',
+    'nav.menu': 'Menu',
+    'nav.accueil': 'Accueil',
+    'nav.histoire': 'Notre histoire',
+    'nav.carte': 'La carte',
+    'nav.galerie': 'Galerie',
+    'nav.infos': 'Infos pratiques',
+    'nav.faq': 'Questions fréquentes',
+    'nav.mentions': 'Mentions légales et confidentialité',
+    'bouton.reserver': 'Réserver une table',
+    'bouton.carte': 'Voir la carte',
+    'pied.adresse': 'Adresse',
+    'pied.horaires': 'Horaires',
+    'pied.contact': 'Contact',
+    'pied.suivre': 'Suivez-nous',
+    'pied.bientot': 'bientôt disponible',
+    'pied.ferme': 'Fermé',
+    'pied.horaires-legende': "Horaires d'ouverture",
+    'pied.jour': 'Jour',
+    'pied.midi': 'Midi',
+    'pied.soir': 'Soir',
+    'pied.fictif':
+      'Restaurant fictif : ce site est un projet de démonstration. Adresse, téléphone et e-mail sont inventés.',
+    'pied.droits': 'Tous droits réservés.',
+  },
+} as const;
+
+// Adresses (URL) des pages. Pourront être traduites plus tard.
+export const chemins = {
+  fr: {
+    accueil: '/',
+    histoire: '/notre-histoire',
+    carte: '/carte',
+    reservation: '/reservation',
+    galerie: '/galerie',
+    infos: '/infos-pratiques',
+    faq: '/faq',
+    mentions: '/mentions-legales',
+  },
+} as const;
+
+export type Page = keyof (typeof chemins)['fr'];
+
+/** Renvoie une fonction `t('cle')` qui donne le texte dans la bonne langue. */
+export function useTranslations(langue: Langue = langueParDefaut) {
+  return function t(cle: keyof (typeof ui)['fr']): string {
+    return ui[langue][cle] ?? ui[langueParDefaut][cle];
+  };
+}
+
+/** Renvoie l'adresse d'une page dans la bonne langue. */
+export function cheminVers(page: Page, langue: Langue = langueParDefaut): string {
+  return chemins[langue][page];
+}

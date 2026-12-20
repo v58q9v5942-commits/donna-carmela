@@ -1,0 +1,62 @@
+---
+// Mise en page commune à toutes les pages :
+// <head>, polices, en-tête, contenu de la page, pied de page.
+import { Font } from 'astro:assets';
+import Entete from '../components/Entete.astro';
+import PiedDePage from '../components/PiedDePage.astro';
+import { useTranslations, type Langue, type Page } from '../i18n/ui';
+import '../styles/global.css';
+
+interface Props {
+  titre: string;
+  description: string;
+  langue?: Langue;
+  pageActive?: Page;
+}
+
+const { titre, description, langue = 'fr', pageActive } = Astro.props;
+const t = useTranslations(langue);
+const titreComplet = pageActive === 'accueil' ? titre : `${titre} · Donna Carmela`;
+---
+
+<!doctype html>
+<html lang={langue}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Respecte la taille de texte choisie dans les réglages du téléphone -->
+    <meta name="text-scale" content="scale" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b3c8c" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <Font cssVariable="--police-titre" preload />
+    <Font cssVariable="--police-texte" preload />
+  </head>
+  <body>
+    <a class="lien-evitement" href="#contenu">{t('lien.evitement')}</a>
+    <Entete langue={langue} pageActive={pageActive} />
+    <main id="contenu">
+      <slot />
+    </main>
+    <PiedDePage langue={langue} />
+  </body>
+</html>
+
+<style>
+  /* Lien caché qui apparaît au clavier pour sauter directement au contenu */
+  .lien-evitement {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    background: var(--cobalt);
+    color: var(--blanc);
+    border-radius: var(--rayon);
+  }
+
+  .lien-evitement:focus {
+    top: 1rem;
+  }
+</style>

@@ -1,16 +1,8 @@
 ---
+import Base from '../layouts/Base.astro';
+import EnPreparation from '../components/EnPreparation.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base titre="Donna Carmela · Restaurant napolitain à Bruxelles" description="Restaurant napolitain chic et familial à Ixelles, quartier Châtelain. De Naples à Bruxelles." pageActive="accueil">
+  <EnPreparation titre="Donna Carmela" />
+</Base>

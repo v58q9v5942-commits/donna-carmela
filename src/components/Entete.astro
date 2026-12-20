@@ -1,0 +1,291 @@
+---
+// En-tête du site : nom du restaurant, menu et bouton « Réserver ».
+//
+// Fonctionnement (guide Chrome « navbar ») :
+// - un seul menu pour toutes les tailles d'écran ;
+// - si tous les liens tiennent sur une ligne, ils s'affichent en ligne ;
+// - sinon, ils sont rangés dans un panneau qui s'ouvre avec le bouton « Menu ».
+// Le choix se fait automatiquement selon la place disponible (pas de taille fixe),
+// donc une traduction plus longue ou un texte agrandi sont pris en compte.
+import { useTranslations, cheminVers, type Langue, type Page } from '../i18n/ui';
+
+interface Props {
+  langue?: Langue;
+  pageActive?: Page;
+}
+
+const { langue = 'fr', pageActive } = Astro.props;
+const t = useTranslations(langue);
+
+// Liens du menu principal (dans l'ordre d'affichage)
+const liens: { page: Page; libelle: string }[] = [
+  { page: 'histoire', libelle: t('nav.histoire') },
+  { page: 'carte', libelle: t('nav.carte') },
+  { page: 'galerie', libelle: t('nav.galerie') },
+  { page: 'infos', libelle: t('nav.infos') },
+];
+---
+
+<header class="entete" data-entete>
+  <div class="conteneur entete-rangee" data-rangee>
+    <a class="marque" href={cheminVers('accueil', langue)}>Donna Carmela</a>
+
+    <nav class="navigation" aria-label={t('nav.titre')}>
+      <button
+        class="bouton-menu"
+        type="button"
+        popovertarget="menu-principal"
+        popovertargetaction="toggle"
+        aria-controls="menu-principal"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <span>{t('nav.menu')}</span>
+      </button>
+
+      <ul id="menu-principal" class="menu-liens" popover="auto">
+        {
+          liens.map(({ page, libelle }) => (
+            <li>
+              <a
+                href={cheminVers(page, langue)}
+                aria-current={pageActive === page ? 'page' : undefined}
+              >
+                {libelle}
+              </a>
+            </li>
+          ))
+        }
+        <li class="menu-action">
+          <a
+            class="bouton bouton-principal"
+            href={cheminVers('reservation', langue)}
+            aria-current={pageActive === 'reservation' ? 'page' : undefined}
+          >
+            {t('bouton.reserver')}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <div class="bande-majolique" aria-hidden="true"></div>
+</header>
+
+<script>
+  // 1. Solution de repli : charger le « popover » seulement si le navigateur
+  //    ne le connaît pas (vieux navigateurs).
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    import('@oddbird/popover-polyfill');
+  }
+
+  // 2. Choisir automatiquement entre menu en ligne et menu dans un panneau.
+  const entete = document.querySelector<HTMLElement>('[data-entete]');
+  const rangee = document.querySelector<HTMLElement>('[data-rangee]');
+  const liste = document.getElementById('menu-principal');
+
+  if (entete && rangee && liste) {
+    let enLigne: boolean | null = null;
+    let derniereLargeur = 0;
+
+    const mesurer = () => {
+      const largeur = rangee.clientWidth;
+
+      // Menu replié : on ne remesure que si l'en-tête s'est élargi
+      // (évite que la mise en page saute à chaque petit changement).
+      if (enLigne === false && largeur <= derniereLargeur) {
+        derniereLargeur = largeur;
+        return;
+      }
+
+      const etaitOuvert = liste.matches(':popover-open');
+
+      // On essaie l'affichage en ligne, sans animation, et on regarde s'il déborde.
+      entete.classList.add('en-mesure', 'en-ligne');
+      const tient = rangee.scrollWidth <= rangee.clientWidth;
+      entete.classList.toggle('en-ligne', tient);
+
+      if (tient) {
+        liste.removeAttribute('popover');
+      } else {
+        liste.setAttribute('popover', 'auto');
+        if (etaitOuvert) liste.showPopover();
+      }
+
+      requestAnimationFrame(() => entete.classList.remove('en-mesure'));
+      enLigne = tient;
+      derniereLargeur = largeur;
+    };
+
+    const observateur = new ResizeObserver(mesurer);
+    observateur.observe(rangee);
+    observateur.observe(liste);
+  }
+</script>
+
+<style>
+  .entete {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--blanc);
+  }
+
+  .entete-rangee {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-block-size: var(--hauteur-entete);
+  }
+
+  /* Garder la largeur naturelle mesurable */
+  .entete-rangee > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .en-mesure * {
+    transition: none !important;
+  }
+
+  .marque {
+    font-family: var(--titre);
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+    font-style: italic;
+    color: var(--cobalt);
+    text-decoration: none;
+  }
+
+  .marque:hover {
+    color: var(--cobalt);
+  }
+
+  .bouton-menu {
+    anchor-name: --bouton-menu;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-block-size: 2.75rem;
+    padding: 0.4rem 0.9rem;
+    border: 2px solid var(--cobalt);
+    border-radius: var(--rayon);
+    background: none;
+    color: var(--cobalt);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .menu-liens {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .menu-liens a:not(.bouton) {
+    color: var(--texte);
+    text-decoration: none;
+  }
+
+  .menu-liens a:not(.bouton):hover {
+    color: var(--cobalt);
+  }
+
+  /* Page en cours : soulignée (pas seulement une couleur) */
+  .menu-liens a:not(.bouton)[aria-current='page'] {
+    color: var(--cobalt);
+    text-decoration: underline;
+    text-decoration-color: var(--pompei);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+
+  /* ---------- Menu replié : panneau sous le bouton « Menu » ---------- */
+  .menu-liens[popover] {
+    position: fixed;
+    inset: auto;
+    /* Repli si le navigateur ne sait pas « accrocher » le panneau au bouton */
+    inset-block-start: 5.5rem;
+    inset-block-start: anchor(--bouton-menu bottom);
+    inset-inline-end: var(--marge);
+    inline-size: min(80dvw, 22rem);
+    max-inline-size: calc(100dvw - 2rem);
+    block-size: fit-content;
+    max-block-size: calc(100dvh - 7rem);
+    margin: 0.5rem 0 0;
+    padding: 1rem 1.25rem 1.25rem;
+    overflow: auto;
+    border: 1px solid var(--cobalt);
+    border-radius: var(--rayon);
+    background: var(--blanc);
+    box-shadow: 0 12px 32px rgb(11 60 140 / 0.18);
+  }
+
+  .menu-liens[popover]:is(:popover-open, .\:popover-open) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .menu-liens[popover] a:not(.bouton) {
+    display: block;
+    padding-block: 0.4rem;
+    font-family: var(--titre);
+    font-size: 1.5rem;
+    color: var(--cobalt);
+  }
+
+  .menu-liens[popover] .menu-action {
+    margin-block-start: 1rem;
+  }
+
+  .menu-liens[popover] .menu-action .bouton {
+    inline-size: 100%;
+  }
+
+  /* ---------- Menu en ligne (quand tout tient) ---------- */
+  .entete.en-ligne .bouton-menu {
+    display: none;
+  }
+
+  .entete.en-ligne .menu-liens {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.75rem;
+    inline-size: auto;
+    max-inline-size: none;
+    block-size: auto;
+    max-block-size: none;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .entete.en-ligne .menu-liens::backdrop {
+    display: none;
+  }
+
+  .entete.en-ligne .menu-action {
+    margin-inline-start: 0.5rem;
+  }
+
+  /* Repli : masquer le panneau tant que le polyfill n'est pas chargé */
+  @supports not selector(:popover-open) {
+    .menu-liens[popover]:not(.\:popover-open) {
+      display: none;
+    }
+  }
+
+  /* Mode « couleurs forcées » (contraste élevé Windows) */
+  @media (forced-colors: active) {
+    .menu-liens a:not(.bouton)[aria-current='page'] {
+      text-decoration-color: LinkText;
+    }
+  }
+</style>

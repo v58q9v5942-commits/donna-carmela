@@ -1,0 +1,66 @@
+# ============================================================
+#  INFOS PRATIQUES DE DONNA CARMELA
+#  Ce fichier contient l'adresse, le contact, les horaires
+#  et les réseaux sociaux. Modifiez ici, tout le site suit.
+#
+#  Règles d'écriture :
+#  - gardez les espaces au début des lignes (ils comptent !)
+#  - le texte après « : » est la valeur que vous pouvez changer
+#  - ATTENTION : toutes ces données sont FICTIVES pour l'instant
+# ============================================================
+
+restaurant:
+  nom: Donna Carmela
+  accroche: De Naples à Bruxelles
+  ouverture: septembre 2026
+
+adresse:
+  rue: Rue des Majoliques 12   # rue inventée
+  code_postal: "1050"
+  commune: Ixelles
+  quartier: Châtelain
+  ville: Bruxelles
+
+contact:
+  # Numéro fictif (préfixe 000 attribué à personne)
+  telephone: +32 2 000 00 00
+  # Même numéro, sans espaces, pour le lien « appeler »
+  telephone_lien: "+3220000000"
+  # Adresse fictive (.example ne peut appartenir à personne)
+  email: ciao@donnacarmela.example
+
+# Horaires d'ouverture.
+# Pour un service fermé, écrivez : null
+horaires:
+  jours:
+    - jour: Lundi
+      midi: null
+      soir: { debut: "18:30", fin: "22:30" }
+    - jour: Mardi
+      midi: { debut: "12:00", fin: "14:30" }
+      soir: { debut: "18:30", fin: "22:30" }
+    - jour: Mercredi
+      midi: { debut: "12:00", fin: "14:30" }
+      soir: { debut: "18:30", fin: "22:30" }
+    - jour: Jeudi
+      midi: { debut: "12:00", fin: "14:30" }
+      soir: { debut: "18:30", fin: "22:30" }
+    - jour: Vendredi
+      midi: { debut: "12:00", fin: "14:30" }
+      soir: { debut: "18:30", fin: "22:30" }
+    - jour: Samedi
+      midi: { debut: "12:00", fin: "14:30" }
+      soir: { debut: "18:30", fin: "22:30" }
+    - jour: Dimanche
+      midi: { debut: "12:00", fin: "14:30" }
+      soir: null
+
+# Réseaux sociaux.
+# Tant que « actif » vaut false, l'icône est visible mais pas cliquable.
+reseaux:
+  instagram:
+    actif: false
+    lien: ""
+  facebook:
+    actif: false
+    lien: ""
