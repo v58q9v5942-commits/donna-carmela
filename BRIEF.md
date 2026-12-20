@@ -1,0 +1,239 @@
+# BRIEF — Site de Donna Carmela
+
+> Ce document décrit **ce qu'on construit**. Il a été validé question par question avec le porteur du projet.
+> Les éléments marqués **[à valider]** sont des propositions de Claude qui devront être confirmées au moment de les construire.
+> Les éléments marqués **[fictif]** sont inventés volontairement : le restaurant n'existe pas.
+
+---
+
+## 1. Le concept en une phrase
+
+**Donna Carmela** est un restaurant napolitain **chic mais familial**, ouvert à **Bruxelles** (quartier Châtelain, Ixelles) en **septembre 2026** par deux frères venus de Naples, en hommage à leur grand-mère Carmela.
+
+Le site doit faire ressentir la beauté de Naples et de l'Italie dès la première seconde, donner envie de réserver, et fonctionner aussi bien sur ordinateur que sur mobile.
+
+---
+
+## 2. Identité du restaurant
+
+| Élément | Valeur |
+|---|---|
+| Nom | **Donna Carmela** (« Donna » = marque de respect napolitaine) |
+| Ville d'origine | **Naples** |
+| Lieu | Bruxelles, quartier **Châtelain** (Ixelles) |
+| Ouverture | **Septembre 2026** |
+| Positionnement | Chic mais familial, un très bon restaurant |
+| Prix moyen (soir) | **35 à 50 € par personne**, hors boissons |
+| Phrase d'accroche | « **De Naples à Bruxelles** » (provisoire, conservée pour l'instant) |
+| Logo | Aucun pour l'instant : le nom est écrit dans une belle typographie |
+
+### Notre histoire (histoire « C » — les deux frères)
+
+- **Enzo** a appris la pizza dans la ruelle napolitaine de son enfance.
+- **Matteo** s'est formé dans de grandes maisons.
+- Ils se retrouvent pour ouvrir un lieu qui leur ressemble à tous les deux : la générosité de la cuisine populaire napolitaine et l'exigence de la grande cuisine. C'est ce qui explique le « chic mais familial ».
+- **Carmela** est **leur grand-mère**, celle qui leur a donné le goût de la cuisine. Le restaurant porte son nom en hommage.
+- Tous les prénoms et l'histoire sont **[fictif]**.
+
+**Détails encore ouverts [à valider lors de la page « Notre histoire »]** : qui est l'aîné, où Matteo s'est formé (rester vague ou citer des villes), l'année où ils ont quitté Naples, la place exacte de Carmela dans le récit (recettes signatures, anecdotes).
+
+---
+
+## 3. Pages du site
+
+Le site comporte **plusieurs pages**. La page d'accueil donne accès à toutes les autres.
+
+| Page | Contenu |
+|---|---|
+| **Accueil** | Concept immédiatement compris, accès à toutes les pages (voir §4) |
+| **Notre histoire** | Les frères Enzo et Matteo, la grand-mère Carmela, Naples → Bruxelles |
+| **La carte** | Carte complète + menu du jour (voir §6) |
+| **Réservation** | Formulaire complet, sans enregistrement (voir §7) |
+| **Galerie** | Photos de la salle, des plats, de la cuisine et de Naples. Pas de nombre fixe : à décider selon le rendu |
+| **Infos pratiques** | Adresse, horaires, contact, réseaux (voir §8) |
+| **Questions fréquentes** | Voir §9 |
+| **Mentions légales et confidentialité** | Voir §10 |
+
+**Exclu** : pas de page « Événements et groupes » (les groupes sont seulement redirigés vers le téléphone).
+
+Sur chaque page : un menu de navigation et un bouton **« Réserver une table »** facilement accessible.
+
+---
+
+## 4. Page d'accueil — concept « B : la table de Carmela »
+
+- **Ordinateur** : une grande table dressée, vue de dessus, posée sur des carreaux de majolique. Chaque objet de la table mène à une page :
+  - le menu → **La carte**
+  - une vieille photo → **Notre histoire**
+  - un carton d'invitation → **Réservation**
+  - (autres objets possibles pour **Galerie**, **Infos pratiques**…) **[à valider]**
+  - éléments décoratifs : assiette, citrons, verres, nappe.
+- Le nom **Donna Carmela** et la phrase d'accroche sont visibles immédiatement.
+- **Bouton principal** : « Réserver une table ». **Bouton secondaire** : « Voir la carte ». Visibles dès l'arrivée, sans défiler.
+- **Mobile** : l'image de la table reste en haut, puis les objets s'affichent **les uns sous les autres** sous forme de liste illustrée (menu, photo, carton…).
+
+---
+
+## 5. Design
+
+### Couleurs — mélange « A : jour napolitain » (palettes Majolique + Rouge Pompéi)
+
+| Rôle | Couleur | Code |
+|---|---|---|
+| Fond principal | Blanc | `#FFFFFF` |
+| Fond secondaire | Blanc cassé | `#F7F7F5` |
+| Titres, textes forts | Bleu cobalt | `#0B3C8C` |
+| Boutons d'action (Réserver) | Rouge Pompéi | `#A4262C` |
+| Détails, filets, prix | Or | `#C9A24A` |
+| Motifs de majolique | Jaune | `#F2C230` |
+
+Ambiance : jour, lumière, fond blanc, carreaux de majolique en bandes décoratives. Pas de crème ni de terracotta (jugés trop proches d'autres univers).
+
+### Typographie
+**Mixte** : un titre à empattements (style enseigne italienne élégante) + un texte sans empattements très lisible sur mobile. Polices précises **[à valider]**.
+
+### Images
+Photos **libres de droits, sans filigrane apparent** (type Unsplash, Pexels). Images liées à Naples, à la cuisine napolitaine et à une salle de restaurant.
+
+### Animations
+Non décidées. **[à valider]** une fois le design en place.
+
+### Inspirations
+Aucun site de référence imposé.
+
+---
+
+## 6. La carte
+
+Plats **[fictif]**, inventés pour l'instant, cohérents avec Naples et avec le niveau de prix.
+
+### Catégories
+1. **Antipasti**
+2. **Primi** (pâtes)
+3. **Pizze**
+4. **Secondi** (viandes et poissons)
+5. **Dolci** (desserts)
+6. **Bevande** (boissons), avec sous-catégories :
+   - Vins : **prix au verre et à la bouteille**
+   - Cocktails
+   - Softs
+   - **Caffè** (café napolitain)
+   - **Digestivi** (limoncello, etc.)
+
+**4 à 6 plats par catégorie** (environ 30 plats).
+
+### Menu du jour
+- **Entrée + plat + dessert**
+- **Le midi uniquement**
+- **35 €**
+
+### Affichage d'un plat
+- **Nom italien** (titre)
+- **Nom français** en dessous, plus discret
+- **Prix**
+- **Pictos des allergènes** : les **14 allergènes** de la réglementation européenne (gluten, crustacés, œufs, poissons, arachides, soja, lait, fruits à coque, céleri, moutarde, graines de sésame, sulfites, lupin, mollusques). Une icône par allergène, une **légende en bas de la carte**, le nom de l'allergène affiché au survol (ordinateur) ou au toucher (mobile).
+- **Picto « signature »** pour les plats emblématiques (ex. les recettes de Carmela).
+- Pas de picto végétarien ni piquant.
+
+### Stockage
+Tous les plats sont dans un **fichier de données séparé du code**, facile à modifier sans toucher au reste du site.
+
+---
+
+## 7. Réservation
+
+### Champs du formulaire
+- Nom
+- Prénom
+- E-mail
+- Téléphone
+- Date
+- Heure
+- Nombre de personnes
+- Occasion (facultatif : anniversaire, etc.)
+- Message libre (allergies, chaise haute…)
+
+### Règles
+- **Maximum 8 personnes** en ligne. **À partir de 9 personnes** : message invitant à appeler le restaurant.
+- Réservation possible **jusqu'à 30 jours à l'avance**.
+- Les heures proposées respectent les **horaires d'ouverture** (§8). Intervalle des créneaux et heure de dernière réservation **[à valider]**.
+- Vérification des champs (champs obligatoires, format e-mail et téléphone) avec messages d'erreur clairs.
+
+### Après l'envoi
+- **Rien n'est enregistré** : pas de base de données, aucun envoi d'e-mail.
+- Affichage d'un **message de confirmation clair**, avec le **résumé de la demande**, précisant que la réservation **n'est pas encore réelle**.
+
+---
+
+## 8. Infos pratiques
+
+| Élément | Valeur |
+|---|---|
+| Adresse **[fictif]** | **Rue des Majoliques 12, 1050 Ixelles** (rue inventée ; aucune rue de ce nom trouvée à Bruxelles lors d'une recherche web) |
+| Téléphone **[fictif]** | **+32 2 000 00 00** (préfixe non attribué) |
+| E-mail **[fictif]** | **ciao@donnacarmela.example** (extension `.example` réservée, ne peut appartenir à personne) |
+| Réseaux sociaux | Icônes Instagram et Facebook **visibles mais non cliquables** tant que les comptes n'existent pas |
+
+### Horaires
+| Jour | Midi | Soir |
+|---|---|---|
+| Lundi | Fermé | 18h30 – 22h30 |
+| Mardi | 12h00 – 14h30 | 18h30 – 22h30 |
+| Mercredi | 12h00 – 14h30 | 18h30 – 22h30 |
+| Jeudi | 12h00 – 14h30 | 18h30 – 22h30 |
+| Vendredi | 12h00 – 14h30 | 18h30 – 22h30 |
+| Samedi | 12h00 – 14h30 | 18h30 – 22h30 |
+| Dimanche | 12h00 – 14h30 | Fermé |
+
+---
+
+## 9. Questions fréquentes
+
+Thèmes retenus. Le porteur du projet a laissé Claude proposer les réponses : **toutes les réponses sont [à valider]** au moment de construire la page.
+
+- Allergies et régimes alimentaires
+- Enfants (chaise haute, menu enfant ou non)
+- Accessibilité en fauteuil roulant
+- Terrasse
+- Animaux
+- Parking et transports en commun
+- Groupes de 9 personnes et plus
+- Moyens de paiement
+- Bons cadeaux
+
+---
+
+## 10. Mentions légales et confidentialité
+
+- Société **[fictif]** clairement signalée, par exemple « **Donna Carmela SRL (société fictive)** », avec un numéro d'entreprise (BCE) fictif également signalé.
+- Page de confidentialité expliquant que le formulaire de réservation **n'enregistre aucune donnée** pour l'instant.
+- Crédits des photos si nécessaire.
+
+---
+
+## 11. Langues
+
+- **Français uniquement au lancement.**
+- Traduction prévue plus tard en **néerlandais, anglais et italien**. La structure du site doit être prête dès le départ pour ces langues.
+
+---
+
+## 12. Technique (résumé)
+
+- **Astro** (site statique rapide, gestion multilingue).
+- Carte et contenus modifiables dans des **fichiers de données YAML**.
+- **Git** pour l'historique des modifications.
+- Mise en ligne prévue sur **Vercel**.
+- Plus tard, éventuellement : une interface permettant au restaurateur de modifier la carte sans toucher au code **[à étudier]**.
+
+Les règles détaillées sont dans `CLAUDE.md`.
+
+---
+
+## 13. Hors périmètre pour l'instant
+
+- Enregistrement réel des réservations (base de données, e-mails)
+- Logo
+- Page événements
+- Vrais comptes de réseaux sociaux
+- Traductions (prévues, mais pas au lancement)
