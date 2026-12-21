@@ -119,3 +119,5 @@ Menu, parchemin, carton d'invitation et appareil photo dessinés à l'encre ; ha
 | /reservation | ordinateur | 100 | 100 | 100 | 100 | 0.25 | 0.009 | 0 |
 
 **Résultat** : ✅ tous les objectifs atteints.
+
+**Correction du 21 décembre 2026** (titre du résumé caché sous l'en-tête) : `/` et `/reservation` mesurées à nouveau, résultats identiques au tableau ci-dessus.

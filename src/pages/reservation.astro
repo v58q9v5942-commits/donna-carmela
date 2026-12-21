@@ -437,6 +437,12 @@ const config = {
 </script>
 
 <style>
+  /* L'en-tête reste collé en haut : on garde sa hauteur libre quand la page
+     défile toute seule (vers le résumé ou vers un champ à corriger) */
+  :global(html:has(.resa)) {
+    scroll-padding-top: calc(var(--hauteur-entete) + 14px + 1rem);
+  }
+
   .resa {
     max-inline-size: 46rem;
     padding-block: 0.5rem 4.5rem;
