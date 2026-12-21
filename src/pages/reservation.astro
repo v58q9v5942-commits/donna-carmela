@@ -1,18 +1,748 @@
 ---
-// Page « Réservation ». Le haut de page reprend le carton d'invitation de l'accueil.
-// Le formulaire sera construit à son étape.
+// Page « Réservation ».
+// - Le haut de page reprend le carton d'invitation de l'accueil (la « plongée »).
+// - Formulaire de démonstration : RIEN n'est enregistré ni envoyé.
+//   Après l'envoi, la page affiche simplement le résumé de la demande.
+// - Les heures proposées suivent les horaires (src/data/infos.yaml)
+//   et les réglages (src/data/reservation.yaml).
+import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import EntetePlongee from '../components/EntetePlongee.astro';
 import DessinCarton from '../components/dessins/DessinCarton.astro';
+import { useTranslations } from '../i18n/ui';
+import { typoFr } from '../utils/format';
+
+const langue = 'fr';
+const t = useTranslations(langue);
+
+const regles = (await getEntry('reservation', 'regles'))!.data as any;
+const occasions = ((await getEntry('reservation', 'occasions'))!.data as any).liste as string[];
+const horaires = (await getEntry('infos', 'horaires'))!.data as any;
+const contact = (await getEntry('infos', 'contact'))!.data as any;
+
+const nombres = Array.from({ length: regles.personnes_max }, (_, i) => i + 1);
+
+// Données transmises au petit script de la page (créneaux, textes)
+const config = {
+  jours: horaires.jours,
+  regles,
+  textes: {
+    midi: t('resa.midi'),
+    soir: t('resa.soir'),
+    complet: t('resa.complet'),
+    aide: t('resa.heure.aide'),
+    personne: t('resa.personne'),
+    personnes: t('resa.personnes.pluriel'),
+    aucune: t('resa.occasion.aucune'),
+    merci: t('resa.merci'),
+  },
+  libelles: {
+    date: t('resa.date'),
+    heure: t('resa.heure'),
+    personnes: t('resa.personnes'),
+    nom: t('resa.nom'),
+    email: t('resa.email'),
+    telephone: t('resa.telephone'),
+    occasion: t('resa.occasion'),
+    message: t('resa.message'),
+  },
+};
 ---
 
 <Base
-  titre="Réservation"
-  description="Réservez votre table chez Donna Carmela, restaurant napolitain à Ixelles."
+  titre={t('resa.titre')}
+  description="Réservez votre table chez Donna Carmela, restaurant napolitain à Ixelles, jusqu'à 30 jours à l'avance."
   pageActive="reservation"
   attendre="entete-page"
 >
-  <EntetePlongee titre="Réservation" texte="Cette page est en préparation.">
+  <EntetePlongee titre={t('resa.titre')} texte={typoFr(t('resa.intro'))}>
     <DessinCarton slot="dessin" />
   </EntetePlongee>
+
+  <div class="conteneur resa" data-config={JSON.stringify(config)}>
+    <!-- Avertissement bien visible : rien n'est réel -->
+    <p class="resa-demo" role="note">
+      <span class="resa-demo-icone" aria-hidden="true">i</span>
+      {typoFr(t('resa.demo'))}
+    </p>
+
+    <noscript>
+      <p class="resa-sans-js">{t('resa.sans-js')}</p>
+    </noscript>
+
+    <!-- ==================== LE FORMULAIRE ==================== -->
+    <form class="formulaire" id="formulaire" method="post" novalidate aria-labelledby="titre-formulaire">
+      <h2 id="titre-formulaire" class="visuellement-cache">{t('resa.formulaire')}</h2>
+      <p class="formulaire-note">{typoFr(t('resa.obligatoire'))}</p>
+
+      <!-- Votre table -->
+      <fieldset class="groupe">
+        <legend>{t('resa.table')}</legend>
+
+        <div class="champ">
+          <label for="personnes">{t('resa.personnes')}</label>
+          <select id="personnes" name="personnes" required data-error="erreur-personnes">
+            <option value="" disabled selected>{t('resa.personnes.choisir')}</option>
+            {
+              nombres.map((n) => (
+                <option value={n}>
+                  {n} {n === 1 ? t('resa.personne') : t('resa.personnes.pluriel')}
+                </option>
+              ))
+            }
+            <option value="groupe">{regles.personnes_max + 1} {t('resa.groupe.option')}</option>
+          </select>
+          <p class="erreur" id="erreur-personnes">{t('resa.erreur.personnes')}</p>
+        </div>
+
+        <!-- Message pour les groupes (9 personnes ou plus) -->
+        <div class="groupe-message" id="groupe-message" hidden>
+          <p class="groupe-message-titre">{t('resa.groupe.titre')}</p>
+          <p>{typoFr(t('resa.groupe.texte'))}</p>
+          <a class="bouton bouton-principal" href={`tel:${contact.telephone_lien}`}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+            </svg>
+            {contact.telephone}
+          </a>
+        </div>
+
+        <div class="suite-table" id="suite-table">
+          <div class="champ">
+            <label for="date">{t('resa.date')}</label>
+            <p class="aide" id="aide-date">{typoFr(t('resa.date.aide'))}</p>
+            <input type="date" id="date" name="date" required aria-describedby="aide-date" data-error="erreur-date" />
+            <p class="erreur" id="erreur-date">{typoFr(t('resa.erreur.date'))}</p>
+          </div>
+
+          <fieldset class="champ heures" id="heures" aria-describedby="aide-heure">
+            <legend>{t('resa.heure')}</legend>
+            <p class="aide" id="aide-heure">{typoFr(t('resa.heure.aide'))}</p>
+            <div class="creneaux" id="creneaux"></div>
+            <p class="erreur" id="erreur-heure">{t('resa.erreur.heure')}</p>
+          </fieldset>
+        </div>
+      </fieldset>
+
+      <div class="suite-formulaire" id="suite-formulaire">
+        <!-- Vos coordonnées -->
+        <fieldset class="groupe">
+          <legend>{t('resa.coordonnees')}</legend>
+          <div class="deux-colonnes">
+            <div class="champ">
+              <label for="prenom">{t('resa.prenom')}</label>
+              <input type="text" id="prenom" name="prenom" required autocomplete="given-name" enterkeyhint="next" data-error="erreur-prenom" />
+              <p class="erreur" id="erreur-prenom">{t('resa.erreur.prenom')}</p>
+            </div>
+            <div class="champ">
+              <label for="nom">{t('resa.nom')}</label>
+              <input type="text" id="nom" name="nom" required autocomplete="family-name" enterkeyhint="next" data-error="erreur-nom" />
+              <p class="erreur" id="erreur-nom">{t('resa.erreur.nom')}</p>
+            </div>
+            <div class="champ">
+              <label for="email">{t('resa.email')}</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                autocomplete="email"
+                autocapitalize="none"
+                autocorrect="off"
+                spellcheck="false"
+                enterkeyhint="next"
+                data-error="erreur-email"
+              />
+              <p class="erreur" id="erreur-email">{typoFr(t('resa.erreur.email'))}</p>
+            </div>
+            <div class="champ">
+              <label for="telephone">{t('resa.telephone')}</label>
+              <input
+                type="tel"
+                id="telephone"
+                name="telephone"
+                required
+                autocomplete="tel"
+                pattern="[+]?[0-9 ()./\-]{8,20}"
+                enterkeyhint="next"
+                data-error="erreur-telephone"
+              />
+              <p class="erreur" id="erreur-telephone">{typoFr(t('resa.erreur.telephone'))}</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Précisions (facultatif) -->
+        <fieldset class="groupe">
+          <legend>{t('resa.precisions')} <span class="facultatif">({t('resa.facultatif')})</span></legend>
+          <div class="champ">
+            <label for="occasion">{t('resa.occasion')} <span class="facultatif">({t('resa.facultatif')})</span></label>
+            <select id="occasion" name="occasion">
+              <option value="">{t('resa.occasion.aucune')}</option>
+              {occasions.map((o) => <option value={o}>{o}</option>)}
+            </select>
+          </div>
+          <div class="champ">
+            <label for="message">{t('resa.message')} <span class="facultatif">({t('resa.facultatif')})</span></label>
+            <p class="aide" id="aide-message">{t('resa.message.aide')}</p>
+            <textarea id="message" name="message" rows="4" maxlength="500" aria-describedby="aide-message"></textarea>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="bouton bouton-principal envoyer">{t('resa.envoyer')}</button>
+      </div>
+    </form>
+
+    <!-- ==================== LA CONFIRMATION ==================== -->
+    <section class="confirmation" id="confirmation" tabindex="-1" aria-labelledby="titre-confirmation" hidden>
+      <h2 id="titre-confirmation">{t('resa.merci')}</h2>
+      <p>{t('resa.recu')}</p>
+      <dl class="resume" id="resume"></dl>
+      <p class="resa-demo resa-demo-fin">
+        <span class="resa-demo-icone" aria-hidden="true">i</span>
+        {typoFr(t('resa.demo.fin'))}
+      </p>
+      <button type="button" class="bouton bouton-secondaire" id="recommencer">{t('resa.recommencer')}</button>
+    </section>
+
+    <!-- Annonce des erreurs pour les lecteurs d'écran (une seule zone pour la page) -->
+    <div class="visuellement-cache" aria-live="polite" id="annonces"></div>
+  </div>
 </Base>
+
+<script>
+  // ============================================================
+  //  Réservation (démonstration) : créneaux, vérifications, résumé.
+  //  Rien n'est envoyé : tout se passe dans le navigateur.
+  // ============================================================
+  import { aujourdhuiBruxelles, ajouterJours, jourDeLaSemaine, dateEnToutesLettres, maintenantMinutesBruxelles } from '../utils/dates';
+
+  const racine = document.querySelector<HTMLElement>('.resa')!;
+  const config = JSON.parse(racine.dataset.config!);
+  const { regles, textes, libelles } = config;
+
+  const form = document.querySelector<HTMLFormElement>('#formulaire')!;
+  const champPersonnes = form.querySelector<HTMLSelectElement>('#personnes')!;
+  const champDate = form.querySelector<HTMLInputElement>('#date')!;
+  const zoneCreneaux = form.querySelector<HTMLElement>('#creneaux')!;
+  const aideHeure = form.querySelector<HTMLElement>('#aide-heure')!;
+  const groupeHeures = form.querySelector<HTMLFieldSetElement>('#heures')!;
+  const champTelephone = form.querySelector<HTMLInputElement>('#telephone')!;
+  const annonces = document.querySelector<HTMLElement>('#annonces')!;
+  const confirmation = document.querySelector<HTMLElement>('#confirmation')!;
+
+  // ---------- 1. Dates possibles : aujourd'hui → +30 jours ----------
+  const aujourdhui = aujourdhuiBruxelles();
+  champDate.min = aujourdhui;
+  champDate.max = ajouterJours(aujourdhui, regles.jours_a_l_avance);
+
+  // ---------- 2. Les heures proposées pour une date ----------
+  const enMinutes = (h: string) => {
+    const [hh, mm] = h.split(':').map(Number);
+    return hh * 60 + mm;
+  };
+  const enHeure = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  const affichage = (m: number) => enHeure(m).replace(':', 'h');
+
+  function creneaux(date: string) {
+    const jour = config.jours[jourDeLaSemaine(date)];
+    // Le jour même : seulement les heures assez lointaines
+    const limite = date === aujourdhui ? maintenantMinutesBruxelles() + regles.delai_minimum_minutes : -1;
+    const services: { nom: string; heures: number[] }[] = [];
+    for (const [cle, nom] of [
+      ['midi', textes.midi],
+      ['soir', textes.soir],
+    ]) {
+      const service = jour?.[cle];
+      if (!service) continue;
+      const heures: number[] = [];
+      const fin = enMinutes(service.fin) - regles.derniere_reservation_avant_fermeture;
+      for (let m = enMinutes(service.debut); m <= fin; m += regles.intervalle_minutes) {
+        if (m >= limite) heures.push(m);
+      }
+      if (heures.length) services.push({ nom, heures });
+    }
+    return services;
+  }
+
+  function afficherCreneaux() {
+    zoneCreneaux.replaceChildren();
+    groupeHeures.classList.remove('envoi-tente-heure');
+    const date = champDate.value;
+    if (!date || !champDate.validity.valid) {
+      aideHeure.textContent = textes.aide;
+      aideHeure.hidden = false;
+      return;
+    }
+    const services = creneaux(date);
+    aideHeure.textContent = services.length ? '' : textes.complet;
+    aideHeure.hidden = services.length > 0;
+    for (const service of services) {
+      const bloc = document.createElement('div');
+      bloc.className = 'service';
+      const titre = document.createElement('p');
+      titre.className = 'service-titre';
+      titre.textContent = service.nom;
+      const liste = document.createElement('div');
+      liste.className = 'service-heures';
+      for (const m of service.heures) {
+        // Chaque heure : un bouton radio (choix unique), habillé en pastille
+        const label = document.createElement('label');
+        label.className = 'creneau';
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = 'heure';
+        radio.value = enHeure(m);
+        radio.required = true;
+        label.append(radio, affichage(m));
+        liste.append(label);
+      }
+      bloc.append(titre, liste);
+      zoneCreneaux.append(bloc);
+    }
+  }
+  champDate.addEventListener('change', afficherCreneaux);
+  // Dès qu'une heure est choisie, son message d'erreur disparaît
+  zoneCreneaux.addEventListener('change', () => {
+    groupeHeures.classList.remove('envoi-tente-heure');
+    groupeHeures.setAttribute('aria-invalid', 'false');
+  });
+
+  // ---------- 3. Groupes de 9 personnes ou plus ----------
+  const suiteTable = document.querySelector<HTMLElement>('#suite-table')!;
+  const suiteFormulaire = document.querySelector<HTMLElement>('#suite-formulaire')!;
+  const groupeMessage = document.querySelector<HTMLElement>('#groupe-message')!;
+  champPersonnes.addEventListener('change', () => {
+    const groupe = champPersonnes.value === 'groupe';
+    groupeMessage.hidden = !groupe;
+    suiteTable.hidden = groupe;
+    suiteFormulaire.hidden = groupe;
+    // Les champs cachés ne doivent pas bloquer : on les désactive
+    for (const el of [...suiteTable.querySelectorAll('input'), ...suiteFormulaire.querySelectorAll('input, select, textarea, button')]) {
+      (el as HTMLInputElement).disabled = groupe;
+    }
+  });
+
+  // ---------- 4. Téléphone : au moins 8 chiffres ----------
+  champTelephone.addEventListener('input', () => {
+    const chiffres = champTelephone.value.replace(/\D/g, '').length;
+    champTelephone.setCustomValidity(champTelephone.value && chiffres < 8 ? 'trop court' : '');
+  });
+
+  // ---------- 5. Erreurs : visibles ET annoncées (guide « accessible-error-announcement ») ----------
+  // L'erreur n'apparaît qu'après que la personne a rempli (ou quitté) le champ,
+  // ou après une tentative d'envoi. aria-invalid suit exactement l'affichage.
+  const estEnErreur = (el: HTMLInputElement) =>
+    el.matches(':user-invalid') || (form.classList.contains('envoi-tente') && !el.validity.valid);
+
+  function lierErreur(el: HTMLElement, visible: boolean) {
+    const id = el.dataset.error;
+    if (!id) return;
+    const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((x) => x && x !== id);
+    if (visible) ids.push(id);
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+    else el.removeAttribute('aria-describedby');
+  }
+
+  let minuteurAnnonce: number | undefined;
+  function annoncer(el: HTMLElement) {
+    const erreur = document.getElementById(el.dataset.error || '');
+    if (!erreur) return;
+    const libelle = (el as HTMLInputElement).labels?.[0]?.textContent?.trim() ?? '';
+    clearTimeout(minuteurAnnonce);
+    annonces.textContent = '';
+    minuteurAnnonce = window.setTimeout(() => (annonces.textContent = `${libelle} : ${erreur.textContent?.trim()}`), 500);
+  }
+
+  function synchroniser(el: EventTarget | null, avecAnnonce = false) {
+    if (!(el instanceof HTMLElement) || !el.matches('input:not([type=radio]), select, textarea')) return;
+    const champ = el as HTMLInputElement;
+    const enErreur = estEnErreur(champ);
+    const avant = champ.getAttribute('aria-invalid') === 'true';
+    champ.setAttribute('aria-invalid', String(enErreur));
+    lierErreur(champ, enErreur);
+    if (enErreur && !avant && avecAnnonce) annoncer(champ);
+  }
+
+  form.querySelectorAll('input:not([type=radio]), select, textarea').forEach((el) => synchroniser(el));
+  form.addEventListener('blur', (e) => synchroniser(e.target, true), true);
+  form.addEventListener('change', (e) => synchroniser(e.target, true));
+  form.addEventListener('input', (e) => synchroniser(e.target));
+
+  // ---------- 6. Envoi : vérifier, puis afficher le résumé ----------
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); // Rien ne part : démonstration
+    form.classList.add('envoi-tente');
+    form.querySelectorAll('input:not([type=radio]), select, textarea').forEach((el) => synchroniser(el));
+
+    // L'heure : un groupe de boutons radio
+    const heureChoisie = form.querySelector<HTMLInputElement>('input[name=heure]:checked');
+    groupeHeures.classList.toggle('envoi-tente-heure', !heureChoisie);
+    groupeHeures.setAttribute('aria-invalid', String(!heureChoisie));
+
+    if (!form.checkValidity() || !heureChoisie) {
+      // On place le curseur sur le premier champ à corriger : son erreur est alors lue
+      const premier = form.querySelector<HTMLElement>(':invalid:not(fieldset)') ?? (!heureChoisie ? groupeHeures.querySelector('input') ?? champDate : null);
+      premier?.focus();
+      return;
+    }
+
+    afficherResume(new FormData(form));
+  });
+
+  function afficherResume(donnees: FormData) {
+    const n = Number(donnees.get('personnes'));
+    const lignes: [string, string][] = [
+      [libelles.date, dateEnToutesLettres(String(donnees.get('date')))],
+      [libelles.heure, String(donnees.get('heure')).replace(':', 'h')],
+      [libelles.personnes, `${n} ${n === 1 ? textes.personne : textes.personnes}`],
+      [libelles.nom, `${donnees.get('prenom')} ${donnees.get('nom')}`],
+      [libelles.email, String(donnees.get('email'))],
+      [libelles.telephone, String(donnees.get('telephone'))],
+      [libelles.occasion, String(donnees.get('occasion') || textes.aucune)],
+    ];
+    const message = String(donnees.get('message') || '').trim();
+    if (message) lignes.push([libelles.message, message]);
+
+    // textContent (et jamais innerHTML) : le texte saisi est affiché tel quel, sans risque
+    const resume = document.querySelector<HTMLElement>('#resume')!;
+    resume.replaceChildren(
+      ...lignes.flatMap(([cle, valeur]) => {
+        const dt = document.createElement('dt');
+        dt.textContent = cle;
+        const dd = document.createElement('dd');
+        dd.textContent = valeur;
+        return [dt, dd];
+      }),
+    );
+    document.querySelector('#titre-confirmation')!.textContent = `${textes.merci}, ${donnees.get('prenom')} !`;
+
+    form.hidden = true;
+    confirmation.hidden = false;
+    confirmation.focus();
+    confirmation.scrollIntoView({ block: 'start' });
+  }
+
+  // ---------- 7. Recommencer ----------
+  document.querySelector('#recommencer')!.addEventListener('click', () => {
+    form.reset();
+    form.classList.remove('envoi-tente');
+    champPersonnes.dispatchEvent(new Event('change'));
+    afficherCreneaux();
+    form.querySelectorAll('input:not([type=radio]), select, textarea').forEach((el) => synchroniser(el));
+    confirmation.hidden = true;
+    form.hidden = false;
+    champPersonnes.focus();
+  });
+</script>
+
+<style>
+  .resa {
+    max-inline-size: 46rem;
+    padding-block: 0.5rem 4.5rem;
+  }
+
+  /* ---------- Avertissement « démonstration » ---------- */
+  .resa-demo {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    margin: 0 0 2rem;
+    padding: 1rem 1.25rem;
+    border: 1.5px solid var(--cobalt);
+    border-radius: 6px;
+    background: #eef2f9;
+    color: var(--texte);
+  }
+
+  .resa-demo-icone {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    border-radius: 50%;
+    background: var(--cobalt);
+    color: var(--blanc);
+    font-family: var(--titre);
+    font-style: italic;
+    font-weight: 700;
+  }
+
+  .resa-sans-js {
+    padding: 1rem;
+    border: 1.5px dashed var(--pompei);
+  }
+
+  /* ---------- Le formulaire ---------- */
+  .formulaire-note {
+    margin: 0 0 1.5rem;
+    color: var(--texte-doux);
+    font-size: 0.95rem;
+  }
+
+  .groupe {
+    margin: 0 0 2rem;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+
+  .groupe > legend {
+    margin-block-end: 1rem;
+    padding: 0;
+    font-family: var(--titre);
+    font-size: 1.6rem;
+    font-style: italic;
+    color: var(--cobalt);
+  }
+
+  .champ {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+
+  .champ > label,
+  .champ > legend {
+    padding: 0;
+    font-weight: 600;
+    color: var(--texte);
+  }
+
+  .facultatif {
+    font-weight: normal;
+    font-size: 0.9em;
+    font-family: var(--corps);
+    font-style: normal;
+    color: var(--texte-doux);
+  }
+
+  .aide {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--texte-doux);
+  }
+
+  .deux-colonnes {
+    display: grid;
+    gap: 0 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+
+  /* Champs : contour bien visible, texte d'au moins 16 px (pas de zoom sur iPhone) */
+  input:not([type='radio']),
+  select,
+  textarea {
+    inline-size: 100%;
+    min-block-size: 3rem;
+    padding: 0.6rem 0.8rem;
+    border: 1.5px solid #6b7280;
+    border-radius: 6px;
+    background: var(--blanc);
+    color: var(--texte);
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+
+  textarea {
+    resize: vertical;
+    line-height: 1.5;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--cobalt);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Les erreurs ---------- */
+  .erreur {
+    display: none;
+    margin: 0;
+    padding-inline-start: 1.6rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--pompei);
+    /* Petit signe « ! » devant le message (l'erreur n'est pas signalée que par la couleur) */
+    background: no-repeat left 0.15em / 1.1rem
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23a4262c'/%3E%3Cpath d='M12 6v8M12 17.5v.5' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+
+  /* Erreur visible : après avoir rempli ou quitté le champ (:user-invalid),
+     ou après une tentative d'envoi */
+  .champ:has(> :is(input, select, textarea):is(:user-invalid, .envoi-tente :invalid)) > .erreur,
+  .heures.envoi-tente-heure > .erreur {
+    display: block;
+  }
+
+  :is(input, select, textarea):is(:user-invalid, .envoi-tente :invalid) {
+    border-color: var(--pompei);
+    border-width: 2px;
+    background-color: #fdf3f3;
+  }
+
+  /* ---------- Les heures : pastilles ---------- */
+  .creneaux {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .creneaux:empty {
+    display: none;
+  }
+
+  /* Les heures sont créées par le script : :global() leur applique quand même ces styles */
+  .creneaux :global(.service-titre) {
+    margin: 0 0 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pompei);
+  }
+
+  .creneaux :global(.service-heures) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .creneaux :global(.creneau) {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 4.75rem;
+    min-block-size: 3rem;
+    padding: 0.4rem 0.8rem;
+    border: 1.5px solid var(--cobalt);
+    border-radius: 999px;
+    font-weight: 600;
+    color: var(--cobalt);
+    cursor: pointer;
+  }
+
+  /* Le vrai bouton radio reste présent (clavier, lecteurs d'écran) mais invisible */
+  .creneaux :global(.creneau input) {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .creneaux :global(.creneau:hover) {
+    background: #eef2f9;
+  }
+
+  .creneaux :global(.creneau:has(input:checked)) {
+    background: var(--cobalt);
+    color: var(--blanc);
+  }
+
+  .creneaux :global(.creneau:has(input:focus-visible)) {
+    outline: 3px solid var(--cobalt);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Groupes ---------- */
+  .groupe-message {
+    margin: 0 0 1.25rem;
+    padding: 1.25rem;
+    border-radius: 6px;
+    background: #fbf7ee;
+    border: 1px solid #e6dcc4;
+  }
+
+  .groupe-message-titre {
+    margin: 0 0 0.25rem;
+    font-family: var(--titre);
+    font-size: 1.3rem;
+    color: var(--cobalt);
+  }
+
+  .groupe-message .bouton {
+    margin-block-start: 0.5rem;
+  }
+
+  .envoyer {
+    inline-size: 100%;
+    min-block-size: 3.25rem;
+    font-size: 1.1rem;
+  }
+
+  @media (width >= 40em) {
+    .envoyer {
+      inline-size: auto;
+    }
+  }
+
+  /* ---------- La confirmation ---------- */
+  .confirmation {
+    padding: 2rem clamp(1.25rem, 4vw, 2.5rem);
+    background: #fbf7ee;
+    border: 1px solid #e6dcc4;
+    border-radius: 6px;
+    outline: 1px solid var(--or);
+    outline-offset: -0.5rem;
+  }
+
+  .confirmation:focus {
+    outline: 1px solid var(--or);
+  }
+
+  .confirmation h2 {
+    margin: 0 0 0.25rem;
+    font-style: italic;
+    font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.5rem);
+  }
+
+  /* Résumé : créé par le script, d'où :global(). Sur mobile, intitulé au-dessus de la valeur */
+  .resume {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 1.25rem 0 1.5rem;
+  }
+
+  .resume :global(dt) {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--texte-doux);
+  }
+
+  .resume :global(dd) {
+    margin: 0 0 0.75rem;
+    overflow-wrap: anywhere;
+  }
+
+  @media (width >= 34em) {
+    .resume {
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 0.5rem 1.5rem;
+    }
+
+    .resume :global(dt) {
+      font-size: 1rem;
+      letter-spacing: 0;
+    }
+
+    .resume :global(dd) {
+      margin: 0;
+    }
+  }
+
+  .resa-demo-fin {
+    margin-block-end: 1.5rem;
+  }
+
+  @media (forced-colors: active) {
+    .creneaux :global(.creneau:has(input:checked)) {
+      outline: 3px solid Highlight;
+    }
+  }
+</style>

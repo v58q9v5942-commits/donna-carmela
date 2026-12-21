@@ -1,0 +1,28 @@
+# ============================================================
+#  RÉGLAGES DE LA RÉSERVATION EN LIGNE
+#  (Le formulaire est une démonstration : rien n'est enregistré.)
+#
+#  Les heures proposées suivent les horaires de infos.yaml.
+# ============================================================
+
+regles:
+  # Nombre maximum de personnes réservables en ligne.
+  # Au-delà, le site invite à appeler le restaurant.
+  personnes_max: 8
+  # Jusqu'à combien de jours à l'avance on peut réserver
+  jours_a_l_avance: 30
+  # Écart entre deux heures proposées, en minutes
+  intervalle_minutes: 15
+  # Dernière réservation : combien de minutes avant la fermeture
+  derniere_reservation_avant_fermeture: 60
+  # Le jour même : délai minimum avant le créneau, en minutes
+  delai_minimum_minutes: 120
+
+# Choix proposés pour l'occasion (champ facultatif)
+occasions:
+  liste:
+    - Anniversaire
+    - Anniversaire de mariage
+    - Repas d'affaires
+    - Demande en mariage
+    - Autre (à préciser dans le message)

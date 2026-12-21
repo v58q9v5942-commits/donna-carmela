@@ -27,4 +27,9 @@ const histoire = defineCollection({
   loader: file('src/data/histoire.yaml'),
 });
 
-export const collections = { infos, annonces, menuDuJour, carte, histoire };
+// Réglages de la réservation en ligne (src/data/reservation.yaml)
+const reservation = defineCollection({
+  loader: file('src/data/reservation.yaml'),
+});
+
+export const collections = { infos, annonces, menuDuJour, carte, histoire, reservation };

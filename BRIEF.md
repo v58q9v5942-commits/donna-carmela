@@ -175,7 +175,12 @@ Tous les plats sont dans un **fichier de données séparé du code**, facile à 
 ### Règles
 - **Maximum 8 personnes** en ligne. **À partir de 9 personnes** : message invitant à appeler le restaurant.
 - Réservation possible **jusqu'à 30 jours à l'avance**.
-- Les heures proposées respectent les **horaires d'ouverture** (§8). Intervalle des créneaux et heure de dernière réservation **[à valider]**.
+- Les heures proposées respectent les **horaires d'ouverture** (§8) : un créneau **toutes les 15 minutes**, dernière réservation **1 heure avant la fermeture** (midi 12h00 → 13h30, soir 18h30 → 21h30).
+- **Le jour même** : possible, seulement pour les créneaux qui commencent **au moins 2 heures plus tard** (heure de Bruxelles).
+- **Occasion** : liste au choix (anniversaire, anniversaire de mariage, repas d'affaires, demande en mariage, autre).
+- **Choix de la date** : calendrier du navigateur, limité à aujourd'hui → +30 jours. **Choix de l'heure** : pastilles groupées « Midi » / « Soir ».
+- **Nombre de personnes** : liste de 1 à 8 + « 9 personnes ou plus », qui remplace la suite du formulaire par un bouton d'appel.
+- Tous ces réglages se modifient dans `src/data/reservation.yaml`.
 - Vérification des champs (champs obligatoires, format e-mail et téléphone) avec messages d'erreur clairs.
 
 ### Après l'envoi
