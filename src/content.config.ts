@@ -32,4 +32,9 @@ const reservation = defineCollection({
   loader: file('src/data/reservation.yaml'),
 });
 
-export const collections = { infos, annonces, menuDuJour, carte, histoire, reservation };
+// Galerie photos (src/data/galerie.yaml)
+const galerie = defineCollection({
+  loader: file('src/data/galerie.yaml'),
+});
+
+export const collections = { infos, annonces, menuDuJour, carte, histoire, reservation, galerie };

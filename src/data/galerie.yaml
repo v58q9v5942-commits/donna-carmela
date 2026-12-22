@@ -1,0 +1,78 @@
+# ============================================================
+#  GALERIE PHOTOS
+#  Photos d'illustration libres de droits (détails : CREDITS.md).
+#
+#  Chaque thème a un titre et une liste de photos :
+#    fichier     : nom du fichier dans src/assets/galerie/
+#    legende     : petite phrase affichée sous la photo
+#    description : ce qu'on voit, pour les personnes aveugles
+#    auteur      : nom du photographe
+#
+#  Pour ajouter une photo : déposez le fichier dans
+#  src/assets/galerie/, puis ajoutez 4 lignes ici.
+#  Textes entre guillemets droits "…".
+# ============================================================
+
+la_salle:
+  titre: "La salle"
+  photos:
+    - fichier: salle-table-ronde.jpg
+      legende: "La table ronde, prête pour vous"
+      description: "Table ronde en marbre dressée avec des verres à vin et des serviettes blanches, dans une lumière douce"
+      auteur: "Max Griss"
+    - fichier: salle-tamisee.jpg
+      legende: "Le soir, lumière basse"
+      description: "Salle de restaurant tamisée, tables nappées et appliques allumées"
+      auteur: "Adrien Olichon"
+    - fichier: salle-nappe-blanche.jpg
+      legende: "Nappe blanche et bois courbé"
+      description: "Table à nappe blanche avec trois verres à vin, derrière le dossier d'une chaise en bois courbé"
+      auteur: "Julie Mallet"
+
+les_plats:
+  titre: "Les plats"
+  photos:
+    - fichier: plat-margherita.jpg
+      legende: "La Margherita"
+      description: "Pizza Margherita à la croûte bien gonflée, avec tomate, mozzarella et basilic"
+      auteur: "Aurélien Lemasson-Théobald"
+    - fichier: plat-vongole.jpg
+      legende: "Spaghetti alle vongole"
+      description: "Assiette de spaghetti entourés de palourdes ouvertes"
+      auteur: "Lee Milo"
+    - fichier: plat-tiramisu.jpg
+      legende: "Le tiramisù"
+      description: "Part de tiramisu couverte de cacao sur une assiette grise, avec une tasse de café"
+      auteur: "Aleksandra Tanasiienko"
+
+la_cuisine:
+  titre: "La cuisine"
+  photos:
+    - fichier: cuisine-four.jpg
+      legende: "Le four, toujours allumé"
+      description: "Four à bois avec de grandes flammes orange"
+      auteur: "Louis Hansel"
+    - fichier: cuisine-pate.jpg
+      legende: "La pâte, à la main"
+      description: "Deux mains farinées étalent une pâte à pizza sur un plan de travail"
+      auteur: "Aldward Castillo"
+    - fichier: cuisine-tomates.jpg
+      legende: "Tomates et basilic"
+      description: "Tomates cerises en grappe et feuilles de basilic frais sur un plan de travail sombre"
+      auteur: "Monika Stawowy"
+
+naples:
+  titre: "Naples"
+  photos:
+    - fichier: naples-ruelle.jpg
+      legende: "Une ruelle et son linge"
+      description: "Ruelle de Naples aux façades jaunes, avec du linge étendu entre les balcons"
+      auteur: "Samuel C."
+    - fichier: naples-vesuve.jpg
+      legende: "Le Vésuve, ciel orangé"
+      description: "Le Vésuve et la ville de Naples sous un ciel orange"
+      auteur: "Judi Smith"
+    - fichier: naples-barques.jpg
+      legende: "Barques devant le Vésuve"
+      description: "Barques colorées sur l'eau devant une digue de rochers, avec le Vésuve dans la brume"
+      auteur: "Cool Photos"

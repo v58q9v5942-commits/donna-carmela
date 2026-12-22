@@ -1,18 +1,383 @@
 ---
-// Page « Galerie ». Le haut de page reprend l'appareil photo de l'accueil.
-// Le contenu sera construit à son étape.
+// Page « Galerie » : un album de souvenirs en 4 thèmes.
+// - Les photos et leurs légendes viennent de src/data/galerie.yaml.
+// - Astro fabrique lui-même des versions légères (AVIF, WebP) à la bonne taille.
+// - Un clic ouvre la photo en grand (visionneuse). Sans JavaScript,
+//   le lien ouvre simplement la grande image.
+import type { ImageMetadata } from 'astro';
+import { getCollection } from 'astro:content';
+import { Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import EntetePlongee from '../components/EntetePlongee.astro';
 import DessinAppareil from '../components/dessins/DessinAppareil.astro';
+import { useTranslations } from '../i18n/ui';
+import { ordreDuFichier } from '../utils/ordre';
+import { typoFr } from '../utils/format';
+
+const t = useTranslations('fr');
+
+interface Photo {
+  fichier: string;
+  legende: string;
+  description: string;
+  auteur: string;
+}
+
+// Toutes les images du dossier de la galerie
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/galerie/*.jpg', { eager: true });
+
+const ordre = ordreDuFichier('src/data/galerie.yaml');
+const entrees = (await getCollection('galerie')).sort((a, b) => ordre.indexOf(a.id) - ordre.indexOf(b.id));
+
+const themes = await Promise.all(
+  entrees.map(async (entree) => {
+    const { titre, photos } = entree.data as unknown as { titre: string; photos: Photo[] };
+    const preparees = await Promise.all(
+      photos.map(async (photo) => {
+        const image = images[`../assets/galerie/${photo.fichier}`]?.default;
+        if (!image) throw new Error(`Galerie : la photo « ${photo.fichier} » est introuvable dans src/assets/galerie/`);
+        const grande = await getImage({ src: image, format: 'webp', width: Math.min(1600, image.width) });
+        return { ...photo, image, grande, ratio: image.width / image.height };
+      }),
+    );
+    // Sur mobile : les photos en hauteur vont par deux. S'il y en a un nombre
+    // impair, la première prend toute la largeur (pas de trou dans l'album).
+    const enHauteur = preparees.filter((p) => p.ratio < 1);
+    const seule = enHauteur.length % 2 ? enHauteur[0] : undefined;
+    return {
+      id: entree.id.replaceAll('_', '-'),
+      titre,
+      total: preparees.reduce((somme, p) => somme + p.ratio, 0),
+      photos: preparees.map((p) => ({ ...p, large: p.ratio >= 1 || p === seule })),
+    };
+  }),
+);
 ---
 
 <Base
-  titre="Galerie"
-  description="La salle, les plats et Naples en images."
+  titre={t('galerie.titre')}
+  description="La salle, les plats, la cuisine et Naples : l'album photo de Donna Carmela, restaurant napolitain à Ixelles."
   pageActive="galerie"
   attendre="entete-page"
 >
-  <EntetePlongee titre="Galerie" texte="Cette page est en préparation.">
+  <EntetePlongee titre={t('galerie.titre')} texte={typoFr(t('galerie.intro'))}>
     <DessinAppareil slot="dessin" />
+    <p class="illustration">{typoFr(t('galerie.illustration'))}</p>
   </EntetePlongee>
+
+  <div class="conteneur album">
+    {
+      themes.map((theme, iTheme) => (
+        <section class="theme" aria-labelledby={`theme-${theme.id}`}>
+          <h2 id={`theme-${theme.id}`}>{theme.titre}</h2>
+          <ul class="tirages" role="list">
+            {theme.photos.map((photo, iPhoto) => (
+              <li class:list={['tirage', { large: photo.large }]} style={`--ratio: ${photo.ratio.toFixed(4)}`}>
+                <figure>
+                  <a
+                    href={photo.grande.src}
+                    data-photo
+                    data-largeur={photo.grande.attributes.width}
+                    data-hauteur={photo.grande.attributes.height}
+                    data-legende={photo.legende}
+                    data-auteur={photo.auteur}
+                  >
+                    <span class="visuellement-cache">{typoFr(`${t('galerie.agrandir')} : `)}</span>
+                    <Picture
+                      src={photo.image}
+                      alt={photo.description}
+                      formats={['avif', 'webp']}
+                      widths={[180, 360, 540, 720, 960]}
+                      sizes={`(width >= 48em) ${Math.round((photo.ratio / theme.total) * 1100)}px, ${photo.large ? '90vw' : '43vw'}`}
+                      loading={iTheme === 0 ? 'eager' : 'lazy'}
+                      fetchpriority={iTheme === 0 && iPhoto === 0 ? 'high' : undefined}
+                    />
+                  </a>
+                  <figcaption>{typoFr(photo.legende)}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+
+  <!-- ==================== LA VISIONNEUSE ==================== -->
+  <dialog class="visionneuse" id="visionneuse" aria-label={t('galerie.visionneuse')}>
+    <div class="scene">
+      <button type="button" class="commande fermer" data-action="fermer" aria-label={t('galerie.fermer')} autofocus>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+      </button>
+      <img class="grande" id="grande" alt="" />
+      <button type="button" class="commande precedente" data-action="precedente" aria-label={t('galerie.precedente')}>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l-8 8 8 8" /></svg>
+      </button>
+      <div class="texte" aria-live="polite" data-photo-par={t('galerie.photo-par')}>
+        <p class="legende" id="legende"></p>
+        <p class="details" id="details"></p>
+      </div>
+      <button type="button" class="commande suivante" data-action="suivante" aria-label={t('galerie.suivante')}>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4l8 8-8 8" /></svg>
+      </button>
+    </div>
+  </dialog>
 </Base>
+
+<script>
+  // Visionneuse : ouvre les photos en grand. Le navigateur gère lui-même
+  // la touche Échap, le blocage de la page derrière et le retour à la photo.
+  const liens = [...document.querySelectorAll<HTMLAnchorElement>('a[data-photo]')];
+  const visionneuse = document.querySelector<HTMLDialogElement>('#visionneuse')!;
+  const grande = document.querySelector<HTMLImageElement>('#grande')!;
+  const legende = document.querySelector<HTMLElement>('#legende')!;
+  const details = document.querySelector<HTMLElement>('#details')!;
+  const motPhoto = visionneuse.querySelector<HTMLElement>('.texte')!.dataset.photoPar;
+  let actuelle = 0;
+
+  function montrer(i: number) {
+    actuelle = (i + liens.length) % liens.length; // après la dernière, on revient à la première
+    const lien = liens[actuelle];
+    grande.removeAttribute('src'); // l'ancienne photo ne reste pas affichée pendant le chargement
+    grande.width = Number(lien.dataset.largeur);
+    grande.height = Number(lien.dataset.hauteur);
+    grande.alt = lien.querySelector('img')!.alt;
+    grande.src = lien.href;
+    legende.textContent = lien.dataset.legende!;
+    details.textContent = `${actuelle + 1} / ${liens.length} · ${motPhoto}\u00a0: ${lien.dataset.auteur}, Unsplash`;
+    // On prépare les deux voisines pour un passage immédiat
+    for (const pas of [1, -1]) new Image().src = liens[(actuelle + pas + liens.length) % liens.length].href;
+  }
+
+  liens.forEach((lien, i) =>
+    lien.addEventListener('click', (e) => {
+      // Ctrl/Cmd + clic : on laisse le navigateur ouvrir un nouvel onglet
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      montrer(i);
+      visionneuse.showModal();
+    }),
+  );
+
+  visionneuse.addEventListener('click', (e) => {
+    const cible = e.target as HTMLElement;
+    const action = cible.closest<HTMLElement>('[data-action]')?.dataset.action;
+    if (action === 'precedente') montrer(actuelle - 1);
+    else if (action === 'suivante') montrer(actuelle + 1);
+    // Bouton Fermer, ou clic dans le vide autour de la photo
+    else if (action === 'fermer' || !cible.closest('.grande, .texte')) visionneuse.close();
+  });
+
+  visionneuse.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') montrer(actuelle - 1);
+    else if (e.key === 'ArrowRight') montrer(actuelle + 1);
+    else return;
+    e.preventDefault();
+  });
+</script>
+
+<style>
+  .illustration {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+
+  .album {
+    padding-block: 1rem 4.5rem;
+  }
+
+  .theme + .theme {
+    margin-block-start: 3.5rem;
+  }
+
+  .theme h2 {
+    margin-block-end: 1.25rem;
+    font-style: italic;
+  }
+
+  /* ---------- Les tirages (mobile : 2 colonnes) ---------- */
+  .tirages {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .large {
+    grid-column: 1 / -1;
+  }
+
+  .tirage figure {
+    margin: 0;
+    padding: 0.6rem 0.6rem 0;
+    background: var(--blanc);
+    border: 1px solid #e8e4da;
+    box-shadow: 0 6px 18px rgb(31 42 61 / 0.14);
+  }
+
+  .tirage a {
+    display: block;
+    overflow: hidden;
+  }
+
+  .tirage :global(img) {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+  }
+
+  .large :global(img) {
+    aspect-ratio: 4 / 3;
+  }
+
+  figcaption {
+    padding: 0.7rem 0.25rem 0.8rem;
+    font-family: var(--titre);
+    font-style: italic;
+    line-height: 1.3;
+    text-align: center;
+    color: var(--texte);
+  }
+
+  /* ---------- Ordinateur : une rangée par thème, photos entières,
+     toutes à la même hauteur (la largeur suit le format de chacune) ---------- */
+  @media (width >= 48em) {
+    .tirages {
+      display: flex;
+      gap: 1.75rem;
+    }
+
+    .tirage {
+      flex: var(--ratio) 1 0;
+      min-inline-size: 0;
+      transition: rotate 0.25s ease;
+    }
+
+    .tirage :global(img) {
+      aspect-ratio: var(--ratio);
+    }
+
+    /* Légèrement de travers, comme collées à la main */
+    .tirage:nth-child(3n + 1) { rotate: -1.2deg; }
+    .tirage:nth-child(3n + 2) { rotate: 0.8deg; }
+    .tirage:nth-child(3n) { rotate: -0.6deg; }
+    .theme:nth-child(even) .tirage:nth-child(3n + 1) { rotate: 1deg; }
+    .theme:nth-child(even) .tirage:nth-child(3n) { rotate: 1.2deg; }
+
+    .theme .tirage:is(:hover, :focus-within) {
+      rotate: 0deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tirage {
+      transition: none;
+    }
+  }
+
+  /* ---------- La visionneuse ---------- */
+  .visionneuse {
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(12 20 36 / 0.94);
+    color: var(--blanc);
+  }
+
+  /* La page derrière ne défile pas (guide « dialog ») */
+  .visionneuse:modal {
+    overscroll-behavior: contain;
+  }
+
+  .visionneuse::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .scene {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr) 3.25rem;
+    grid-template-rows: 3.25rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      '. . fermer'
+      'photo photo photo'
+      'precedente texte suivante';
+    gap: 0.75rem;
+    align-items: center;
+    block-size: 100%;
+    padding: 0.75rem;
+  }
+
+  .fermer { grid-area: fermer; }
+  .precedente { grid-area: precedente; }
+  .suivante { grid-area: suivante; }
+
+  .grande {
+    grid-area: photo;
+    justify-self: center;
+    inline-size: auto;
+    block-size: auto;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  .texte {
+    grid-area: texte;
+    text-align: center;
+  }
+
+  .legende {
+    margin: 0;
+    font-family: var(--titre);
+    font-size: 1.25rem;
+    font-style: italic;
+    line-height: 1.3;
+  }
+
+  .details {
+    margin: 0.2rem 0 0;
+    font-size: 0.9rem;
+    color: #d5dbe6;
+  }
+
+  .commande {
+    display: grid;
+    place-items: center;
+    inline-size: 3.25rem;
+    block-size: 3.25rem;
+    padding: 0;
+    border: 1.5px solid rgb(255 255 255 / 0.65);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--blanc);
+    cursor: pointer;
+  }
+
+  .commande:hover {
+    background: var(--blanc);
+    color: var(--cobalt);
+  }
+
+  .commande:focus-visible {
+    outline-color: var(--jaune);
+  }
+
+  @media (width >= 48em) {
+    .scene {
+      grid-template-rows: 3.25rem minmax(0, 1fr) auto;
+      grid-template-areas:
+        '. photo fermer'
+        'precedente photo suivante'
+        '. texte .';
+      padding: 1.25rem;
+    }
+  }
+</style>

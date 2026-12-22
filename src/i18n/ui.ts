@@ -133,6 +133,17 @@ export const ui = {
     'resa.demo.fin': 'Ceci est une démonstration : aucune réservation n’a été enregistrée et aucun e-mail n’a été envoyé. Donna Carmela est un restaurant fictif.',
     'resa.recommencer': 'Faire une autre demande',
 
+    // --- Page « Galerie » ---
+    'galerie.titre': 'Galerie',
+    'galerie.intro': 'La salle, les plats, la cuisine et Naples : notre album de souvenirs.',
+    'galerie.illustration': 'Photos d’illustration : Donna Carmela est un restaurant fictif.',
+    'galerie.agrandir': 'Agrandir la photo',
+    'galerie.visionneuse': 'Photo agrandie',
+    'galerie.precedente': 'Photo précédente',
+    'galerie.suivante': 'Photo suivante',
+    'galerie.fermer': 'Fermer',
+    'galerie.photo-par': 'Photo',
+
     // --- Les 14 allergènes (règlement européen) ---
     'allergene.gluten': 'Gluten',
     'allergene.crustaces': 'Crustacés',

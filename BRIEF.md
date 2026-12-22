@@ -54,7 +54,7 @@ Le site comporte **plusieurs pages**. La page d'accueil donne accès à toutes l
 | **Notre histoire** | Les frères Enzo et Matteo, la grand-mère Carmela, Naples → Bruxelles |
 | **La carte** | Carte complète + menu du jour (voir §6) |
 | **Réservation** | Formulaire complet, sans enregistrement (voir §7) |
-| **Galerie** | Photos de la salle, des plats, de la cuisine et de Naples. Pas de nombre fixe : à décider selon le rendu |
+| **Galerie** | Album de 12 photos à bord blanc, 3 par thème : la salle, les plats, la cuisine, Naples. Un clic agrandit la photo. Aucun visage reconnaissable, mention « Photos d'illustration ». Modifiable dans `src/data/galerie.yaml`, crédits dans `CREDITS.md` |
 | **Infos pratiques** | Adresse, horaires, contact, réseaux (voir §8) |
 | **Questions fréquentes** | Voir §9 |
 | **Mentions légales et confidentialité** | Voir §10 |
@@ -73,7 +73,7 @@ Sur chaque page : un menu de navigation et un bouton **« Réserver une table »
   - un menu → **La carte**
   - un parchemin (Vésuve, cachet de cire « C ») → **Notre histoire**
   - un carton d'invitation « Una tavola per voi ? » → **Réservation**
-  - un appareil photo ancien → **Galerie** (choix de Claude, **[à valider]**)
+  - un appareil photo ancien → **Galerie**
   - la carte postale de Bruxelles (adresse) → **Infos pratiques** (gardée telle quelle, car l'adresse y est lisible directement)
   - décor : assiette, verre, citrons.
 - **« Plongée »** : en cliquant sur un dessin, la table zoome et s'efface, et le dessin s'agrandit jusqu'à devenir le haut de la page d'arrivée (transition de page du navigateur). Sans effet sur les navigateurs qui ne la gèrent pas, ni pour les personnes qui préfèrent moins d'animations.
