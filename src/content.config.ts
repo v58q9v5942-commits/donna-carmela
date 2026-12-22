@@ -42,4 +42,9 @@ const faq = defineCollection({
   loader: file('src/data/faq.yaml'),
 });
 
-export const collections = { infos, annonces, menuDuJour, carte, histoire, reservation, galerie, faq };
+// Mentions légales et confidentialité (src/data/mentions.yaml)
+const mentions = defineCollection({
+  loader: file('src/data/mentions.yaml'),
+});
+
+export const collections = { infos, annonces, menuDuJour, carte, histoire, reservation, galerie, faq, mentions };

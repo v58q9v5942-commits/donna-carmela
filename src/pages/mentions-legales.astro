@@ -1,8 +1,202 @@
 ---
+// Page « Mentions légales et confidentialité ».
+// Textes : src/data/mentions.yaml. Coordonnées : infos.yaml. Photos : galerie.yaml.
+import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import EnPreparation from '../components/EnPreparation.astro';
+import { useTranslations } from '../i18n/ui';
+import { typoFr } from '../utils/format';
+import { ordreDuFichier } from '../utils/ordre';
+
+const langue = 'fr';
+const t = useTranslations(langue);
+
+const lire = async (fichier: 'mentions' | 'infos', nom: string) => (await getEntry(fichier, nom))!.data as any;
+const avertissement = await lire('mentions', 'avertissement');
+const societe = await lire('mentions', 'societe');
+const adresse = await lire('infos', 'adresse');
+const contact = await lire('infos', 'contact');
+
+const parties = await Promise.all(
+  ['site', 'confidentialite', 'credits'].map(async (id) => ({ id, ...(await lire('mentions', id)) })),
+);
+const sommaire = [{ id: 'societe', titre: societe.titre }, ...parties];
+
+const ordre = ordreDuFichier('src/data/galerie.yaml');
+const photos = (await getCollection('galerie'))
+  .sort((a, b) => ordre.indexOf(a.id) - ordre.indexOf(b.id))
+  .flatMap((e) => (e.data as any).photos);
 ---
 
-<Base titre="Mentions légales et confidentialité" description="Mentions légales et politique de confidentialité de Donna Carmela." pageActive="mentions">
-  <EnPreparation titre="Mentions légales et confidentialité" />
+<Base
+  titre={t('nav.mentions')}
+  description="Société fictive, hébergement, confidentialité et crédits photos du site de démonstration Donna Carmela."
+  pageActive="mentions"
+>
+  <div class="conteneur mentions">
+    <h1>{t('nav.mentions')}</h1>
+
+    <aside class="fictif" aria-labelledby="fictif">
+      <h2 id="fictif">{t('mentions.fictif.titre')}</h2>
+      <p>{typoFr(avertissement.texte)}</p>
+    </aside>
+
+    <nav aria-label={t('mentions.sommaire')}>
+      <ul>
+        {
+          sommaire.map((p) => (
+            <li>
+              <a href={`#${p.id}`}>{p.titre}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <section id="societe">
+      <h2>{societe.titre}</h2>
+      <dl>
+        <dt>Nom</dt>
+        <dd>{societe.nom}</dd>
+        <dt>Numéro d'entreprise</dt>
+        <dd>{societe.numero}</dd>
+        <dt>Adresse</dt>
+        <dd>{adresse.rue}, {adresse.code_postal} {adresse.commune}, {adresse.ville} (adresse fictive)</dd>
+        <dt>{t('infos.telephone')}</dt>
+        <dd>{contact.telephone}</dd>
+        <dt>{t('infos.email')}</dt>
+        <dd>{contact.email}</dd>
+      </dl>
+    </section>
+
+    {
+      parties.map((partie) => (
+        <section id={partie.id}>
+          <h2>{partie.titre}</h2>
+          {partie.paragraphes.map((p: any) => (
+            <>
+              {p.nom && <h3>{p.nom}</h3>}
+              <p>{typoFr(p.texte)}</p>
+              {p.lien && (
+                <p>
+                  <a class="lien" href={p.lien}>{p.lien_texte}</a>
+                </p>
+              )}
+            </>
+          ))}
+          {partie.id === 'credits' && (
+            <ul class="photos">
+              {photos.map((ph: any) => (
+                <li>
+                  <a class="lien" href={ph.source}>{typoFr(ph.legende)}</a> {t('mentions.par')} {ph.auteur}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))
+    }
+  </div>
 </Base>
+
+<style>
+  /* Le titre visé par le sommaire ne passe pas sous l'en-tête collant */
+  :global(html:has(.mentions)) {
+    scroll-padding-top: calc(var(--hauteur-entete) + 14px + 1rem);
+  }
+
+  .mentions {
+    max-width: 50rem;
+    padding-block: clamp(2.5rem, 6vw, 4rem) 2rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 1.5rem + 2.4vw, 3.1rem);
+  }
+
+  h2 {
+    font-style: italic;
+  }
+
+  h3 {
+    margin-block: 1.25rem 0.25rem;
+    font-family: var(--corps);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .fictif {
+    margin-block: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 2px solid var(--pompei);
+    border-radius: var(--rayon);
+    background: #fbf7ee;
+  }
+
+  .fictif h2 {
+    font-size: 1.5rem;
+    color: var(--pompei);
+  }
+
+  .fictif p {
+    margin: 0;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a,
+  .lien {
+    display: inline-block;
+    padding-block: 0.4rem;
+  }
+
+  section {
+    margin-block-start: 2.75rem;
+  }
+
+  section p {
+    margin-block-end: 0.4rem;
+  }
+
+  dl {
+    display: grid;
+    gap: 0 1.5rem;
+    margin: 0;
+  }
+
+  dt {
+    font-weight: 600;
+    color: var(--cobalt);
+  }
+
+  dd {
+    margin: 0 0 0.75rem;
+  }
+
+  .photos {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (width >= 40em) {
+    dl {
+      grid-template-columns: max-content 1fr;
+    }
+
+    .photos {
+      columns: 2;
+      column-gap: 2rem;
+    }
+
+    .photos li {
+      break-inside: avoid;
+    }
+  }
+</style>

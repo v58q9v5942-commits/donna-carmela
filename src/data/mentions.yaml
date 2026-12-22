@@ -1,0 +1,53 @@
+# ============================================================
+#  MENTIONS LÉGALES ET CONFIDENTIALITÉ
+#
+#  Chaque partie a un titre et une liste de paragraphes.
+#    nom   : (facultatif) petit titre en gras avant le texte
+#    texte : le paragraphe
+#    lien  : (facultatif) adresse d'un site, avec son texte (lien_texte)
+#  L'adresse, le téléphone et l'e-mail viennent de infos.yaml,
+#  les crédits des photos viennent de galerie.yaml.
+#
+#  Site de démonstration : à faire vérifier par un juriste si le
+#  restaurant devient réel.
+# ============================================================
+
+avertissement:
+  texte: "Donna Carmela est un restaurant imaginaire. La société, l'adresse, le téléphone, l'e-mail et les personnages de son histoire sont inventés. Aucune réservation n'est réelle."
+
+societe:
+  titre: "La société"
+  nom: "Donna Carmela SRL (société fictive)"
+  numero: "0000.000.000 (numéro fictif)"
+
+site:
+  titre: "Le site"
+  paragraphes:
+    - nom: "Réalisation"
+      texte: "Site de démonstration réalisé dans le cadre d'un projet personnel."
+    - nom: "Hébergement"
+      texte: "Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis."
+      lien: "https://vercel.com"
+      lien_texte: "vercel.com"
+
+confidentialite:
+  titre: "Confidentialité"
+  paragraphes:
+    - nom: "Réservation"
+      texte: "Le formulaire est une démonstration. Ce que vous y écrivez n'est ni envoyé ni enregistré : tout reste dans votre navigateur."
+    - nom: "Cookies"
+      texte: "Ce site ne dépose aucun cookie et n'utilise ni publicité ni outil de statistiques."
+    - nom: "Données techniques"
+      texte: "Pour afficher le site, l'hébergeur peut traiter des données de connexion, comme votre adresse IP."
+      lien: "https://vercel.com/legal/privacy-notice"
+      lien_texte: "Politique de confidentialité de Vercel (en anglais)"
+
+credits:
+  titre: "Crédits"
+  paragraphes:
+    - nom: "Dessins et textes"
+      texte: "Créés pour ce site."
+    - nom: "Photos"
+      texte: "Les photos de la galerie viennent d'Unsplash et sont utilisées sous sa licence. Deux ont été recadrées."
+      lien: "https://unsplash.com/fr/licence"
+      lien_texte: "Licence Unsplash"

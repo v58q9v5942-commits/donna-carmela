@@ -185,3 +185,19 @@ Menu, parchemin, carton d'invitation et appareil photo dessinés à l'encre ; ha
 | /faq | ordinateur | 100 | 100 | 100 | 100 | 0.24 | 0.009 | 0 |
 
 **Résultat** : ✅ tous les objectifs atteints.
+
+---
+
+## Étape 9 — Mentions légales et confidentialité
+
+**Date** : 22 décembre 2026 · **Lighthouse** 13.9.1
+**Pages mesurées** : `/mentions-legales` (page construite) et l'accueil.
+
+| Page | Appareil | Perf. | Access. | Bonnes prat. | SEO | LCP (s) | CLS | TBT (ms) |
+|---|---|---|---|---|---|---|---|---|
+| / | mobile | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
+| / | ordinateur | 100 | 100 | 100 | 100 | 0.24 | 0.009 | 0 |
+| /mentions-legales | mobile | 100 | 100 | 100 | 100 | 0.75 | 0.000 | 0 |
+| /mentions-legales | ordinateur | 100 | 100 | 100 | 100 | 0.25 | 0.009 | 0 |
+
+**Résultat** : ✅ tous les objectifs atteints.

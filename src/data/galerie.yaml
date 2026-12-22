@@ -7,9 +7,10 @@
 #    legende     : petite phrase affichée sous la photo
 #    description : ce qu'on voit, pour les personnes aveugles
 #    auteur      : nom du photographe
+#    source      : page de la photo (affichée dans les mentions légales)
 #
 #  Pour ajouter une photo : déposez le fichier dans
-#  src/assets/galerie/, puis ajoutez 4 lignes ici.
+#  src/assets/galerie/, puis ajoutez 5 lignes ici.
 #  Textes entre guillemets droits "…".
 # ============================================================
 
@@ -20,14 +21,17 @@ la_salle:
       legende: "La table ronde, prête pour vous"
       description: "Table ronde en marbre dressée avec des verres à vin et des serviettes blanches, dans une lumière douce"
       auteur: "Max Griss"
+      source: "https://unsplash.com/photos/uX1tJgpDJqs"
     - fichier: salle-tamisee.jpg
       legende: "Le soir, lumière basse"
       description: "Salle de restaurant tamisée, tables nappées et appliques allumées"
       auteur: "Adrien Olichon"
+      source: "https://unsplash.com/photos/ZgREXhl8ER0"
     - fichier: salle-nappe-blanche.jpg
       legende: "Nappe blanche et bois courbé"
       description: "Table à nappe blanche avec trois verres à vin, derrière le dossier d'une chaise en bois courbé"
       auteur: "Julie Mallet"
+      source: "https://unsplash.com/photos/qKfSyHj1Y20"
 
 les_plats:
   titre: "Les plats"
@@ -36,14 +40,17 @@ les_plats:
       legende: "La Margherita"
       description: "Pizza Margherita à la croûte bien gonflée, avec tomate, mozzarella et basilic"
       auteur: "Aurélien Lemasson-Théobald"
+      source: "https://unsplash.com/photos/x00CzBt4Dfk"
     - fichier: plat-vongole.jpg
       legende: "Spaghetti alle vongole"
       description: "Assiette de spaghetti entourés de palourdes ouvertes"
       auteur: "Lee Milo"
+      source: "https://unsplash.com/photos/5kO64X4-Peo"
     - fichier: plat-tiramisu.jpg
       legende: "Le tiramisù"
       description: "Part de tiramisu couverte de cacao sur une assiette grise, avec une tasse de café"
       auteur: "Aleksandra Tanasiienko"
+      source: "https://unsplash.com/photos/xPBUzVMKKTw"
 
 la_cuisine:
   titre: "La cuisine"
@@ -52,14 +59,17 @@ la_cuisine:
       legende: "Le four, toujours allumé"
       description: "Four à bois avec de grandes flammes orange"
       auteur: "Louis Hansel"
+      source: "https://unsplash.com/photos/W75bFvPPrK8"
     - fichier: cuisine-pate.jpg
       legende: "La pâte, à la main"
       description: "Deux mains farinées étalent une pâte à pizza sur un plan de travail"
       auteur: "Aldward Castillo"
+      source: "https://unsplash.com/photos/bPqMD7uSrJg"
     - fichier: cuisine-tomates.jpg
       legende: "Tomates et basilic"
       description: "Tomates cerises en grappe et feuilles de basilic frais sur un plan de travail sombre"
       auteur: "Monika Stawowy"
+      source: "https://unsplash.com/photos/8VVDRIdOj-w"
 
 naples:
   titre: "Naples"
@@ -68,11 +78,14 @@ naples:
       legende: "Une ruelle et son linge"
       description: "Ruelle de Naples aux façades jaunes, avec du linge étendu entre les balcons"
       auteur: "Samuel C."
+      source: "https://unsplash.com/photos/70A_alC6OY8"
     - fichier: naples-vesuve.jpg
       legende: "Le Vésuve, ciel orangé"
       description: "Le Vésuve et la ville de Naples sous un ciel orange"
       auteur: "Judi Smith"
+      source: "https://unsplash.com/photos/VBD8VyRWMrY"
     - fichier: naples-barques.jpg
       legende: "Barques devant le Vésuve"
       description: "Barques colorées sur l'eau devant une digue de rochers, avec le Vésuve dans la brume"
       auteur: "Cool Photos"
+      source: "https://unsplash.com/photos/kJzwrtUsLUU"

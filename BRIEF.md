@@ -237,9 +237,15 @@ Présentation : questions rangées par thème, un clic ouvre la réponse.
 
 ## 10. Mentions légales et confidentialité
 
-- Société **[fictif]** clairement signalée, par exemple « **Donna Carmela SRL (société fictive)** », avec un numéro d'entreprise (BCE) fictif également signalé.
-- Page de confidentialité expliquant que le formulaire de réservation **n'enregistre aucune donnée** pour l'instant.
-- Crédits des photos si nécessaire.
+**Contenu validé le 22 décembre 2026**, enregistré dans `src/data/mentions.yaml`.
+
+- Encadré « **Ce restaurant n'existe pas** » en haut de page, puis petit sommaire.
+- **Société** : « Donna Carmela SRL (société fictive) », numéro `0000.000.000 (numéro fictif)`.
+- **Réalisation** : « Site de démonstration réalisé dans le cadre d'un projet personnel », sans nom.
+- **Hébergeur** : Vercel Inc. (vraie entreprise, citée avec accord ; adresse reprise de son site officiel).
+- **Confidentialité** : formulaire ni envoyé ni enregistré ; aucun cookie, publicité ni statistiques ; l'hébergeur peut traiter des données de connexion. À revoir si l'une de ces choses change.
+- **Crédits** : 12 photos Unsplash avec auteur et lien ; dessins et textes créés pour le site.
+- À faire vérifier par un juriste si le restaurant devient réel.
 
 ---
 

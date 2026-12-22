@@ -170,6 +170,12 @@ export const ui = {
     'faq.lien-infos': 'Voir le plan et les lignes de tram et de bus',
     'faq.fin': 'Une autre question ?',
 
+    // --- Page « Mentions légales » ---
+    'mentions.sommaire': 'Sommaire',
+    'mentions.fictif.titre': 'Ce restaurant n’existe pas',
+    'mentions.credits': 'Crédits',
+    'mentions.par': 'par',
+
     // --- Les 14 allergènes (règlement européen) ---
     'allergene.gluten': 'Gluten',
     'allergene.crustaces': 'Crustacés',
