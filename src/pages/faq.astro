@@ -1,8 +1,196 @@
 ---
+// Page « Questions fréquentes ». Les textes viennent de src/data/faq.yaml.
+// Les réponses s'ouvrent avec l'élément natif <details> : aucun JavaScript.
+import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import EnPreparation from '../components/EnPreparation.astro';
+import { useTranslations, cheminVers } from '../i18n/ui';
+import { typoFr } from '../utils/format';
+import { ordreDuFichier } from '../utils/ordre';
+
+const langue = 'fr';
+const t = useTranslations(langue);
+
+const ordre = ordreDuFichier('src/data/faq.yaml');
+const themes = (await getCollection('faq'))
+  .sort((a, b) => ordre.indexOf(a.id) - ordre.indexOf(b.id))
+  .map((e) => ({ id: e.id, ...(e.data as any) }));
+const contact = (await getEntry('infos', 'contact'))!.data as any;
+
+// Les liens possibles sous une réponse (champ « lien » du fichier)
+const liens: Record<string, { href: string; texte: string }> = {
+  carte: { href: cheminVers('carte', langue), texte: t('faq.lien-carte') },
+  reservation: { href: cheminVers('reservation', langue), texte: t('bouton.reserver') },
+  infos: { href: cheminVers('infos', langue), texte: t('faq.lien-infos') },
+  telephone: { href: `tel:${contact.telephone_lien}`, texte: contact.telephone },
+};
 ---
 
-<Base titre="Questions fréquentes" description="Allergies, enfants, accessibilité, paiement : vos questions sur Donna Carmela." pageActive="faq">
-  <EnPreparation titre="Questions fréquentes" />
+<Base
+  titre={t('nav.faq')}
+  description="Allergies, enfants, fauteuil roulant, terrasse, chiens, paiement : les réponses de Donna Carmela, restaurant napolitain à Ixelles."
+  pageActive="faq"
+>
+  <div class="conteneur faq">
+    <header>
+      <h1>{t('nav.faq')}</h1>
+      <p>{t('faq.intro')}</p>
+    </header>
+
+    {
+      themes.map((theme) => (
+        <section aria-labelledby={`theme-${theme.id}`}>
+          <h2 id={`theme-${theme.id}`}>{theme.titre}</h2>
+          {theme.questions.map((q: any) => {
+            const lien = q.lien && liens[q.lien];
+            return (
+              <details>
+                <summary>{typoFr(q.question)}</summary>
+                <div class="reponse">
+                  <p>{typoFr(q.reponse)}</p>
+                  {lien && (
+                    <p>
+                      <a href={lien.href}>{lien.texte}</a>
+                    </p>
+                  )}
+                </div>
+              </details>
+            );
+          })}
+        </section>
+      ))
+    }
+
+    <div class="fin">
+      <h2>{typoFr(t('faq.fin'))}</h2>
+      <p>
+        <a href={`tel:${contact.telephone_lien}`}>{contact.telephone}</a>
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      </p>
+    </div>
+  </div>
 </Base>
+
+<style>
+  .faq {
+    max-width: 50rem;
+    padding-block: clamp(2.5rem, 6vw, 4rem) 2rem;
+  }
+
+  header {
+    text-align: center;
+  }
+
+  header p {
+    color: var(--texte-doux);
+  }
+
+  h2 {
+    margin-block-end: 0.5em;
+    font-style: italic;
+  }
+
+  section {
+    margin-block-start: 2.75rem;
+  }
+
+  details {
+    border-block-end: 1px solid #e6dcc4;
+  }
+
+  h2 + details {
+    border-block-start: 1px solid #e6dcc4;
+  }
+
+  /* La flèche est juste avant la question, pour rester facile à associer */
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-block-size: 3.5rem;
+    padding: 0.85rem 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--cobalt);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  /* Anciens Safari : cache le triangle d'origine */
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::before {
+    content: '';
+    flex-shrink: 0;
+    inline-size: 1.1em;
+    aspect-ratio: 1;
+    background: var(--pompei);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") no-repeat center / contain;
+    rotate: -90deg;
+  }
+
+  details[open] > summary::before {
+    rotate: 0deg;
+  }
+
+  /* Cadre du clavier à l'intérieur, pour ne pas toucher la réponse */
+  summary:focus-visible {
+    outline-offset: -3px;
+  }
+
+  summary:hover {
+    background: #fbf7ee;
+  }
+
+  .reponse {
+    padding: 0 0.5rem 0.6rem calc(0.5rem + 1.21rem + 0.75rem);
+  }
+
+  .reponse p {
+    margin-block-end: 0.75rem;
+  }
+
+  .reponse a,
+  .fin a {
+    display: inline-block;
+    padding-block: 0.4rem;
+  }
+
+  /* Ouverture en douceur ; les autres navigateurs ouvrent d'un coup */
+  details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  details:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    summary::before {
+      transition: rotate 0.2s;
+    }
+
+    details::details-content {
+      transition: block-size, content-visibility;
+      transition-duration: 0.3s;
+      transition-timing-function: ease-in-out;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  .fin {
+    margin-block-start: 3.5rem;
+    text-align: center;
+  }
+
+  .fin p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 2rem;
+    font-size: 1.15rem;
+  }
+</style>

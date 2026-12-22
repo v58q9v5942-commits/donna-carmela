@@ -37,4 +37,9 @@ const galerie = defineCollection({
   loader: file('src/data/galerie.yaml'),
 });
 
-export const collections = { infos, annonces, menuDuJour, carte, histoire, reservation, galerie };
+// Questions fréquentes (src/data/faq.yaml)
+const faq = defineCollection({
+  loader: file('src/data/faq.yaml'),
+});
+
+export const collections = { infos, annonces, menuDuJour, carte, histoire, reservation, galerie, faq };

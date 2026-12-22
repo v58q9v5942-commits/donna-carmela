@@ -153,3 +153,35 @@ Menu, parchemin, carton d'invitation et appareil photo dessinés à l'encre ; ha
 | /infos-pratiques | ordinateur | 100 | 100 | 100 | 100 | 0.25 | 0.009 | 0 |
 
 **Résultat** : ✅ tous les objectifs atteints.
+
+---
+
+## Galerie — agrandissement limité au thème de la photo
+
+**Date** : 22 décembre 2026 · **Lighthouse** 13.9.1
+**Pages mesurées** : `/galerie` (page modifiée) et l'accueil.
+
+| Page | Appareil | Perf. | Access. | Bonnes prat. | SEO | LCP (s) | CLS | TBT (ms) |
+|---|---|---|---|---|---|---|---|---|
+| / | mobile | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
+| / | ordinateur | 100 | 100 | 100 | 100 | 0.24 | 0.009 | 0 |
+| /galerie | mobile | 100 | 100 | 100 | 100 | 1.35 | 0.000 | 0 |
+| /galerie | ordinateur | 100 | 100 | 100 | 100 | 0.30 | 0.009 | 0 |
+
+**Résultat** : ✅ tous les objectifs atteints.
+
+---
+
+## Étape 8 — Questions fréquentes
+
+**Date** : 22 décembre 2026 · **Lighthouse** 13.9.1
+**Pages mesurées** : `/faq` (page construite) et l'accueil.
+
+| Page | Appareil | Perf. | Access. | Bonnes prat. | SEO | LCP (s) | CLS | TBT (ms) |
+|---|---|---|---|---|---|---|---|---|
+| / | mobile | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
+| / | ordinateur | 100 | 100 | 100 | 100 | 0.24 | 0.009 | 0 |
+| /faq | mobile | 100 | 100 | 100 | 100 | 0.75 | 0.000 | 0 |
+| /faq | ordinateur | 100 | 100 | 100 | 100 | 0.24 | 0.009 | 0 |
+
+**Résultat** : ✅ tous les objectifs atteints.

@@ -54,7 +54,7 @@ Le site comporte **plusieurs pages**. La page d'accueil donne accès à toutes l
 | **Notre histoire** | Les frères Enzo et Matteo, la grand-mère Carmela, Naples → Bruxelles |
 | **La carte** | Carte complète + menu du jour (voir §6) |
 | **Réservation** | Formulaire complet, sans enregistrement (voir §7) |
-| **Galerie** | Album de 12 photos à bord blanc, 3 par thème : la salle, les plats, la cuisine, Naples. Un clic agrandit la photo. Aucun visage reconnaissable, mention « Photos d'illustration ». Modifiable dans `src/data/galerie.yaml`, crédits dans `CREDITS.md` |
+| **Galerie** | Album de 12 photos à bord blanc, 3 par thème : la salle, les plats, la cuisine, Naples. Un clic agrandit la photo, et on ne fait défiler que les photos du même thème. Aucun visage reconnaissable, mention « Photos d'illustration ». Modifiable dans `src/data/galerie.yaml`, crédits dans `CREDITS.md` |
 | **Infos pratiques** | Adresse, horaires, contact, réseaux (voir §8) |
 | **Questions fréquentes** | Voir §9 |
 | **Mentions légales et confidentialité** | Voir §10 |
@@ -220,17 +220,18 @@ Tous les plats sont dans un **fichier de données séparé du code**, facile à 
 
 ## 9. Questions fréquentes
 
-Thèmes retenus. Le porteur du projet a laissé Claude proposer les réponses : **toutes les réponses sont [à valider]** au moment de construire la page.
+**Réponses validées le 22 décembre 2026**, enregistrées dans `src/data/faq.yaml`. Les bons cadeaux ont été retirés.
 
-- Allergies et régimes alimentaires
-- Enfants (chaise haute, menu enfant ou non)
-- Accessibilité en fauteuil roulant
-- Terrasse
-- Animaux
-- Parking et transports en commun
-- Groupes de 9 personnes et plus
-- Moyens de paiement
-- Bons cadeaux
+- **Allergies et régimes** : allergènes sur la carte, traces possibles, plats sans viande ni poisson ; pas de pâte à pizza sans gluten
+- **Enfants** : chaises hautes, pas de menu enfant, demi-portions de pâtes sur demande
+- **Fauteuil roulant** : salle et toilettes de plain-pied
+- **Terrasse** : petite, aux beaux jours, sans réservation
+- **Animaux** : chiens en laisse en terrasse ; chiens d'assistance partout
+- **Parking et transports** : renvoi vers les Infos pratiques
+- **Groupes de 9 et plus** : par téléphone
+- **Paiement** : Bancontact, Visa, Mastercard, espèces ; pas de chèques-repas
+
+Présentation : questions rangées par thème, un clic ouvre la réponse.
 
 ---
 

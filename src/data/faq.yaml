@@ -1,0 +1,48 @@
+# ============================================================
+#  QUESTIONS FRÉQUENTES
+#
+#  Chaque thème a un titre et une liste de questions :
+#    question : la question, telle qu'un client la poserait
+#    reponse  : la réponse
+#    lien     : (facultatif) ajoute un lien sous la réponse :
+#               carte, reservation, infos ou telephone
+#
+#  Pour ajouter une question : copiez un bloc et changez les textes.
+#  Textes entre guillemets droits "…".
+# ============================================================
+
+a_table:
+  titre: "À table"
+  questions:
+    - question: "J'ai une allergie. Que puis-je manger ?"
+      reponse: "Les allergènes sont indiqués sous chaque plat de la carte. Notre cuisine utilise de la farine, du lait et des fruits à coque : nous ne pouvons pas garantir l'absence totale de traces. Prévenez-nous avant de commander."
+      lien: carte
+    - question: "Avez-vous des plats sans viande ni poisson ?"
+      reponse: "Oui, par exemple la burrata ou la pizza Margherita. La pizza Marinara est sans produit animal."
+      lien: carte
+    - question: "Faites-vous des pizzas sans gluten ?"
+      reponse: "Non, nous n'avons pas de pâte à pizza sans gluten."
+    - question: "Les enfants sont-ils les bienvenus ?"
+      reponse: "Bien sûr. Nous avons des chaises hautes, à demander dans le message de votre réservation. Il n'y a pas de menu enfant, mais nous servons des demi-portions de pâtes sur demande."
+
+votre_visite:
+  titre: "Votre visite"
+  questions:
+    - question: "Le restaurant est-il accessible en fauteuil roulant ?"
+      reponse: "Oui, la salle et les toilettes sont accessibles de plain-pied."
+    - question: "Avez-vous une terrasse ?"
+      reponse: "Oui, une petite terrasse aux beaux jours, selon la météo. Elle ne se réserve pas."
+    - question: "Puis-je venir avec mon chien ?"
+      reponse: "Les chiens calmes et tenus en laisse sont acceptés en terrasse, mais pas en salle. Les chiens d'assistance sont acceptés partout."
+    - question: "Comment venir, et où se garer ?"
+      reponse: "Les arrêts Bailli et Trinité sont à quelques minutes à pied. En voiture, le stationnement se fait en rue et il est payant dans le quartier : le restaurant n'a pas de parking."
+      lien: infos
+
+reserver_et_payer:
+  titre: "Réserver et payer"
+  questions:
+    - question: "Nous sommes 9 ou plus. Comment réserver ?"
+      reponse: "Appelez-nous : nous préparons les grandes tables avec vous, par téléphone. La réservation en ligne va jusqu'à 8 personnes."
+      lien: telephone
+    - question: "Quels moyens de paiement acceptez-vous ?"
+      reponse: "Bancontact, Visa, Mastercard et espèces. Nous n'acceptons pas les chèques-repas."

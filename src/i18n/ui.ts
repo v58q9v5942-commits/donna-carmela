@@ -164,6 +164,12 @@ export const ui = {
     'infos.demain-soir': 'demain soir',
     'infos.a': 'à',
 
+    // --- Page « Questions fréquentes » ---
+    'faq.intro': 'Cliquez sur une question pour lire la réponse.',
+    'faq.lien-carte': 'Voir la carte et les allergènes',
+    'faq.lien-infos': 'Voir le plan et les lignes de tram et de bus',
+    'faq.fin': 'Une autre question ?',
+
     // --- Les 14 allergènes (règlement européen) ---
     'allergene.gluten': 'Gluten',
     'allergene.crustaces': 'Crustacés',
