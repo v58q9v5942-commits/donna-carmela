@@ -1,8 +1,343 @@
 ---
+// Page « Infos pratiques » : plan, accès, horaires et contact.
+// Tout vient de src/data/infos.yaml. Le haut de page reprend la carte
+// postale de l'accueil (la « plongée »).
+import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import EnPreparation from '../components/EnPreparation.astro';
+import EntetePlongee from '../components/EntetePlongee.astro';
+import DessinPostale from '../components/dessins/DessinPostale.astro';
+import PlanQuartier from '../components/dessins/PlanQuartier.astro';
+import Reseaux from '../components/Reseaux.astro';
+import { useTranslations, cheminVers } from '../i18n/ui';
+import { service, typoFr } from '../utils/format';
+
+const langue = 'fr';
+const t = useTranslations(langue);
+
+const infos = async (nom: string) => (await getEntry('infos', nom))!.data as any;
+const adresse = await infos('adresse');
+const contact = await infos('contact');
+const { jours } = await infos('horaires');
+const { message: fermeture } = await infos('fermeture');
+const { liste: acces } = await infos('acces');
+const commune = `${adresse.code_postal} ${adresse.commune}`;
+
+const config = {
+  jours,
+  textes: {
+    ouvert: t('infos.ouvert'),
+    ferme: t('infos.ferme'),
+    midi: [t('infos.ce-midi'), t('infos.demain-midi'), t('pied.midi')],
+    soir: [t('infos.ce-soir'), t('infos.demain-soir'), t('pied.soir')],
+    a: t('infos.a'),
+  },
+};
 ---
 
-<Base titre="Infos pratiques" description="Adresse, horaires et contact de Donna Carmela à Ixelles." pageActive="infos">
-  <EnPreparation titre="Infos pratiques" />
+<Base
+  titre={t('infos.titre')}
+  description="Adresse, plan, horaires et contact de Donna Carmela, restaurant napolitain à Ixelles, dans le quartier du Châtelain."
+  pageActive="infos"
+  attendre="entete-page"
+>
+  <EntetePlongee titre={t('infos.titre')} texte={t('infos.intro')}>
+    <DessinPostale slot="dessin" rue={adresse.rue} commune={commune} ville={adresse.ville} />
+  </EntetePlongee>
+
+  <div class="conteneur infos">
+    {fermeture && <p class="fermeture" role="note">{typoFr(fermeture)}</p>}
+
+    <section class="trouver" aria-labelledby="titre-trouver">
+      <div>
+        <h2 id="titre-trouver">{t('infos.trouver')}</h2>
+        <address>
+          {adresse.rue}<br />
+          {commune} ({adresse.quartier})<br />
+          {adresse.ville}
+        </address>
+        <dl class="acces">
+          {
+            acces.map((a: any) => (
+              <div>
+                <dt>{a.moyen}</dt>
+                <dd>{typoFr(a.texte)}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <figure>
+        <PlanQuartier titre={t('infos.plan')} description={t('infos.plan-description')} />
+        <figcaption>{typoFr(t('infos.plan-note'))}</figcaption>
+      </figure>
+    </section>
+
+    <div class="deux">
+      <section aria-labelledby="titre-horaires">
+        <h2 id="titre-horaires">{t('infos.horaires')}</h2>
+        {/* Rempli par le script. Pas affiché pendant une fermeture exceptionnelle. */}
+        {!fermeture && <p class="statut" id="statut" data-config={JSON.stringify(config)}></p>}
+        <table class="semaine">
+          <caption class="visuellement-cache">{t('pied.horaires-legende')}</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="visuellement-cache">{t('pied.jour')}</span></th>
+              <th scope="col">{t('pied.midi')}</th>
+              <th scope="col">{t('pied.soir')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              jours.map((j: any) => (
+                <tr>
+                  <th scope="row">{j.jour}</th>
+                  <td class:list={{ ferme: !j.midi }}>{service(j.midi) ?? t('pied.ferme')}</td>
+                  <td class:list={{ ferme: !j.soir }}>{service(j.soir) ?? t('pied.ferme')}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="titre-contact">
+        <h2 id="titre-contact">{t('infos.contact')}</h2>
+        <dl class="contact">
+          <dt>{t('infos.telephone')}</dt>
+          <dd><a href={`tel:${contact.telephone_lien}`}>{contact.telephone}</a></dd>
+          <dt>{t('infos.email')}</dt>
+          <dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
+          <dt>{t('pied.suivre')}</dt>
+          <dd class="icones"><Reseaux langue={langue} /></dd>
+        </dl>
+      </section>
+    </div>
+
+    <div class="fin">
+      <p>{typoFr(t('infos.fin'))}</p>
+      <a class="bouton bouton-principal" href={cheminVers('reservation', langue)}>{t('bouton.reserver')}</a>
+    </div>
+  </div>
 </Base>
+
+<script>
+  // Jour actuel mis en évidence et « ouvert / fermé » à l'heure de Bruxelles.
+  import { aujourdhuiBruxelles, jourDeLaSemaine, maintenantMinutesBruxelles } from '../utils/dates';
+  import { heureFr } from '../utils/format';
+  import { statutOuverture } from '../utils/ouverture';
+
+  const statut = document.querySelector<HTMLElement>('#statut');
+  const lignes = document.querySelectorAll('.semaine tbody tr');
+  const config = statut && JSON.parse(statut.dataset.config!);
+
+  function actualiser() {
+    const jour = jourDeLaSemaine(aujourdhuiBruxelles());
+    lignes.forEach((l, i) => (i === jour ? l.setAttribute('aria-current', 'date') : l.removeAttribute('aria-current')));
+    if (!statut) return;
+
+    const { jours, textes } = config;
+    const s = statutOuverture(jours, jour, maintenantMinutesBruxelles());
+    if (!s) return;
+    let texte: string;
+    if (s.ouvert) {
+      texte = `${textes.ouvert} ${heureFr(s.heure)}.`;
+    } else {
+      // « ce soir », « demain midi », sinon « mardi midi »
+      const quand = s.dans < 2 ? textes[s.service][s.dans] : `${jours[(jour + s.dans) % 7].jour} ${textes[s.service][2]}`.toLowerCase();
+      texte = `${textes.ferme} ${quand} ${textes.a} ${heureFr(s.heure)}.`;
+    }
+    if (statut.textContent !== texte) statut.textContent = texte;
+    statut.classList.toggle('ouvert', s.ouvert);
+  }
+
+  actualiser();
+  setInterval(actualiser, 30_000);
+</script>
+
+<style>
+  .infos {
+    padding-block: 1rem 2rem;
+  }
+
+  .infos h2 {
+    font-style: italic;
+  }
+
+  .fermeture {
+    margin-block-end: 2.5rem;
+    padding: 1rem 1.25rem;
+    border: 2px solid var(--pompei);
+    border-radius: var(--rayon);
+    font-weight: 600;
+    color: var(--pompei);
+  }
+
+  .trouver {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .trouver address {
+    font-size: 1.2rem;
+    font-style: normal;
+  }
+
+  .acces {
+    margin: 1.5rem 0 0;
+  }
+
+  .acces div + div {
+    margin-block-start: 1rem;
+  }
+
+  dt {
+    font-weight: 600;
+    color: var(--cobalt);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .trouver figure {
+    margin: 0;
+  }
+
+  .trouver figcaption {
+    margin-block-start: 0.6rem;
+    font-size: 0.92rem;
+    color: var(--texte-doux);
+  }
+
+  .deux {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    margin-block-start: 3.5rem;
+  }
+
+  /* Hauteur réservée : la page ne bouge pas quand le texte arrive */
+  .statut {
+    min-block-size: 1.65em;
+    margin-block-end: 1rem;
+    font-weight: 600;
+  }
+
+  .statut::before {
+    content: '';
+    display: inline-block;
+    inline-size: 0.7em;
+    aspect-ratio: 1;
+    margin-inline-end: 0.5em;
+    border: 2px solid var(--pompei);
+    border-radius: 50%;
+  }
+
+  .statut:empty::before {
+    visibility: hidden;
+  }
+
+  .statut.ouvert::before {
+    border-color: #2f6b3a;
+    background: #2f6b3a;
+  }
+
+  .semaine {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .semaine th,
+  .semaine td {
+    padding: 0.55rem 0.5rem;
+    border-block-end: 1px solid #e6dcc4;
+    font-weight: 400;
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  .semaine thead th {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--texte-doux);
+  }
+
+  .ferme {
+    font-style: italic;
+    color: var(--texte-doux);
+  }
+
+  .semaine tr[aria-current] {
+    background: #fbf3dc;
+    box-shadow: inset 4px 0 0 var(--or);
+  }
+
+  .semaine tr[aria-current] :is(th, td) {
+    font-weight: 600;
+  }
+
+  /* Mobile : tableau plus serré ; sur un très petit écran, les heures passent sur deux lignes */
+  @media (width < 30em) {
+    .statut {
+      min-block-size: 3.3em;
+    }
+
+    .semaine {
+      font-size: 0.95rem;
+    }
+
+    .semaine :is(th, td) {
+      padding-inline: 0.4rem 0.2rem;
+    }
+
+    .semaine td {
+      white-space: normal;
+    }
+  }
+
+  .contact {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+  }
+
+  .contact dd {
+    margin-block-end: 1rem;
+    font-size: 1.15rem;
+  }
+
+  .contact a {
+    display: inline-block;
+    padding-block: 0.4rem;
+  }
+
+  .icones {
+    padding-block-start: 0.5rem;
+    color: var(--cobalt);
+  }
+
+  .fin {
+    margin-block-start: 3.5rem;
+    text-align: center;
+  }
+
+  .fin p {
+    font-family: var(--titre);
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--cobalt);
+  }
+
+  @media (width >= 56em) {
+    .trouver {
+      grid-template-columns: 1fr 1.25fr;
+      gap: 3.5rem;
+    }
+
+    .deux {
+      grid-template-columns: 1.25fr 1fr;
+      gap: 3.5rem;
+    }
+  }
+</style>

@@ -25,3 +25,9 @@ export function periodeMidi(jours: { jour: string; midi: unknown }[]): string {
 export function typoFr(texte: string): string {
   return texte.replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 }
+
+/** « 18:30 » devient « 18h30 ». */
+export const heureFr = (h: string) => h.replace(':', 'h');
+
+/** Un service (midi ou soir) : « 18h30 – 22h30 », ou null s'il est fermé. */
+export const service = (s: { debut: string; fin: string } | null) => (s ? `${heureFr(s.debut)} – ${heureFr(s.fin)}` : null);

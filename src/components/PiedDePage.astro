@@ -3,6 +3,8 @@
 // Toutes les informations viennent de src/data/infos.yaml.
 import { getEntry } from 'astro:content';
 import { useTranslations, cheminVers, type Langue } from '../i18n/ui';
+import { service } from '../utils/format';
+import Reseaux from './Reseaux.astro';
 
 interface Props {
   langue?: Langue;
@@ -14,12 +16,6 @@ const t = useTranslations(langue);
 const adresse = (await getEntry('infos', 'adresse'))!.data as any;
 const contact = (await getEntry('infos', 'contact'))!.data as any;
 const horaires = (await getEntry('infos', 'horaires'))!.data as any;
-const reseaux = (await getEntry('infos', 'reseaux'))!.data as any;
-
-// « 18:30 » devient « 18h30 »
-const heure = (h: string) => h.replace(':', 'h');
-const service = (s: { debut: string; fin: string } | null) =>
-  s ? `${heure(s.debut)} – ${heure(s.fin)}` : t('pied.ferme');
 
 const annee = new Date().getFullYear();
 ---
@@ -57,8 +53,8 @@ const annee = new Date().getFullYear();
             horaires.jours.map((j: any) => (
               <tr>
                 <th scope="row">{j.jour}</th>
-                <td class={j.midi ? '' : 'ferme'}>{service(j.midi)}</td>
-                <td class={j.soir ? '' : 'ferme'}>{service(j.soir)}</td>
+                <td class={j.midi ? '' : 'ferme'}>{service(j.midi) ?? t('pied.ferme')}</td>
+                <td class={j.soir ? '' : 'ferme'}>{service(j.soir) ?? t('pied.ferme')}</td>
               </tr>
             ))
           }
@@ -74,36 +70,7 @@ const annee = new Date().getFullYear();
       </p>
 
       <h2 class="pied-titre">{t('pied.suivre')}</h2>
-      <ul class="reseaux">
-        <li>
-          {
-            reseaux.instagram.actif ? (
-              <a href={reseaux.instagram.lien} aria-label="Instagram">
-                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>
-              </a>
-            ) : (
-              <span class="reseau-inactif" title={`Instagram — ${t('pied.bientot')}`}>
-                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>
-                <span class="visuellement-cache">Instagram ({t('pied.bientot')})</span>
-              </span>
-            )
-          }
-        </li>
-        <li>
-          {
-            reseaux.facebook.actif ? (
-              <a href={reseaux.facebook.lien} aria-label="Facebook">
-                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.2 20.5V13h2.3l.4-2.7h-2.7V8.7c0-.8.3-1.3 1.4-1.3h1.4V5a17 17 0 0 0-2-.1c-2 0-3.3 1.2-3.3 3.4v2H8.4V13h2.3v7.5" fill="currentColor"/></svg>
-              </a>
-            ) : (
-              <span class="reseau-inactif" title={`Facebook — ${t('pied.bientot')}`}>
-                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.2 20.5V13h2.3l.4-2.7h-2.7V8.7c0-.8.3-1.3 1.4-1.3h1.4V5a17 17 0 0 0-2-.1c-2 0-3.3 1.2-3.3 3.4v2H8.4V13h2.3v7.5" fill="currentColor"/></svg>
-                <span class="visuellement-cache">Facebook ({t('pied.bientot')})</span>
-              </span>
-            )
-          }
-        </li>
-      </ul>
+      <Reseaux langue={langue} />
     </section>
   </div>
 
@@ -227,20 +194,6 @@ const annee = new Date().getFullYear();
     .horaires td:nth-child(3)::before {
       content: var(--libelle-soir) ' : ';
     }
-  }
-
-  .reseaux {
-    display: flex;
-    gap: 1rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .reseau-inactif {
-    display: inline-flex;
-    opacity: 0.6;
-    cursor: default;
   }
 
   .pied-bas {

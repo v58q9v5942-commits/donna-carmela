@@ -265,6 +265,8 @@ const adresse = (await getEntry('infos', 'adresse'))!.data as any;
 
   /* La carte postale */
   .objet-postale {
+    /* Nom partagé avec le haut de la page Infos pratiques : permet la « plongée » */
+    view-transition-name: dessin-postale;
     background: #fdfaf3;
     padding: 1.25rem 1.5rem;
   }

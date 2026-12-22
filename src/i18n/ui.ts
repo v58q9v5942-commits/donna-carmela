@@ -144,6 +144,26 @@ export const ui = {
     'galerie.fermer': 'Fermer',
     'galerie.photo-par': 'Photo',
 
+    // --- Page « Infos pratiques » ---
+    'infos.titre': 'Infos pratiques',
+    'infos.intro': 'Nous trouver, nos horaires et comment nous joindre.',
+    'infos.trouver': 'Nous trouver',
+    'infos.horaires': 'Nos horaires',
+    'infos.contact': 'Nous joindre',
+    'infos.telephone': 'Téléphone',
+    'infos.email': 'E-mail',
+    'infos.plan': 'Plan du quartier du Châtelain',
+    'infos.plan-description': 'La rue du Bailli relie l’avenue Louise, à l’est, à l’église de la Trinité, à l’ouest. La place du Châtelain est juste au sud. Le restaurant est placé près de la place.',
+    'infos.plan-note': 'Plan illustratif : l’adresse du restaurant est fictive.',
+    'infos.fin': 'On vous garde une table ?',
+    'infos.ouvert': 'Ouvert en ce moment, jusqu’à',
+    'infos.ferme': 'Fermé pour l’instant. Ouvre',
+    'infos.ce-midi': 'ce midi',
+    'infos.ce-soir': 'ce soir',
+    'infos.demain-midi': 'demain midi',
+    'infos.demain-soir': 'demain soir',
+    'infos.a': 'à',
+
     // --- Les 14 allergènes (règlement européen) ---
     'allergene.gluten': 'Gluten',
     'allergene.crustaces': 'Crustacés',

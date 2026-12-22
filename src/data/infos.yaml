@@ -55,6 +55,24 @@ horaires:
       midi: { debut: "12:00", fin: "14:30" }
       soir: null
 
+# Fermeture exceptionnelle (congés, jour férié…).
+# Écrivez le message entre les guillemets, il s'affiche en haut de la page
+# « Infos pratiques ». Laissez "" pour ne rien afficher.
+# Exemple : "Nous serons fermés du 1er au 15 août."
+fermeture:
+  message: ""
+
+# Comment venir. Lignes vérifiées sur stib-mivb.be le 22 décembre 2026 :
+# à revérifier de temps en temps, elles peuvent changer.
+acces:
+  liste:
+    - moyen: En tram ou en bus
+      texte: "Arrêt Bailli (trams 8, 81 et 93, bus 54) ou arrêt Trinité (tram 81, bus 54), puis quelques minutes à pied."
+    - moyen: En voiture
+      texte: "Stationnement en rue, payant dans le quartier. Le restaurant n'a pas de parking."
+    - moyen: À vélo
+      texte: "Le quartier du Châtelain se rejoint facilement à vélo depuis l'avenue Louise."
+
 # Réseaux sociaux.
 # Tant que « actif » vaut false, l'icône est visible mais pas cliquable.
 reseaux:

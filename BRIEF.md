@@ -209,6 +209,13 @@ Tous les plats sont dans un **fichier de données séparé du code**, facile à 
 | Samedi | 12h00 – 14h30 | 18h30 – 22h30 |
 | Dimanche | 12h00 – 14h30 | Fermé |
 
+### Page « Infos pratiques » (décisions)
+- **Plan dessiné à l'encre** du quartier, avec la mention « Plan illustratif : l'adresse du restaurant est fictive ». Pas de Google Maps ni de bouton « Itinéraire ».
+- **Plongée** depuis la carte postale de l'accueil, comme pour les autres pages.
+- **Jour actuel mis en évidence** et état « ouvert / fermé » à l'heure de Bruxelles.
+- **Accès** : arrêts Bailli (trams 8, 81, 93, bus 54) et Trinité (tram 81, bus 54), vérifiés sur stib-mivb.be le 22 décembre 2026 ; stationnement payant en rue, pas de parking.
+- **Fermeture exceptionnelle** : message à écrire dans `src/data/infos.yaml`, invisible tant qu'il est vide.
+
 ---
 
 ## 9. Questions fréquentes

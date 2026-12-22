@@ -1,0 +1,64 @@
+---
+// Carte postale « à l'encre » (page Infos pratiques) : la même que sur la table
+// de l'accueil, en plus grand. L'adresse vient de src/data/infos.yaml.
+// Purement décoratif : l'adresse est écrite en texte normal plus bas dans la page.
+interface Props {
+  rue: string;
+  commune: string;
+  ville: string;
+  class?: string;
+}
+const { rue, commune, ville, class: classe } = Astro.props;
+// Le timbre : un petit damier de majolique
+const carreaux = Array.from({ length: 20 }, (_, i) => ({ x: 206 + (i % 4) * 8, y: 20 + Math.floor(i / 4) * 8, bleu: (i + Math.floor(i / 4)) % 2 === 0 }));
+---
+
+<svg class:list={['dessin-postale', classe]} viewBox="0 0 260 180" width="260" height="180" aria-hidden="true" focusable="false">
+  <rect x="6" y="6" width="248" height="168" rx="3" fill="#fdfaf3" stroke="#0b3c8c" stroke-width="1.6"></rect>
+  <path d="M148 20v140" stroke="#c9a24a" stroke-width="1"></path>
+
+  <!-- Le mot, à gauche -->
+  <g fill="#a4262c" font-size="21" font-style="italic" style="font-family: var(--titre)">
+    <text x="20" y="42">Saluti da</text>
+    <text x="20" y="66">Bruxelles !</text>
+  </g>
+  <!-- Façades bruxelloises à pignons -->
+  <g fill="#ffffff" stroke="#0b3c8c" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M22 156v-42h5v-6h5v-6h5v-6h8v6h5v6h5v6h5v42z"></path>
+    <path d="M60 156v-50l19-17 19 17v50z" fill="#fbf7ee"></path>
+    <path d="M98 156v-42h5v-6h5v-6h5v-6h8v6h5v6h5v6h5v42z"></path>
+    <path d="M31 118h7v9h-7zM44 118h7v9h-7zM107 118h7v9h-7zM120 118h7v9h-7z" stroke-width="0.8"></path>
+    <path d="M68 110h7v9h-7zM83 110h7v9h-7z" stroke-width="0.8"></path>
+  </g>
+  <path d="M73 156v-17a6 6 0 0 1 12 0v17z" fill="#0b3c8c"></path>
+  <path d="M64 126h30l3 7H61z" fill="#a4262c" stroke="#0b3c8c" stroke-width="0.8"></path>
+  <path d="M16 156h126" stroke="#0b3c8c" stroke-width="1.2" stroke-linecap="round"></path>
+
+  <!-- Le timbre et le cachet, à droite -->
+  <rect x="203" y="17" width="38" height="46" fill="#ffffff" stroke="#0b3c8c" stroke-width="0.8" stroke-dasharray="2 1.5"></rect>
+  {carreaux.map((c) => <rect x={c.x} y={c.y} width="8" height="8" fill={c.bleu ? '#0b3c8c' : '#f2c230'} />)}
+  <g transform="rotate(-12 184 60)" fill="none" stroke="#4a5568" stroke-width="1">
+    <circle cx="184" cy="60" r="21"></circle>
+    <circle cx="184" cy="60" r="17.5" stroke-width="0.5"></circle>
+    <text x="184" y="63" text-anchor="middle" font-size="8.5" font-style="italic" fill="#4a5568" stroke="none" style="font-family: var(--titre)">{ville}</text>
+  </g>
+
+  <!-- L'adresse -->
+  <g fill="#0b3c8c" font-size="8.8" font-style="italic" style="font-family: var(--titre)">
+    <text x="156" y="108">Donna Carmela</text>
+    <text x="156" y="127">{rue}</text>
+    <text x="156" y="146">{commune}</text>
+  </g>
+  <path d="M156 112h86M156 131h86M156 150h86" stroke="#0b3c8c" stroke-width="0.5" opacity="0.5"></path>
+</svg>
+
+<style>
+  .dessin-postale {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 260 / 180;
+    /* Nom partagé avec la carte postale de l'accueil : permet la « plongée » */
+    view-transition-name: dessin-postale;
+  }
+</style>

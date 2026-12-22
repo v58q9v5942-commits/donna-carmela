@@ -236,7 +236,8 @@ img {
 /* Les autres dessins de la table « plongent » au même rythme que le menu */
 ::view-transition-group(dessin-parchemin),
 ::view-transition-group(dessin-carton),
-::view-transition-group(dessin-appareil) {
+::view-transition-group(dessin-appareil),
+::view-transition-group(dessin-postale) {
   animation-duration: 0.6s;
   animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
 }
