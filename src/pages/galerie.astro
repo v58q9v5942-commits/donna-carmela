@@ -2,7 +2,8 @@
 // Page « Galerie » : un album de souvenirs en 4 thèmes.
 // - Les photos et leurs légendes viennent de src/data/galerie.yaml.
 // - Astro fabrique lui-même des versions légères (AVIF, WebP) à la bonne taille.
-// - Un clic ouvre la photo en grand (visionneuse). Sans JavaScript,
+// - Un clic ouvre la photo en grand (visionneuse) ; on y fait défiler
+//   seulement les photos du même thème. Sans JavaScript,
 //   le lien ouvre simplement la grande image.
 import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
@@ -127,7 +128,9 @@ const themes = await Promise.all(
 <script>
   // Visionneuse : ouvre les photos en grand. Le navigateur gère lui-même
   // la touche Échap, le blocage de la page derrière et le retour à la photo.
-  const liens = [...document.querySelectorAll<HTMLAnchorElement>('a[data-photo]')];
+  // On reste dans le thème de la photo cliquée (la salle, les plats…).
+  let liens: HTMLAnchorElement[] = []; // les photos du thème ouvert
+  let theme = '';
   const visionneuse = document.querySelector<HTMLDialogElement>('#visionneuse')!;
   const grande = document.querySelector<HTMLImageElement>('#grande')!;
   const legende = document.querySelector<HTMLElement>('#legende')!;
@@ -136,7 +139,7 @@ const themes = await Promise.all(
   let actuelle = 0;
 
   function montrer(i: number) {
-    actuelle = (i + liens.length) % liens.length; // après la dernière, on revient à la première
+    actuelle = (i + liens.length) % liens.length; // après la dernière du thème, on revient à la première
     const lien = liens[actuelle];
     grande.removeAttribute('src'); // l'ancienne photo ne reste pas affichée pendant le chargement
     grande.width = Number(lien.dataset.largeur);
@@ -144,20 +147,28 @@ const themes = await Promise.all(
     grande.alt = lien.querySelector('img')!.alt;
     grande.src = lien.href;
     legende.textContent = lien.dataset.legende!;
-    details.textContent = `${actuelle + 1} / ${liens.length} · ${motPhoto}\u00a0: ${lien.dataset.auteur}, Unsplash`;
+    details.textContent = `${theme} · ${actuelle + 1} / ${liens.length} · ${motPhoto}\u00a0: ${lien.dataset.auteur}, Unsplash`;
     // On prépare les deux voisines pour un passage immédiat
     for (const pas of [1, -1]) new Image().src = liens[(actuelle + pas + liens.length) % liens.length].href;
   }
 
-  liens.forEach((lien, i) =>
-    lien.addEventListener('click', (e) => {
-      // Ctrl/Cmd + clic : on laisse le navigateur ouvrir un nouvel onglet
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-      e.preventDefault();
-      montrer(i);
-      visionneuse.showModal();
-    }),
-  );
+  document.querySelectorAll<HTMLElement>('.theme').forEach((section) => {
+    const photos = [...section.querySelectorAll<HTMLAnchorElement>('a[data-photo]')];
+    // Une seule photo dans le thème : pas besoin des boutons précédente / suivante
+    const plusieurs = photos.length > 1;
+    photos.forEach((lien, i) =>
+      lien.addEventListener('click', (e) => {
+        // Ctrl/Cmd + clic : on laisse le navigateur ouvrir un nouvel onglet
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        liens = photos;
+        theme = section.querySelector('h2')!.textContent!;
+        visionneuse.querySelectorAll<HTMLElement>('.precedente, .suivante').forEach((b) => (b.hidden = !plusieurs));
+        montrer(i);
+        visionneuse.showModal();
+      }),
+    );
+  });
 
   visionneuse.addEventListener('click', (e) => {
     const cible = e.target as HTMLElement;
@@ -359,6 +370,10 @@ const themes = await Promise.all(
     background: transparent;
     color: var(--blanc);
     cursor: pointer;
+  }
+
+  .commande[hidden] {
+    display: none;
   }
 
   .commande:hover {
