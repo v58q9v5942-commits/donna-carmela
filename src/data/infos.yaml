@@ -56,8 +56,8 @@ horaires:
       soir: null
 
 # Fermeture exceptionnelle (congés, jour férié…).
-# Écrivez le message entre les guillemets, il s'affiche en haut de la page
-# « Infos pratiques ». Laissez "" pour ne rien afficher.
+# Écrivez le message entre les guillemets, il s'affiche sur l'accueil,
+# la réservation et les infos pratiques. Laissez "" pour ne rien afficher.
 # Exemple : "Nous serons fermés du 1er au 15 août."
 fermeture:
   message: ""

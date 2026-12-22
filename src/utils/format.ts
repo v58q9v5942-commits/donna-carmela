@@ -18,12 +18,25 @@ export function periodeMidi(jours: { jour: string; midi: unknown }[]): string {
 }
 
 /**
- * Typographie française : remplace l'espace devant « : ; ! ? » » et après « « »
+ * Typographie française : met de belles apostrophes (’) et remplace l'espace devant « : ; ! ? » » et après « « »
  * par une espace insécable, pour que ces signes ne se retrouvent jamais
  * seuls en début de ligne.
  */
 export function typoFr(texte: string): string {
-  return texte.replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+  return texte
+    .replace(/(\p{L})'(?=\p{L})/gu, '$1’')
+    .replace(/ ([:;!?»])/g, '\u00a0$1')
+    .replace(/« /g, '«\u00a0');
+}
+
+/** Applique typoFr à tous les textes d'un fichier de données. */
+export function typoDonnees(valeur: any): any {
+  if (typeof valeur === 'string') return typoFr(valeur);
+  if (Array.isArray(valeur)) return valeur.map(typoDonnees);
+  if (valeur && typeof valeur === 'object') {
+    return Object.fromEntries(Object.entries(valeur).map(([cle, v]) => [cle, typoDonnees(v)]));
+  }
+  return valeur;
 }
 
 /** « 18:30 » devient « 18h30 ». */

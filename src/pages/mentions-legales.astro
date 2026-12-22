@@ -57,7 +57,7 @@ const photos = (await getCollection('galerie'))
       <dl>
         <dt>Nom</dt>
         <dd>{societe.nom}</dd>
-        <dt>Numéro d'entreprise</dt>
+        <dt>{t('mentions.numero')}</dt>
         <dd>{societe.numero}</dd>
         <dt>Adresse</dt>
         <dd>{adresse.rue}, {adresse.code_postal} {adresse.commune}, {adresse.ville} (adresse fictive)</dd>

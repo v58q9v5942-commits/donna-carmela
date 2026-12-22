@@ -7,6 +7,7 @@ import Base from '../layouts/Base.astro';
 import EntetePlongee from '../components/EntetePlongee.astro';
 import DessinPostale from '../components/dessins/DessinPostale.astro';
 import PlanQuartier from '../components/dessins/PlanQuartier.astro';
+import Fermeture from '../components/Fermeture.astro';
 import Reseaux from '../components/Reseaux.astro';
 import { useTranslations, cheminVers } from '../i18n/ui';
 import { service, typoFr } from '../utils/format';
@@ -45,7 +46,7 @@ const config = {
   </EntetePlongee>
 
   <div class="conteneur infos">
-    {fermeture && <p class="fermeture" role="note">{typoFr(fermeture)}</p>}
+    <Fermeture />
 
     <section class="trouver" aria-labelledby="titre-trouver">
       <div>
@@ -161,15 +162,6 @@ const config = {
 
   .infos h2 {
     font-style: italic;
-  }
-
-  .fermeture {
-    margin-block-end: 2.5rem;
-    padding: 1rem 1.25rem;
-    border: 2px solid var(--pompei);
-    border-radius: var(--rayon);
-    font-weight: 600;
-    color: var(--pompei);
   }
 
   .trouver {

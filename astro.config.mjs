@@ -4,6 +4,9 @@ import { defineConfig, fontProviders } from 'astro/config';
 // Configuration générale du site Donna Carmela
 // https://astro.build/config
 export default defineConfig({
+  // Adresse du site en ligne : sert à l'aperçu quand on partage un lien.
+  site: 'https://donna-carmela.vercel.app',
+
   // Langues du site.
   // Pour l'instant : français uniquement.
   // Plus tard, on ajoutera 'nl', 'en' et 'it' dans la liste `locales`.

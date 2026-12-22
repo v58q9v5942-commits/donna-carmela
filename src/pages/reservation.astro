@@ -8,6 +8,7 @@
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import EntetePlongee from '../components/EntetePlongee.astro';
+import Fermeture from '../components/Fermeture.astro';
 import DessinCarton from '../components/dessins/DessinCarton.astro';
 import { useTranslations } from '../i18n/ui';
 import { typoFr } from '../utils/format';
@@ -60,6 +61,8 @@ const config = {
   </EntetePlongee>
 
   <div class="conteneur resa" data-config={JSON.stringify(config)}>
+    <Fermeture />
+
     <!-- Avertissement bien visible : rien n'est réel -->
     <p class="resa-demo" role="note">
       <span class="resa-demo-icone" aria-hidden="true">i</span>

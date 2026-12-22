@@ -1,0 +1,23 @@
+---
+// Message de fermeture exceptionnelle (src/data/infos.yaml, « fermeture »).
+// Affiché sur l'accueil, la réservation et les infos pratiques.
+// Rien n'apparaît tant que le message est vide.
+import { getEntry } from 'astro:content';
+
+const { message } = (await getEntry('infos', 'fermeture'))!.data as any;
+---
+
+{message && <p class="fermeture" role="note">{message}</p>}
+
+<style>
+  .fermeture {
+    margin-block: 0 2rem;
+    padding: 1rem 1.25rem;
+    border: 2px solid var(--pompei);
+    border-radius: var(--rayon);
+    background: var(--blanc);
+    font-weight: 600;
+    text-align: center;
+    color: var(--pompei);
+  }
+</style>

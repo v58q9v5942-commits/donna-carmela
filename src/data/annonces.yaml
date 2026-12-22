@@ -11,9 +11,9 @@
 #  « lien » et « texte_lien » sont facultatifs.
 # ============================================================
 
-- id: menu-du-jour
+- id: ouverture
   active: true
-  titre: Nouveau, le menu du jour
-  texte: Entrée, plat et dessert pour 35 €, du mardi au dimanche, le midi.
-  lien: /carte
-  texte_lien: Voir la carte
+  titre: Nous avons ouvert !
+  texte: Enzo et Matteo vous accueillent au Châtelain depuis septembre 2026.
+  lien: /notre-histoire
+  texte_lien: Lire notre histoire

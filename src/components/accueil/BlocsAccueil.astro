@@ -18,6 +18,8 @@ const annonces = (await getCollection('annonces'))
 const menu = (await getEntry('menuDuJour', 'menu_du_jour'))!.data as any;
 const horaires = (await getEntry('infos', 'horaires'))!.data as any;
 
+const fermeture = ((await getEntry('infos', 'fermeture'))!.data as any).message;
+
 // Jours où le menu du jour est servi (ceux qui ont un service le midi)
 const joursMidi = periodeMidi(horaires.jours);
 
@@ -52,15 +54,16 @@ const textes = {
     <a class="bloc-lien" href={cheminVers('carte', langue)}>{t('accueil.menu-jour.lien')}</a>
   </article>
 
+  {/* Pendant une fermeture exceptionnelle, on n'affiche pas les horaires du jour */}
   <article
     class="bloc"
-    data-aujourdhui
+    data-aujourdhui={!fermeture}
     data-horaires={JSON.stringify(horaires.jours)}
     data-textes={JSON.stringify(textes)}
   >
     <p class="bloc-etiquette">{t('accueil.aujourdhui.titre')}</p>
     <h2 data-aujourdhui-jour>{t('accueil.aujourdhui.titre')}</h2>
-    <p data-aujourdhui-heures>{t('accueil.aujourdhui.repli')}</p>
+    <p data-aujourdhui-heures>{fermeture || t('accueil.aujourdhui.repli')}</p>
     <a class="bloc-lien" href={cheminVers('infos', langue)}>{t('accueil.aujourdhui.lien')}</a>
   </article>
 </section>

@@ -58,8 +58,11 @@ Le site comporte **plusieurs pages**. La page d'accueil donne accès à toutes l
 | **Infos pratiques** | Adresse, horaires, contact, réseaux (voir §8) |
 | **Questions fréquentes** | Voir §9 |
 | **Mentions légales et confidentialité** | Voir §10 |
+| **Page introuvable (404)** | « Cette page n'est pas à la carte », avec retour à l'accueil |
 
 **Exclu** : pas de page « Événements et groupes » (les groupes sont seulement redirigés vers le téléphone).
+
+**Aperçu de partage** (WhatsApp, Facebook) : image `public/partage.jpg`, le nom brodé sur la nappe.
 
 Sur chaque page : un menu de navigation et un bouton **« Réserver une table »** facilement accessible.
 
@@ -74,12 +77,12 @@ Sur chaque page : un menu de navigation et un bouton **« Réserver une table »
   - un parchemin (Vésuve, cachet de cire « C ») → **Notre histoire**
   - un carton d'invitation « Una tavola per voi ? » → **Réservation**
   - un appareil photo ancien → **Galerie**
-  - la carte postale de Bruxelles (adresse) → **Infos pratiques** (gardée telle quelle, car l'adresse y est lisible directement)
+  - la carte postale de Bruxelles (adresse) → **Infos pratiques** (l'adresse y est lisible directement ; elle s'agrandit aussi au clic)
   - décor : assiette, verre, citrons.
 - **« Plongée »** : en cliquant sur un dessin, la table zoome et s'efface, et le dessin s'agrandit jusqu'à devenir le haut de la page d'arrivée (transition de page du navigateur). Sans effet sur les navigateurs qui ne la gèrent pas, ni pour les personnes qui préfèrent moins d'animations.
 - **Mobile** : la nappe et le nom brodé en haut, puis les objets **les uns sous les autres** en liste illustrée.
 - **Sous la table** :
-  - **Annonce** modifiable dans `src/data/annonces.yaml` (masquée s'il n'y a rien à annoncer). Annonce d'exemple actuelle **[fictif, à valider]** : le menu du jour.
+  - **Annonce** modifiable dans `src/data/annonces.yaml` (masquée s'il n'y a rien à annoncer). Annonce actuelle **[fictif]** : « Nous avons ouvert ! ».
   - **Menu du jour** : formule, prix, jours de service (`src/data/menu-du-jour.yaml`).
   - **Aujourd'hui** : horaires du jour, calculés à l'heure de Bruxelles.
 
@@ -214,7 +217,7 @@ Tous les plats sont dans un **fichier de données séparé du code**, facile à 
 - **Plongée** depuis la carte postale de l'accueil, comme pour les autres pages.
 - **Jour actuel mis en évidence** et état « ouvert / fermé » à l'heure de Bruxelles.
 - **Accès** : arrêts Bailli (trams 8, 81, 93, bus 54) et Trinité (tram 81, bus 54), vérifiés sur stib-mivb.be le 22 décembre 2026 ; stationnement payant en rue, pas de parking.
-- **Fermeture exceptionnelle** : message à écrire dans `src/data/infos.yaml`, invisible tant qu'il est vide.
+- **Fermeture exceptionnelle** : message à écrire dans `src/data/infos.yaml`, invisible tant qu'il est vide ; affiché sur l'accueil, la réservation et les infos pratiques.
 
 ---
 

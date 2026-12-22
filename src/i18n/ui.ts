@@ -5,6 +5,8 @@
 //  `en` et `it` avec les mêmes clés.
 // ==============================================================
 
+import { typoFr } from '../utils/format';
+
 export const langues = {
   fr: 'Français',
   // nl: 'Nederlands',
@@ -118,7 +120,7 @@ export const ui = {
     'resa.occasion': 'Occasion',
     'resa.occasion.aucune': 'Aucune en particulier',
     'resa.message': 'Message',
-    'resa.message.aide': 'Allergies, chaise haute, table en terrasse…',
+    'resa.message.aide': 'Allergies, chaise haute, fauteuil roulant…',
     'resa.envoyer': 'Envoyer ma demande',
     'resa.sans-js': 'Pour essayer ce formulaire de démonstration, activez JavaScript dans votre navigateur.',
     'resa.erreur.personnes': 'Choisissez le nombre de personnes.',
@@ -126,8 +128,8 @@ export const ui = {
     'resa.erreur.heure': 'Choisissez une heure.',
     'resa.erreur.prenom': 'Indiquez votre prénom.',
     'resa.erreur.nom': 'Indiquez votre nom.',
-    'resa.erreur.email': 'Indiquez une adresse e-mail valide, par exemple prenom.nom@exemple.be.',
-    'resa.erreur.telephone': 'Indiquez un numéro de téléphone valide (au moins 8 chiffres), par exemple +32 400 00 00 00.',
+    'resa.erreur.email': 'Indiquez une adresse e-mail valide, par exemple prenom.nom@courriel.example.',
+    'resa.erreur.telephone': 'Indiquez un numéro de téléphone valide (au moins 8 chiffres), par exemple +32 2 000 00 00.',
     'resa.merci': 'Merci',
     'resa.recu': 'Voici le résumé de votre demande.',
     'resa.demo.fin': 'Ceci est une démonstration : aucune réservation n’a été enregistrée et aucun e-mail n’a été envoyé. Donna Carmela est un restaurant fictif.',
@@ -165,7 +167,7 @@ export const ui = {
     'infos.a': 'à',
 
     // --- Page « Questions fréquentes » ---
-    'faq.intro': 'Cliquez sur une question pour lire la réponse.',
+    'faq.intro': 'Ouvrez une question pour lire la réponse.',
     'faq.lien-carte': 'Voir la carte et les allergènes',
     'faq.lien-infos': 'Voir le plan et les lignes de tram et de bus',
     'faq.fin': 'Une autre question ?',
@@ -173,8 +175,13 @@ export const ui = {
     // --- Page « Mentions légales » ---
     'mentions.sommaire': 'Sommaire',
     'mentions.fictif.titre': 'Ce restaurant n’existe pas',
-    'mentions.credits': 'Crédits',
+    'mentions.numero': 'Numéro d’entreprise',
     'mentions.par': 'par',
+
+    // --- Page introuvable (404) ---
+    '404.titre': 'Cette page n’est pas à la carte',
+    '404.texte': 'L’adresse est peut-être mal écrite, ou la page a changé de place.',
+    '404.accueil': 'Retour à l’accueil',
 
     // --- Les 14 allergènes (règlement européen) ---
     'allergene.gluten': 'Gluten',
@@ -213,7 +220,7 @@ export type Page = keyof (typeof chemins)['fr'];
 /** Renvoie une fonction `t('cle')` qui donne le texte dans la bonne langue. */
 export function useTranslations(langue: Langue = langueParDefaut) {
   return function t(cle: keyof (typeof ui)['fr']): string {
-    return ui[langue][cle] ?? ui[langueParDefaut][cle];
+    return typoFr(ui[langue][cle] ?? ui[langueParDefaut][cle]);
   };
 }
 

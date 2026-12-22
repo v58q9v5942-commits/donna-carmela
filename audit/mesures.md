@@ -201,3 +201,31 @@ Menu, parchemin, carton d'invitation et appareil photo dessinés à l'encre ; ha
 | /mentions-legales | ordinateur | 100 | 100 | 100 | 100 | 0.25 | 0.009 | 0 |
 
 **Résultat** : ✅ tous les objectifs atteints.
+
+---
+
+## Étape 10 — Relecture complète du site français
+
+**Date** : 22 décembre 2026 · **Lighthouse** 13.9.1
+**Pages mesurées** : les 8 pages. La page introuvable (404) n'est pas mesurée.
+
+| Page | Appareil | Perf. | Access. | Bonnes prat. | SEO | LCP (s) | CLS | TBT (ms) |
+|---|---|---|---|---|---|---|---|---|
+| / | mobile | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
+| / | ordinateur | 100 | 100 | 100 | 100 | 0.24 | 0.009 | 0 |
+| /carte | mobile | 100 | 100 | 100 | 100 | 0.90 | 0.000 | 0 |
+| /carte | ordinateur | 100 | 100 | 100 | 100 | 0.25 | 0.009 | 0 |
+| /notre-histoire | mobile | 100 | 100 | 100 | 100 | 0.75 | 0.000 | 0 |
+| /notre-histoire | ordinateur | 100 | 100 | 100 | 100 | 0.25 | 0.009 | 0 |
+| /reservation | mobile | 100 | 100 | 100 | 100 | 0.93 | 0.000 | 0 |
+| /reservation | ordinateur | 100 | 100 | 100 | 100 | 0.25 | 0.009 | 0 |
+| /galerie | mobile | 100 | 100 | 100 | 100 | 1.36 | 0.000 | 0 |
+| /galerie | ordinateur | 100 | 100 | 100 | 100 | 0.31 | 0.009 | 0 |
+| /infos-pratiques | mobile | 100 | 100 | 100 | 100 | 0.93 | 0.000 | 0 |
+| /infos-pratiques | ordinateur | 100 | 100 | 100 | 100 | 0.25 | 0.009 | 0 |
+| /faq | mobile | 100 | 100 | 100 | 100 | 0.75 | 0.000 | 0 |
+| /faq | ordinateur | 100 | 100 | 100 | 100 | 0.20 | 0.009 | 0 |
+| /mentions-legales | mobile | 100 | 100 | 100 | 100 | 0.75 | 0.000 | 0 |
+| /mentions-legales | ordinateur | 100 | 100 | 100 | 100 | 0.25 | 0.009 | 0 |
+
+**Résultat** : ✅ tous les objectifs atteints.

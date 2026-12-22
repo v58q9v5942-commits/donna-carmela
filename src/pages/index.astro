@@ -2,6 +2,7 @@
 // Page d'accueil : la table de Carmela, puis les informations du moment.
 import Base from '../layouts/Base.astro';
 import TableCarmela from '../components/accueil/TableCarmela.astro';
+import Fermeture from '../components/Fermeture.astro';
 import BlocsAccueil from '../components/accueil/BlocsAccueil.astro';
 ---
 
@@ -10,6 +11,14 @@ import BlocsAccueil from '../components/accueil/BlocsAccueil.astro';
   description="Restaurant napolitain chic et familial à Ixelles, quartier Châtelain. De Naples à Bruxelles."
   pageActive="accueil"
 >
+  <div class="conteneur fermeture-accueil"><Fermeture /></div>
   <TableCarmela />
   <BlocsAccueil />
 </Base>
+
+<style>
+  /* Sans message de fermeture, ce bloc est vide et ne prend aucune place */
+  .fermeture-accueil:has(p) {
+    padding-block-start: 1.5rem;
+  }
+</style>

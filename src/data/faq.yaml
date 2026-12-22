@@ -15,7 +15,7 @@ a_table:
   titre: "À table"
   questions:
     - question: "J'ai une allergie. Que puis-je manger ?"
-      reponse: "Les allergènes sont indiqués sous chaque plat de la carte. Notre cuisine utilise de la farine, du lait et des fruits à coque : nous ne pouvons pas garantir l'absence totale de traces. Prévenez-nous avant de commander."
+      reponse: "Les allergènes sont indiqués sous chaque plat de la carte. Notre cuisine utilise entre autres de la farine, du lait, des œufs, du poisson, des fruits de mer et des fruits à coque : nous ne pouvons pas garantir l'absence totale de traces. Prévenez-nous avant de commander."
       lien: carte
     - question: "Avez-vous des plats sans viande ni poisson ?"
       reponse: "Oui, par exemple la burrata ou la pizza Margherita. La pizza Marinara est sans produit animal."
